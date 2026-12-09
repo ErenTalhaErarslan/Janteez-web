@@ -117,9 +117,6 @@ function initPaymentTabs() {
       if (targetId === 'paneHavale') {
         discountRate = 0.05; // %5 havale indirimi
         paymentMethod = 'havale';
-      } else if (targetId === 'paneAtolye') {
-        discountRate = 0;
-        paymentMethod = 'atolye';
       } else {
         discountRate = 0;
         paymentMethod = 'creditcard';

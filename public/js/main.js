@@ -901,7 +901,6 @@ function initProductDetailPage() {
         <div class="pd-trust-list">
           <div><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> <strong>%100 Fitment Garantisi:</strong> Sipariş sonrası aracınıza göre şasi &amp; kaliper kontrolü</div>
           <div><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> <strong>Ücretsiz &amp; Sigortalı Kargo:</strong> Türkiye geneli korumalı kutu sevkiyatı</div>
-          <div><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> <strong>Maslak Workshop:</strong> Dilerseniz temassız montaj ve lazer balans randevusu</div>
         </div>
       </div>
     </div>
@@ -1235,7 +1234,7 @@ function initNewYearBanner() {
       <span>•</span>
       <span>ÜCRETSİZ FİTMENT DANIŞMANLIĞI &amp; HIZLI TEKLİF</span>
       <span>•</span>
-      <span>MASLAK MONTAJ &amp; LAZER BALANS</span>
+      <span>TÜRKİYE GENELİ ÜCRETSİZ &amp; SİGORTALI KARGO</span>
       <span>•</span>
     `
     : `
