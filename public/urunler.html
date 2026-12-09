@@ -1,0 +1,378 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <base href="/">
+  <title>Ürün Kataloğu & Koleksiyonlar | JANTEEZ Wheels</title>
+  <meta name="description" content="Performans, Premium ve Konfor odaklı seçkin jant koleksiyonları. BBS, HRE, Vossen, RAYS ve tüm modeller.">
+  <link rel="icon" type="image/png" href="assets/logo/icon.png?v=20261208_3">
+  <link rel="apple-touch-icon" href="assets/logo/icon.png?v=20261208_3">
+  <link rel="stylesheet" href="css/styles.css?v=20261208_19">
+  <style>
+    .catalog-page-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-light);
+      padding: 30px 0;
+      margin-bottom: 30px;
+    }
+    .catalog-page-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .catalog-toolbar-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 20px 24px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    .catalog-toolbar-row1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .catalog-toolbar-row2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+    .filter-tab {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .filter-tab.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+    .filter-tab.active .tab-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+    .tab-count {
+      background: rgba(0, 0, 0, 0.08);
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+    }
+    .search-input-box {
+      position: relative;
+      min-width: 280px;
+    }
+    .search-input-box input {
+      width: 100%;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      padding: 10px 14px 10px 36px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+    }
+    .search-input-box span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+    .filter-dropdown {
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      cursor: pointer;
+    }
+    .category-intro-alert {
+      background: #FFFFFF;
+      border-left: 4px solid var(--primary-accent);
+      border-top: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 14px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="container header-container">
+      <a href="/anasayfa/" class="brand-logo-area">
+        <img src="assets/logo/janteez-logo.png" alt="JANTEEZ Logo" class="site-logo">
+      </a>
+
+      <nav class="site-nav" id="siteNav">
+        <a href="/anasayfa/" class="site-nav-link">Ana Sayfa</a>
+        <a href="/tum-jantlar/" class="site-nav-link active">Tüm Jantlar</a>
+        <a href="/manifesto/" class="site-nav-link">Manifesto</a>
+        <a href="/blog/" class="site-nav-link">Blog</a>
+        <a href="/iletisim/" class="site-nav-link">İletişim</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/iletisim/" class="btn-header-cta">
+          <svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Fitment Danışmanı
+        </a>
+        <button class="btn-header-cart" id="headerCartBtn" aria-label="Sepetim">
+          <svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> <span>Sepetim</span> <span class="cart-pill">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü"><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sub-Feature Strip -->
+  <div class="sub-feature-strip">
+    <div class="container feature-strip-inner">
+      <div class="feature-strip-item"><span class="icon"><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span>Geniş Jant Seçkisi (11+ Marka)</span></div>
+      <span class="feature-strip-divider">•</span>
+      <div class="feature-strip-item"><span class="icon"><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span>Doğrulanabilir Teknik Uyumluluk</span></div>
+      <span class="feature-strip-divider">•</span>
+      <div class="feature-strip-item"><span class="icon"><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span>Hızlı & Sigortalı Teslimat</span></div>
+      <span class="feature-strip-divider">•</span>
+      <div class="feature-strip-item"><span class="icon"><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span>%100 Fitment Garantisi</span></div>
+    </div>
+  </div>
+
+  <!-- Catalog Page Header -->
+  <div class="catalog-page-header">
+    <div class="container catalog-page-header-inner">
+      <div>
+        <h1 style="font-family: var(--font-heading); font-size: 1.85rem; margin-bottom: 4px;">JANT KOLEKSİYONLARI</h1>
+        <p style="color: var(--text-muted); font-size: 0.875rem;">Sürüş karakterinize göre sınıflandırılmış 11 seçkin dünya markası modeli.</p>
+      </div>
+      <div id="productCountBadge" style="font-family: var(--font-ui); font-weight: 800; background: #0F172A; color: #FFFFFF; padding: 8px 16px; border-radius: var(--radius-sm); font-size: 0.8125rem;">
+        11 Ürün Listeleniyor
+      </div>
+    </div>
+  </div>
+
+  <main class="container" style="padding-bottom: 80px;">
+
+    <!-- Kategori Bilgilendirme Kutusu -->
+    <div class="category-intro-alert">
+      <div>
+        <strong>Sınıflandırma Sistemi:</strong>
+        <span style="color: var(--text-muted); margin-left: 6px;">Jantlarımız araç ağırlığı, viraj dinamiği ve sürüş stiline göre 3 ana grupta toplanmıştır.</span>
+      </div>
+      <div style="display: flex; gap: 12px; font-size: 0.8125rem; font-weight: 700;">
+        <span style="color: #4D7C0F;">● Performans: Hafif & Yarış</span>
+        <span style="color: #B45309;">● Premium: Özel Dövme Lüks</span>
+        <span style="color: #0369A1;">● Konfor: Sarsıntısız & Tarz</span>
+      </div>
+    </div>
+
+    <!-- Filter & Toolbar -->
+    <div class="catalog-toolbar-panel">
+      <div class="catalog-toolbar-row1">
+        <!-- 3 Core Categories + All -->
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="filter-tab active" data-category="all">
+            <span>Tüm Modeller</span>
+            <span class="tab-count">11</span>
+          </button>
+          <button class="filter-tab" data-category="performans">
+            <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Performans</span>
+            <span class="tab-count">4</span>
+          </button>
+          <button class="filter-tab" data-category="premium">
+            <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg> Premium</span>
+            <span class="tab-count">4</span>
+          </button>
+          <button class="filter-tab" data-category="konfor">
+            <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg> Konfor & Tarz</span>
+            <span class="tab-count">3</span>
+          </button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-input-box">
+          <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+          <input type="text" id="catalogSearch" placeholder="Model veya marka ara (örn: BBS, Vossen)...">
+        </div>
+      </div>
+
+      <!-- Secondary Filters -->
+      <div class="catalog-toolbar-row2">
+        <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Filtreler:</span>
+
+        <select id="brandFilter" class="filter-dropdown">
+          <option value="">Tüm Markalar</option>
+        </select>
+
+        <select id="diameterFilter" class="filter-dropdown">
+          <option value="">Tüm Çaplar</option>
+          <option value="16">16 Inç</option>
+          <option value="17">17 Inç</option>
+          <option value="18">18 Inç</option>
+          <option value="19">19 Inç</option>
+          <option value="20">20 Inç</option>
+        </select>
+
+        <select id="pcdFilter" class="filter-dropdown">
+          <option value="">Tüm Bijonlar (PCD)</option>
+          <option value="5x112">5x112</option>
+          <option value="5x114.3">5x114.3</option>
+          <option value="5x120">5x120</option>
+          <option value="5x100">5x100</option>
+          <option value="5x98">5x98</option>
+          <option value="4x100">4x100</option>
+        </select>
+
+        <div style="margin-left: auto; display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Sırala:</span>
+          <select id="sortFilter" class="filter-dropdown">
+            <option value="default">Önerilen Sıralama</option>
+            <option value="price-asc">Fiyat (Düşükten Yükseğe)</option>
+            <option value="price-desc">Fiyat (Yüksekten Düşüğe)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="wheel-products-carousel" id="productsContainer">
+      <!-- JavaScript data.js ile dinamik render edilecek -->
+    </div>
+
+  </main>
+
+  <!-- Modal Component for Quick View -->
+  <div class="modal-overlay" id="productModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Kapat"><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <div class="modal-content-grid">
+        <div class="modal-img-col">
+          <img id="modalImg" src="" alt="Jant Görseli">
+        </div>
+        <div class="modal-details-col">
+          <span class="modal-brand" id="modalBrand" style="font-family: var(--font-brand); color: var(--accent-volt-dark); font-size: 1.1rem;"></span>
+          <h2 class="modal-title" id="modalTitle" style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 10px;"></h2>
+          <p class="modal-desc" id="modalDesc" style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 16px;"></p>
+
+          <table class="modal-spec-table">
+            <tbody id="modalSpecsBody"></tbody>
+          </table>
+
+          <div style="margin-bottom: 20px;">
+            <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Takım Başlangıç Fiyatı:</span>
+            <div style="font-family: var(--font-ui); font-size: 1.5rem; font-weight: 800; color: var(--primary-accent);" id="modalPrice"></div>
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <button class="btn-red-action" id="modalAddToCartBtn" style="flex: 1; text-align: center;"><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Sepete Ekle</button>
+            <a href="/iletisim/" class="btn-card-details" style="flex: 1; text-align: center; display: inline-flex; align-items: center; justify-content: center;">Fitment Danışmanı</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="template-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div>
+          <img src="assets/logo/janteez-logo-disi.png" alt="JANTEEZ" style="height: 36px; margin-bottom: 14px;">
+          <p style="margin-bottom: 16px; line-height: 1.6;">
+            Seçkin jant markaları, doğrulanabilir teknik uyumluluk ve uzman montaj altyapısı.
+          </p>
+          <p><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +90 (212) 800 24 24 | <svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> info@janteez.com</p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Müşteri Hizmetleri</h4>
+          <ul class="footer-link-list">
+            <li><a href="/manifesto/">Hakkımızda & Manifesto</a></li>
+            <li><a href="/manifesto/">Fitment Garantisi</a></li>
+            <li><a href="/iletisim/">Özel Sipariş Takibi</a></li>
+            <li><a href="/iletisim/">Montaj ve Balans Hizmeti</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Jant Koleksiyonları</h4>
+          <ul class="footer-link-list">
+            <li><a href="/tum-jantlar/?kategori=performans"><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Performans Jantları</a></li>
+            <li><a href="/tum-jantlar/?kategori=premium"><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg> Premium Dövme Serisi</a></li>
+            <li><a href="/tum-jantlar/?kategori=konfor"><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg> Konfor & Tarz Jantları</a></li>
+            <li><a href="/tum-jantlar/">Tüm Jant Modelleri (11)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">İletişim & Konum</h4>
+          <p style="margin-bottom: 10px;">Maslak Oto Sanayi 2. Kısım No: 48, Sarıyer / İstanbul</p>
+          <a href="https://wa.me/905300000000" target="_blank" style="color: var(--accent-volt); font-weight: 700;">
+            <svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp ile Hemen Ulaşın
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <p>&copy; 2026 JANTEEZ Wheels. Tüm hakları saklıdır. janteez.com</p>
+        <div class="payment-badges">
+          <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> VISA</span>
+          <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Mastercard</span>
+          <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Troy</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js?v=20261208_13"></script>
+  <script src="js/main.js?v=20261208_15"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

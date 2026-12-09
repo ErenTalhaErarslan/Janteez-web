@@ -1,0 +1,9 @@
+server.ps1
+README.md
+.git
+.gitignore
+.env
+.env.*
+*.log
+
+canliya-al.bat

@@ -1,0 +1,698 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <base href="/">
+  <title>Güvenli Ödeme & Sipariş Onayı | JANTEEZ Wheels</title>
+  <meta name="description" content="Janteez güvenli ödeme, fitment doğrulama ve sipariş tamamlama sayfası.">
+  <link rel="icon" type="image/png" href="assets/logo/icon.png?v=20261208_3">
+  <link rel="apple-touch-icon" href="assets/logo/icon.png?v=20261208_3">
+  <link rel="stylesheet" href="css/styles.css?v=20261208_19">
+  <style>
+    .checkout-wrap {
+      padding: 40px 0 80px;
+    }
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 36px;
+      align-items: flex-start;
+    }
+    .checkout-step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .step-badge-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #0F172A;
+      color: var(--accent-volt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-brand);
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+    .step-card-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      margin: 0;
+      color: #0F172A;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .input-field-block {
+      margin-bottom: 16px;
+    }
+    .input-field-block label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .input-field-block input,
+    .input-field-block select,
+    .input-field-block textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      background: #FFFFFF;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+    .input-field-block input:focus,
+    .input-field-block select:focus,
+    .input-field-block textarea:focus {
+      border-color: #0F172A;
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.08);
+    }
+    
+    /* Payment Method Selector */
+    .payment-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .payment-tab-btn {
+      border: 2px solid var(--border-light);
+      background: #FFFFFF;
+      border-radius: var(--radius-sm);
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .payment-tab-btn:hover {
+      border-color: #94A3B8;
+    }
+    .payment-tab-btn.active {
+      border-color: #0F172A;
+      background: #F8FAFC;
+    }
+    .payment-tab-btn .tab-icon {
+      font-size: 1.5rem;
+    }
+    .payment-tab-btn .tab-name {
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .payment-tab-btn .tab-desc {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .payment-pane {
+      display: none;
+    }
+    .payment-pane.active {
+      display: block;
+    }
+
+    /* Credit Card Preview */
+    .card-preview-box {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .card-chip {
+      width: 44px;
+      height: 32px;
+      background: #D97706;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    .card-num-display {
+      font-family: monospace;
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+    .card-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    /* Order Summary Sidebar */
+    .order-summary-sidebar {
+      position: sticky;
+      top: 96px;
+    }
+    .summary-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .summary-item-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+      align-items: center;
+    }
+    .summary-item-img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      background: #F8FAFC;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .summary-item-details {
+      flex: 1;
+    }
+    .summary-item-brand {
+      font-family: var(--font-brand);
+      font-size: 0.875rem;
+      font-weight: 800;
+    }
+    .summary-item-name {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .summary-item-price {
+      font-size: 0.875rem;
+      font-weight: 800;
+      color: var(--primary-accent);
+    }
+    .coupon-box {
+      display: flex;
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .coupon-box input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+    }
+    .coupon-box button {
+      background: #0F172A;
+      color: #FFFFFF;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .installment-table {
+      width: 100%;
+      font-size: 0.8125rem;
+      margin-top: 12px;
+      border-collapse: collapse;
+    }
+    .installment-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .installment-table tr:hover {
+      background: #F8FAFC;
+    }
+
+    /* Order Complete Success View */
+    .order-success-screen {
+      display: none;
+      text-align: center;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 60px 30px;
+      box-shadow: var(--shadow-sm);
+      max-width: 680px;
+      margin: 40px auto;
+    }
+    .success-icon-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #ECFCCB;
+      color: #4D7C0F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 20px;
+      font-weight: 900;
+    }
+
+    @media (max-width: 991px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+      .payment-tabs {
+        grid-template-columns: 1fr;
+      }
+      .form-grid-2, .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="site-topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> 256-Bit SSL Uçtan Uca Güvenli Ödeme & %100 Orijinal Ürün Garantisi</span>
+      </div>
+      <div class="topbar-right">
+        <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Müşteri Destek: +90 (212) 800 24 24</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="container header-container">
+      <a href="/anasayfa/" class="brand-logo-area">
+        <img src="assets/logo/janteez-logo.png" alt="JANTEEZ Logo" class="site-logo">
+      </a>
+
+      <div style="display: flex; align-items: center; gap: 8px; font-family: var(--font-ui); font-size: 0.8125rem; font-weight: 700; color: #16A34A;">
+        <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> GÜVENLİ ÖDEME ADIMI</span>
+      </div>
+
+      <div class="header-actions">
+        <a href="/tum-jantlar/" class="btn-card-details" style="padding: 8px 14px;">
+          ← Kataloğa Dön
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container checkout-wrap">
+
+    <!-- Normal Checkout Container -->
+    <div id="checkoutMainSection">
+      <div style="margin-bottom: 24px;">
+        <h1 style="font-family: var(--font-heading); font-size: 1.85rem; margin-bottom: 6px;">SİPARİŞİ TAMAMLA</h1>
+        <p style="color: var(--text-muted); font-size: 0.875rem;">Lütfen araç uyumluluk bilgilerinizi ve teslimat detaylarınızı eksiksiz doldurunuz.</p>
+      </div>
+
+      <div class="checkout-grid">
+
+        <!-- Sol Form Sütunu -->
+        <div class="checkout-forms-col">
+
+          <!-- 1. Araç & Fitment Doğrulama Kartı -->
+          <div class="checkout-step-card">
+            <div class="step-card-header">
+              <span class="step-badge-num">1</span>
+              <div>
+                <h3 class="step-card-title">ARAÇ & FİTMENT DOĞRULAMA BİLGİLERİ</h3>
+                <span style="font-size: 0.75rem; color: #16A34A; font-weight: 700;"><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Uzmanlarımız montaj ve sürtme riskini bu bilgilere göre kontrol edecektir</span>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="input-field-block">
+                <label for="carBrand">Araç Markası *</label>
+                <select id="carBrand" required>
+                  <option value="">Seçiniz</option>
+                  <option value="BMW">BMW</option>
+                  <option value="Mercedes-Benz">Mercedes-Benz</option>
+                  <option value="Porsche">Porsche</option>
+                  <option value="Audi">Audi</option>
+                  <option value="Volkswagen">Volkswagen</option>
+                  <option value="Range Rover">Range Rover / Land Rover</option>
+                  <option value="Diğer">Diğer</option>
+                </select>
+              </div>
+
+              <div class="input-field-block">
+                <label for="carModel">Model & Model Yılı *</label>
+                <input type="text" id="carModel" placeholder="Örn: M4 Competition / 2024" required>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="input-field-block">
+                <label for="carBrakes">Fren Donanımı / Kaliper Tipi *</label>
+                <select id="carBrakes">
+                  <option value="standard">Fabrika Çıkış Standart Fren</option>
+                  <option value="sport">M-Sport / AMG Performance / RS Fren</option>
+                  <option value="carbon">Karbon Seramik Fren Sistemi (Büyük Kaliper)</option>
+                  <option value="aftermarket">Özel Modifiye (Brembo / AP Racing vb.)</option>
+                </select>
+              </div>
+
+              <div class="input-field-block">
+                <label for="carChassis">Şasi Numarası (Opsiyonel / Hızlı Kontrol)</label>
+                <input type="text" id="carChassis" placeholder="17 haneli şasi no (Varsa)">
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Teslimat & Fatura Bilgileri Kartı -->
+          <div class="checkout-step-card">
+            <div class="step-card-header">
+              <span class="step-badge-num">2</span>
+              <h3 class="step-card-title">TESLİMAT & İLETİŞİM BİLGİLERİ</h3>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="input-field-block">
+                <label for="custName">Adınız Soyadınız *</label>
+                <input type="text" id="custName" placeholder="Ad Soyad" required>
+              </div>
+
+              <div class="input-field-block">
+                <label for="custPhone">Telefon Numaranız *</label>
+                <input type="tel" id="custPhone" placeholder="05XX XXX XX XX" required>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="input-field-block">
+                <label for="custEmail">E-Posta Adresiniz *</label>
+                <input type="email" id="custEmail" placeholder="ornek@email.com" required>
+              </div>
+
+              <div class="input-field-block">
+                <label for="custCity">İl / Şehir *</label>
+                <input type="text" id="custCity" placeholder="Örn: İstanbul" required>
+              </div>
+            </div>
+
+            <div class="input-field-block">
+              <label for="custAddress">Açık Teslimat Adresi *</label>
+              <textarea id="custAddress" rows="2" placeholder="Mahalle, Cadde, Sokak, No, Daire, İlçe" required></textarea>
+            </div>
+
+            <div class="input-field-block">
+              <label>Teslimat Yöntemi:</label>
+              <div style="display: flex; gap: 16px; margin-top: 6px;">
+                <label style="font-weight: 500; font-size: 0.8125rem; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                  <input type="radio" name="shippingType" value="cargo" checked>
+                  <span>Adrese Sigortalı Ahşap Kasa Kargo (Ücretsiz)</span>
+                </label>
+                <label style="font-weight: 500; font-size: 0.8125rem; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                  <input type="radio" name="shippingType" value="workshop">
+                  <span>Maslak / Ataşehir Servisinde Ücretsiz Montaj</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Ödeme Seçenekleri Kartı -->
+          <div class="checkout-step-card">
+            <div class="step-card-header">
+              <span class="step-badge-num">3</span>
+              <h3 class="step-card-title">ÖDEME SEÇENEKLERİ</h3>
+            </div>
+
+            <!-- Payment Method Tabs -->
+            <div class="payment-tabs">
+              <button type="button" class="payment-tab-btn active" data-target="paneCreditCard">
+                <span class="tab-icon"><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
+                <span class="tab-name">Kredi / Banka Kartı</span>
+                <span class="tab-desc">12 Taksit İmkanı</span>
+              </button>
+
+              <button type="button" class="payment-tab-btn" data-target="paneHavale">
+                <span class="tab-icon"><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
+                <span class="tab-name">Havale / EFT</span>
+                <span class="tab-desc">%5 Anında İndirim</span>
+              </button>
+
+              <button type="button" class="payment-tab-btn" data-target="paneAtolye">
+                <span class="tab-icon"><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+                <span class="tab-name">Atölyede Ödeme</span>
+                <span class="tab-desc">Montaj Sırasında</span>
+              </button>
+            </div>
+
+            <!-- Pane 1: Kredi Kartı -->
+            <div class="payment-pane active" id="paneCreditCard">
+              <div class="card-preview-box">
+                <div class="card-chip"></div>
+                <div class="card-num-display" id="prevCardNumber">•••• •••• •••• ••••</div>
+                <div class="card-meta-row">
+                  <div>
+                    <div style="opacity: 0.7; font-size: 0.65rem;">KART SAHİBİ</div>
+                    <div id="prevCardHolder">AD SOYAD</div>
+                  </div>
+                  <div>
+                    <div style="opacity: 0.7; font-size: 0.65rem;">SON KULLANMA</div>
+                    <div id="prevCardExpiry">AA/YY</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="input-field-block">
+                <label for="cardNumber">Kart Numarası *</label>
+                <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
+              </div>
+
+              <div class="input-field-block">
+                <label for="cardHolder">Kart Üzerindeki İsim *</label>
+                <input type="text" id="cardHolder" placeholder="Ad Soyad">
+              </div>
+
+              <div class="form-grid-2">
+                <div class="input-field-block">
+                  <label for="cardExpiry">Son Kullanma Tarihi (AA/YY) *</label>
+                  <input type="text" id="cardExpiry" placeholder="12/28" maxlength="5">
+                </div>
+
+                <div class="input-field-block">
+                  <label for="cardCvv">CVV / Güvenlik Kodu *</label>
+                  <input type="password" id="cardCvv" placeholder="•••" maxlength="4">
+                </div>
+              </div>
+
+              <!-- Taksit Tablosu -->
+              <div style="margin-top: 16px;">
+                <label style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
+                  Taksit Seçenekleri:
+                </label>
+                <table class="installment-table">
+                  <tbody>
+                    <tr>
+                      <td><input type="radio" name="installment" value="1" checked> Tek Çekim</td>
+                      <td style="font-weight: 700;" id="instPrice1">₺0</td>
+                      <td style="color: #16A34A; font-weight: 700;">Vade Farksız</td>
+                    </tr>
+                    <tr>
+                      <td><input type="radio" name="installment" value="3"> 3 Taksit</td>
+                      <td style="font-weight: 700;" id="instPrice3">₺0 x 3</td>
+                      <td style="color: #16A34A; font-weight: 700;">Vade Farksız</td>
+                    </tr>
+                    <tr>
+                      <td><input type="radio" name="installment" value="6"> 6 Taksit</td>
+                      <td style="font-weight: 700;" id="instPrice6">₺0 x 6</td>
+                      <td style="color: #16A34A; font-weight: 700;">Vade Farksız</td>
+                    </tr>
+                    <tr>
+                      <td><input type="radio" name="installment" value="12"> 12 Taksit</td>
+                      <td style="font-weight: 700;" id="instPrice12">₺0 x 12</td>
+                      <td style="color: #D97706; font-weight: 700;">%4.5 Vade Farkı</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Pane 2: Havale / EFT -->
+            <div class="payment-pane" id="paneHavale">
+              <div style="background: #F8FAFC; border: 1px solid var(--border-light); padding: 18px; border-radius: var(--radius-sm); margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                  <strong style="color: #0F172A;">Garanti BBVA - Kurumsal TL Hesabı</strong>
+                  <span style="background: #ECFCCB; color: #4D7C0F; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 4px;">%5 Nakit İndirimi</span>
+                </div>
+                <div style="font-family: monospace; font-size: 0.95rem; font-weight: 700; color: #0F172A; margin: 8px 0;">
+                  TR44 0006 2000 1234 5678 9012 34
+                </div>
+                <div style="font-size: 0.8125rem; color: var(--text-muted);">
+                  Alıcı: Janteez Otomotiv ve Dış Ticaret A.Ş.<br>
+                  Açıklama: Lütfen sipariş numaranızı ve plakanızı yazınız.
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 3: Atölyede Ödeme -->
+            <div class="payment-pane" id="paneAtolye">
+              <div style="background: #F8FAFC; border: 1px solid var(--border-light); padding: 18px; border-radius: var(--radius-sm);">
+                <h4 style="font-family: var(--font-ui); font-size: 0.9375rem; margin-bottom: 6px;">Maslak veya Ataşehir Montaj Merkezinde Ödeme</h4>
+                <p style="font-size: 0.8125rem; color: var(--text-muted); line-height: 1.5;">
+                  Siparişiniz onaylandığında jantlarınız seçtiğiniz atölyemize sevk edilir. Montaj ve balans işlemleri aracınıza uygulandıktan sonra ödemenizi kredi kartı veya nakit olarak servisimizde gerçekleştirebilirsiniz.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Sağ Sipariş Özeti Sütunu -->
+        <div class="order-summary-sidebar">
+          <div class="summary-card">
+            <h3 style="font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 16px;">SİPARİŞ ÖZETİ</h3>
+
+            <div id="checkoutCartItems">
+              <!-- Dinamik Sepet Ürünleri -->
+            </div>
+
+            <div class="coupon-box">
+              <input type="text" id="couponCodeInput" placeholder="KUPON KODU (örn: JANTEEZ10)">
+              <button type="button" id="btnApplyCoupon" onclick="applyCoupon()">Uygula</button>
+            </div>
+            <div id="couponNotice" style="display: none; font-size: 0.75rem; color: #16A34A; margin-bottom: 12px; font-weight: 700;"></div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.8125rem; color: var(--text-muted); padding-top: 10px; border-top: 1px solid var(--border-light);">
+              <div style="display: flex; justify-content: space-between;">
+                <span>Ara Toplam</span>
+                <span id="summarySubtotal" style="font-weight: 700; color: var(--text-main);">₺0</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>İndirim Tutarı</span>
+                <span id="summaryDiscount" style="font-weight: 700; color: #16A34A;">₺0</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Özel Ahşap Kasa Kargo</span>
+                <span style="font-weight: 700; color: #16A34A;">ÜCRETSİZ</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Lazerli Balans & Montaj</span>
+                <span style="font-weight: 700; color: #16A34A;">HEDİYE</span>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 800; color: #0F172A; padding-top: 12px; border-top: 1px solid var(--border-light); margin-top: 8px;">
+                <span>Toplam (KDV Dahil):</span>
+                <span id="summaryTotal" style="color: #0F172A; background: #C6F566; padding: 2px 8px; border-radius: 4px;">₺0</span>
+              </div>
+            </div>
+
+            <!-- Sözleşme Onay Kutusu -->
+            <div style="margin: 20px 0 16px;">
+              <label style="font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="contractAgree" required checked style="margin-top: 3px;">
+                <span><a href="#" style="text-decoration: underline;">Ön Bilgilendirme Formu</a> ve <a href="#" style="text-decoration: underline;">Mesafeli Satış Sözleşmesi</a>'ni okudum, araç fitment şartlarını onaylıyorum.</span>
+              </label>
+            </div>
+
+            <button type="button" class="btn-checkout-action" id="btnSubmitOrder" onclick="completeOrder()">
+              <svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> SİPARİŞİ VE FİTMENTİ ONAYLA
+            </button>
+
+            <div style="display: flex; justify-content: center; gap: 10px; margin-top: 14px; font-size: 0.75rem; color: var(--text-muted);">
+              <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> 3D Secure</span> • <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 9.4l-9-5.19M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Sigortalı Sevkiyat</span> • <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> %100 Uyum</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Sipariş Başarılı Teşekkür Ekranı -->
+    <div class="order-success-screen" id="orderSuccessScreen">
+      <div class="success-icon-badge"><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <span style="font-family: var(--font-ui); font-size: 0.8125rem; font-weight: 800; color: #16A34A; text-transform: uppercase;">Siparişiniz Başarıyla Alındı!</span>
+      <h2 style="font-family: var(--font-heading); font-size: 2rem; margin: 10px 0;">TEŞEKKÜR EDERİZ</h2>
+      
+      <div style="background: #F8FAFC; border: 1px solid var(--border-light); padding: 16px; border-radius: var(--radius-sm); margin: 20px 0; font-size: 0.875rem;">
+        <div>Sipariş Takip Kodu: <strong id="successOrderCode" style="color: var(--primary-accent); font-family: monospace; font-size: 1.1rem;">JNT-2026-94812</strong></div>
+        <div style="color: var(--text-muted); margin-top: 4px;">Aracınız: <strong id="successCarInfo">BMW M4 Competition</strong></div>
+      </div>
+
+      <p style="color: var(--text-muted); font-size: 0.9375rem; line-height: 1.6; margin-bottom: 24px;">
+        Teknik fitment ekibimiz verdiğiniz araç ve fren verilerini üretici teknik belgeleriyle eşleştirerek <strong>30 dakika içinde</strong> telefon ve e-posta yoluyla nihai onay raporunuzu iletecektir.
+      </p>
+
+      <div style="display: flex; justify-content: center; gap: 12px;">
+        <a href="/anasayfa/" class="btn-card-details" style="padding: 12px 24px;">Ana Sayfaya Dön</a>
+        <a href="https://wa.me/905300000000?text=Merhaba,%20siparişim%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" class="btn-checkout-action" style="width: auto; padding: 12px 24px;">
+          WhatsApp ile Takip Et
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="template-footer">
+    <div class="container">
+      <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+        <p>&copy; 2026 JANTEEZ Wheels. Tüm hakları saklıdır. janteez.com</p>
+        <div class="payment-badges">
+          <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> VISA</span>
+          <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Mastercard</span>
+          <span><svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Troy</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js?v=20261208_13"></script>
+  <script src="js/checkout.js?v=20261208_6"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
