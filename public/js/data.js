@@ -1751,19 +1751,31 @@ let WHEEL_PRODUCTS = (() => {
 window.JANTEEZ_PRODUCTS_READY = (async () => {
   try {
     if (typeof fetch === 'undefined' || window.location.protocol === 'file:') {
-      return WHEEL_PRODUCTS;
+      return { products: WHEEL_PRODUCTS, updated: false };
     }
-    const res = await fetch('/api/products', { cache: 'no-store' });
-    if (!res.ok) return WHEEL_PRODUCTS;
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
+    const res = await fetch('/api/products', {
+      cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined
+    });
+    if (timer) clearTimeout(timer);
+    if (!res.ok) return { products: WHEEL_PRODUCTS, updated: false };
     const data = await res.json();
     if (data && Array.isArray(data.products) && data.products.length > 0) {
+      const prevJson = JSON.stringify(WHEEL_PRODUCTS);
+      const nextJson = JSON.stringify(data.products);
+      const updated = prevJson !== nextJson;
       WHEEL_PRODUCTS = data.products;
-      try {
-        localStorage.setItem(JANTEEZ_STORAGE_KEY, JSON.stringify(WHEEL_PRODUCTS));
-      } catch (e) {}
+      if (updated) {
+        try {
+          localStorage.setItem(JANTEEZ_STORAGE_KEY, nextJson);
+        } catch (e) {}
+      }
+      return { products: WHEEL_PRODUCTS, updated };
     }
   } catch (e) {
-    // API erişilemezse localStorage / varsayılan katalog ile devam et
+    // API erişilemezse veya zaman aşımına uğrarsa localStorage / varsayılan katalog ile devam et
   }
-  return WHEEL_PRODUCTS;
+  return { products: WHEEL_PRODUCTS, updated: false };
 })();

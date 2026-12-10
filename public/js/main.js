@@ -27,10 +27,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   updateCartBadges();
   initContactQuotePrefill();
 
-  if (window.JANTEEZ_PRODUCTS_READY) {
-    await window.JANTEEZ_PRODUCTS_READY;
-  }
-
   initHeroSelector();
   initFeaturedGrid();
 
@@ -42,6 +38,20 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Tekil ürün detay sayfası
   if (document.getElementById('productDetailRoot')) {
     initProductDetailPage();
+  }
+
+  // Arka planda API'den güncel ürün/stok bilgisini çek; yalnızca değişiklik varsa yenile
+  if (window.JANTEEZ_PRODUCTS_READY) {
+    const result = await window.JANTEEZ_PRODUCTS_READY;
+    if (result && result.updated) {
+      initFeaturedGrid();
+      if (document.getElementById('productsContainer')) {
+        initCatalogPage();
+      }
+      if (document.getElementById('productDetailRoot')) {
+        initProductDetailPage();
+      }
+    }
   }
 });
 
@@ -396,13 +406,16 @@ function initFeaturedGrid() {
     attachCardEvents();
   }
 
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderFeatured(btn.dataset.filter);
+  if (!container.dataset.eventsBound) {
+    container.dataset.eventsBound = '1';
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderFeatured(btn.dataset.filter);
+      });
     });
-  });
+  }
 
   renderFeatured('all');
 }
@@ -490,7 +503,7 @@ function initCatalogPage() {
     return hasCompatAlias || hasPcdMatch;
   }
 
-  if (brandFilter) {
+  if (brandFilter && brandFilter.options.length <= 1) {
     const brands = [...new Set(WHEEL_PRODUCTS.map(p => p.brand))];
     brands.forEach(b => {
       const opt = document.createElement('option');
@@ -501,26 +514,29 @@ function initCatalogPage() {
     });
   }
 
-  tabs.forEach(tab => {
-    if (tab.dataset.category === activeCategory) {
-      tab.classList.add('active');
-    } else {
-      tab.classList.remove('active');
-    }
+  if (!container.dataset.eventsBound) {
+    container.dataset.eventsBound = '1';
+    tabs.forEach(tab => {
+      if (tab.dataset.category === activeCategory) {
+        tab.classList.add('active');
+      } else {
+        tab.classList.remove('active');
+      }
 
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      activeCategory = tab.dataset.category;
-      applyFilters();
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeCategory = tab.dataset.category;
+        applyFilters();
+      });
     });
-  });
 
-  if (searchInput) searchInput.addEventListener('input', applyFilters);
-  if (brandFilter) brandFilter.addEventListener('change', applyFilters);
-  if (diameterFilter) diameterFilter.addEventListener('change', applyFilters);
-  if (pcdFilter) pcdFilter.addEventListener('change', applyFilters);
-  if (sortFilter) sortFilter.addEventListener('change', applyFilters);
+    if (searchInput) searchInput.addEventListener('input', applyFilters);
+    if (brandFilter) brandFilter.addEventListener('change', applyFilters);
+    if (diameterFilter) diameterFilter.addEventListener('change', applyFilters);
+    if (pcdFilter) pcdFilter.addEventListener('change', applyFilters);
+    if (sortFilter) sortFilter.addEventListener('change', applyFilters);
+  }
 
   function applyFilters() {
     let filtered = [...WHEEL_PRODUCTS];
@@ -536,10 +552,10 @@ function initCatalogPage() {
     const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
     if (query) {
       filtered = filtered.filter(p =>
-        p.name.toLowerCase().includes(query) ||
-        p.brand.toLowerCase().includes(query) ||
-        p.categoryLabel.toLowerCase().includes(query) ||
-        p.description.toLowerCase().includes(query)
+        (p.name || '').toLowerCase().includes(query) ||
+        (p.brand || '').toLowerCase().includes(query) ||
+        (p.categoryLabel || '').toLowerCase().includes(query) ||
+        (p.description || '').toLowerCase().includes(query)
       );
     }
 
@@ -550,7 +566,7 @@ function initCatalogPage() {
 
     const selectedDiameter = diameterFilter ? diameterFilter.value : '';
     if (selectedDiameter) {
-      filtered = filtered.filter(p => p.specs.diameter.includes(selectedDiameter));
+      filtered = filtered.filter(p => (p.specs?.diameter || '').includes(selectedDiameter));
     }
 
     const selectedPcd = pcdFilter ? pcdFilter.value : '';
@@ -991,7 +1007,8 @@ function initProductDetailPage() {
     document.getElementById('cdSecs').textContent = `${String(s).padStart(2, '0')} sn`;
   };
   updateCd();
-  setInterval(updateCd, 1000);
+  if (window.__janteezCdTimer) clearInterval(window.__janteezCdTimer);
+  window.__janteezCdTimer = setInterval(updateCd, 1000);
 
   // Hızlı araç uyumluluk kontrolü
   const toggleCarBtn = document.getElementById('pdToggleCarCheckBtn');
@@ -1160,10 +1177,11 @@ function closeModal() {
 
 
 /* ==========================================================================
-   NEW YEAR LIGHT SNOWFALL (GPU FRIENDLY CANVAS)
+   NEW YEAR LIGHT SNOWFALL (GPU FRIENDLY OFFSCREEN SPRITE CANVAS)
    ========================================================================== */
 function initNewYearSnow() {
   if (document.getElementById('nySnowCanvas')) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const canvas = document.createElement('canvas');
   canvas.id = 'nySnowCanvas';
@@ -1171,53 +1189,86 @@ function initNewYearSnow() {
   canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9998;';
   document.body.appendChild(canvas);
 
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { alpha: true });
   if (!ctx) return;
+
+  // Tek seferlik yumuşak parlamalı kar tanesi sprite'ı (her karede shadowBlur hesaplamasını önler)
+  const sprite = document.createElement('canvas');
+  sprite.width = 16;
+  sprite.height = 16;
+  const sctx = sprite.getContext('2d');
+  const grad = sctx.createRadialGradient(8, 8, 1, 8, 8, 7.5);
+  grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+  grad.addColorStop(0.55, 'rgba(224, 242, 254, 0.75)');
+  grad.addColorStop(1, 'rgba(148, 197, 255, 0)');
+  sctx.fillStyle = grad;
+  sctx.fillRect(0, 0, 16, 16);
 
   let w = (canvas.width = window.innerWidth);
   let h = (canvas.height = window.innerHeight);
+  let resizeTimer = null;
 
   window.addEventListener('resize', () => {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }, 150);
   });
 
-  const count = w < 768 ? 85 : 150;
+  const count = w < 768 ? 50 : 90;
   const flakes = Array.from({ length: count }, () => ({
     x: Math.random() * w,
     y: Math.random() * h,
-    r: 1.6 + Math.random() * 2.8,
-    vy: 0.65 + Math.random() * 1.2,
-    vx: (Math.random() - 0.5) * 0.45,
-    alpha: 0.5 + Math.random() * 0.42,
+    size: 5 + Math.random() * 7,
+    vy: 0.7 + Math.random() * 1.15,
+    vx: (Math.random() - 0.5) * 0.4,
+    alpha: 0.48 + Math.random() * 0.44,
     phase: Math.random() * Math.PI * 2
   }));
 
-  function tick() {
-    ctx.clearRect(0, 0, w, h);
-    ctx.shadowColor = 'rgba(148, 197, 255, 0.55)';
-    ctx.shadowBlur = 4;
-    for (const f of flakes) {
-      f.phase += 0.018;
-      f.y += f.vy;
-      f.x += f.vx + Math.sin(f.phase) * 0.35;
+  let rafId = null;
+  let lastTime = 0;
+  const frameInterval = 1000 / 36; // 36fps sabit akıcı kar, yüksek Hz ekranlarda GPU yormaz
 
-      if (f.y > h + 6) {
-        f.y = -6;
-        f.x = Math.random() * w;
-      }
-      if (f.x > w + 6) f.x = -6;
-      else if (f.x < -6) f.x = w + 6;
-
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
-      ctx.fill();
+  function tick(now) {
+    if (document.hidden) {
+      rafId = null;
+      return;
     }
-    requestAnimationFrame(tick);
+    if (now - lastTime >= frameInterval) {
+      const dt = Math.min(2.5, (now - lastTime) / 28 || 1);
+      lastTime = now;
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.phase += 0.02 * dt;
+        f.y += f.vy * dt;
+        f.x += (f.vx + Math.sin(f.phase) * 0.35) * dt;
+
+        if (f.y > h + 10) {
+          f.y = -10;
+          f.x = Math.random() * w;
+        }
+        if (f.x > w + 10) f.x = -10;
+        else if (f.x < -10) f.x = w + 10;
+
+        ctx.globalAlpha = f.alpha;
+        ctx.drawImage(sprite, f.x, f.y, f.size, f.size);
+      }
+      ctx.globalAlpha = 1;
+    }
+    rafId = requestAnimationFrame(tick);
   }
 
-  requestAnimationFrame(tick);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !rafId) {
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+  });
+
+  rafId = requestAnimationFrame(tick);
 }
 
 /* ==========================================================================
