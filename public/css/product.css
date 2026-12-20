@@ -30,7 +30,7 @@
 /* 2) YATAY ŞASİ KONTROL ŞERİDİ + ALT 4 SÜTUNLU EDİTORYAL IZGARA */
 .acg-deck-band{background:linear-gradient(132deg,#FFFFFF 0%,#FFFFFF 35%,#ECF0F6 35.1%,#F3F6FA 100%);padding:28px 0 68px;border-top:1px solid rgba(226,232,240,0.6)}
 .acg-deck-band .container{max-width:1420px}
-.acg-fit-strip{background:#FFFFFF;border-left:4px solid var(--primary-accent);box-shadow:0 12px 32px rgba(15,23,42,0.05);padding:20px 26px;margin-bottom:26px;display:grid;gap:14px}
+.acg-fit-strip{background:#FFFFFF;border-left:4px solid var(--primary-accent);box-shadow:0 12px 32px rgba(9,12,16,0.05);padding:20px 26px;margin-bottom:26px;display:grid;gap:14px}
 .acg-fit-strip-main{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:center}
 .acg-fit-strip-head{display:flex;align-items:center;gap:14px}
 .acg-fit-strip-ico{width:44px;height:44px;border-radius:50%;background:#ECFCCB;color:#3F6212;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
@@ -43,7 +43,7 @@
 .acg-float-detail img{max-width:340px;width:100%;height:auto;object-fit:contain;transition:transform 0.35s ease}
 .acg-float-detail:hover img{transform:scale(1.05)}
 
-.acg-card{background:#FFFFFF;padding:26px 24px;box-shadow:0 12px 32px rgba(15,23,42,0.045);display:flex;flex-direction:column;justify-content:space-between}
+.acg-card{background:#FFFFFF;padding:26px 24px;box-shadow:0 12px 32px rgba(9,12,16,0.045);display:flex;flex-direction:column;justify-content:space-between}
 .acg-card-h2{font-size:1rem;font-weight:900;letter-spacing:0.5px;color:var(--text-main);margin-bottom:14px}
 .acg-card-sub{font-size:0.82rem;font-weight:800;color:var(--accent-volt-dark);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;display:block}
 .acg-card p{font-size:0.85rem;color:#64748B;line-height:1.68;margin-bottom:14px}
@@ -94,7 +94,7 @@
 .acg-related{background:#FFFFFF;padding:56px 0 64px;border-top:1px solid var(--border-light)}
 .wheel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .wheel-card{background:#F8FAFC;border:1px solid transparent;border-radius:14px;padding:22px 18px;text-align:center;transition:var(--transition);display:flex;flex-direction:column;position:relative;height:100%}
-.wheel-card:hover{background:#FFFFFF;border-color:var(--border-light);box-shadow:0 14px 34px rgba(15,23,42,0.07);transform:translateY(-4px)}
+.wheel-card:hover{background:#FFFFFF;border-color:var(--border-light);box-shadow:0 14px 34px rgba(9,12,16,0.07);transform:translateY(-4px)}
 .wheel-card-badge{position:absolute;top:14px;left:14px;font-size:0.66rem;font-weight:800;text-transform:uppercase;padding:3px 9px;border-radius:999px}
 .badge-forged{background:#FEF3C7;color:#B45309}
 .badge-flow{background:#ECFCCB;color:#3F6212}
@@ -107,7 +107,7 @@
 .wheel-card-actions{display:flex;gap:8px;margin-top:auto}
 .btn-card-details{flex:1;background:#FFFFFF;color:var(--text-main);border:1px solid var(--border-light);padding:9px 10px;border-radius:var(--radius-sm);font-size:0.73rem;font-weight:800;text-transform:uppercase;text-align:center}
 .btn-card-details:hover{background:#E2E8F0}
-.btn-card-quote{flex:1;background:#0F172A;color:#FFFFFF;padding:9px 10px;border-radius:var(--radius-sm);font-size:0.73rem;font-weight:800;text-transform:uppercase;text-align:center}
+.btn-card-quote{flex:1;background:#090C10;color:#FFFFFF;padding:9px 10px;border-radius:var(--radius-sm);font-size:0.73rem;font-weight:800;text-transform:uppercase;text-align:center}
 .btn-card-quote:hover{background:var(--primary-accent);color:#090C0E}
 
 @media(max-width:1180px){

@@ -11,7 +11,7 @@ $TR   = [Globalization.CultureInfo]::GetCultureInfo('tr-TR')
 $Inv  = [Globalization.CultureInfo]::InvariantCulture
 
 $Site  = 'https://www.janteez.com'
-$Ver   = '20261220_9'
+$Ver   = '20261220_15'
 $Today = '2026-12-20'
 $Contact = @{
   Phone = '+90 (212) 800 24 24'; PhoneHref = '+902128002424'
@@ -154,12 +154,13 @@ $TechNote = @{
 $Wheels = @(foreach ($p in $Products) {
   $bm = $Brands[$p.brand]
   $seg = ($p.url.Trim('/') -split '/')[-1]
-  $slug = if ($p.id -eq 'bbs-fir') { 'bbs-fi-r' } else { "$($bm.Slug)-$seg" }
+  $modelSlug = if ($p.id -eq 'bbs-fir') { 'fi-r' } else { $seg }
+  $flatSlug = "$($bm.Slug)-$modelSlug"
   $dia = @(Nums $p.specs.diameter); $wid = @(Nums $p.specs.width); $et = @(Nums $p.specs.et); $wt = @(Nums $p.specs.weight)
   $tech = if ($TechOf.ContainsKey($p.id)) { $TechOf[$p.id] } else { 'cast' }
   $dMin = [int]$dia[0]; $dMax = [int]$dia[-1]
   [pscustomobject]@{
-    Id = $p.id; Slug = $slug; Url = "/jant/$slug/"; OldUrl = $p.url
+    Id = $p.id; Slug = $modelSlug; FlatSlug = $flatSlug; Url = "/jant/$($bm.Slug)/$modelSlug/"; OldUrl = $p.url
     BrandName = $bm.Name; BrandSlug = $bm.Slug; BrandUrl = "/marka/$($bm.Slug)-jant/"
     Model = $p.name; Full = "$($bm.Name) $($p.name)"; Category = $p.category; Tech = $tech
     Badge = $p.badge; Desc = $p.description
@@ -180,7 +181,7 @@ $BrandModels = @{}; foreach ($k in $Brands.Keys) { $BrandModels[$k] = @($Wheels 
 function DiaSpan($ws) { $a = ($ws | Measure-Object DiaMin -Minimum).Minimum; $b = ($ws | Measure-Object DiaMax -Maximum).Maximum; if ($a -eq $b) { "$a inç" } else { "$a–$b inç" } }
 function KgSpan($ws) { $s = @($ws | Sort-Object Kg); if ($s.Count -eq 1) { return $s[0].WeightText }; "$(Kg $s[0].Kg) – $(Kg $s[-1].Kg) kg" }
 function PcdSet($ws) { (@($ws | ForEach-Object { $_.Pcds }) | Sort-Object -Unique) -join ' · ' }
-function TechLink([string]$k) { "<a href='/koleksiyon/$($Techs[$k].Slug)/'>$($Techs[$k].Title)</a>" }
+function TechLink([string]$k) { "<a href='/kategori/$($Techs[$k].Slug)/'>$($Techs[$k].Title)</a>" }
 
 function WheelCard($w, [string]$mode = 'lazy') {
   $t = $Techs[$w.Tech]
@@ -215,25 +216,40 @@ $OrgRef = @{ '@id' = "$Site/#organization" }
 
 # ---------------------------------------------------------------- Header & Footer
 $NavItems = @(
-  @('/koleksiyon/forged-jantlar/', 'Forged Jantlar'),
-  @('/koleksiyon/flow-forming-jantlar/', 'Flow Forming Jantlar'),
-  @('/koleksiyon/dokum-jantlar/', 'Döküm Jantlar'),
+  @('/kategori/', 'Kategoriler'),
   @('/marka/', 'Markalar'),
   @('/rehber/', 'Rehber'),
   @('/hakkimizda/', 'Hakkımızda'),
   @('/iletisim/', 'İletişim')
 )
 
+$IcoCaret = "<svg class='nav-dd-caret' viewBox='0 0 24 24' aria-hidden='true'><polyline points='6 9 12 15 18 9'/></svg>"
 function Header([string]$cur) {
   $links = foreach ($n in $NavItems) {
     $ac = if ($cur -eq $n[0]) { " aria-current='page'" } elseif ($cur -and $cur.StartsWith($n[0])) { " aria-current='true'" } else { '' }
-    "<a href='$($n[0])' class='site-nav-link'$ac>$($n[1])</a>"
+    if ($n[0] -eq '/kategori/') {
+      $sub = ($Techs.Keys | ForEach-Object {
+        $t = $Techs[$_]; $u = "/kategori/$($t.Slug)/"
+        $sc = if ($cur -eq $u) { " aria-current='page'" } else { '' }
+        "<li><a href='$u'$sc>$($t.Title)</a></li>"
+      }) -join ''
+      "<div class='nav-dd'><a href='$($n[0])' class='site-nav-link nav-dd-trigger'$ac aria-haspopup='true' aria-expanded='false'>$($n[1])$IcoCaret</a><ul class='nav-dd-menu' aria-label='Jant kategorileri'>$sub</ul></div>"
+    } elseif ($n[0] -eq '/marka/') {
+      $sub = ($Brands.Keys | ForEach-Object {
+        $b = $Brands[$_]; $u = "/marka/$($b.Slug)-jant/"
+        $sc = if ($cur -eq $u) { " aria-current='page'" } else { '' }
+        "<li><a href='$u'$sc>$($b.Name)</a></li>"
+      }) -join ''
+      "<div class='nav-dd'><a href='$($n[0])' class='site-nav-link nav-dd-trigger'$ac aria-haspopup='true' aria-expanded='false'>$($n[1])$IcoCaret</a><ul class='nav-dd-menu nav-dd-grid' aria-label='Jant markaları'>$sub</ul></div>"
+    } else {
+      "<a href='$($n[0])' class='site-nav-link'$ac>$($n[1])</a>"
+    }
   }
   "<header class='main-header'><div class='container header-container'><a href='/' class='brand-logo-area'><img src='/assets/logo/janteez-logo-h80.webp' width='290' height='80' alt='JANTEEZ' class='site-logo'></a><nav class='site-nav' id='siteNav' aria-label='Ana menü'>$($links -join '')</nav><div class='header-actions'><a href='/iletisim/' class='btn-header-cta'>$IcoGear <span>Fitment Danışmanı</span></a><button type='button' class='mobile-menu-btn' id='mobileMenuBtn' aria-label='Menüyü aç' aria-expanded='false'>$IcoMenu</button></div></div></header>"
 }
 
-$fTech = ($Techs.Keys | ForEach-Object { "<li><a href='/koleksiyon/$($Techs[$_].Slug)/'>$($Techs[$_].Title)</a></li>" }) -join ''
-$fBrand = ($Brands.Keys | ForEach-Object { "<li><a href='/marka/$($Brands[$_].Slug)-jant/'>$($Brands[$_].Name) Jantlar</a></li>" }) -join ''
+$fTech = ($Techs.Keys | ForEach-Object { "<li><a href='/kategori/$($Techs[$_].Slug)/'>$($Techs[$_].Title)</a></li>" }) -join ''
+$fBrand = ($Brands.Keys | ForEach-Object { "<li><a href='/marka/$($Brands[$_].Slug)-jant/'>$($Brands[$_].Name)</a></li>" }) -join ''
 $Footer = @"
 <footer class='template-footer'><div class='container'><div class='footer-top-grid'>
 <div><img src='/assets/logo/janteez-logo-disi-h80.webp' width='290' height='80' alt='JANTEEZ' class='footer-logo' loading='lazy' decoding='async'><p style='line-height:1.65;margin-bottom:14px'>Performans ve OEM+ jant markaları, şasi koduna göre doğrulanmış bijon/ofset uyumu ve Türkiye geneli sigortalı sevkiyat.</p><p>$IcoPhone <a href='tel:$($Contact.PhoneHref)'>$($Contact.Phone)</a><br>$IcoMail <a href='mailto:$($Contact.Email)'>$($Contact.Email)</a></p></div>
@@ -297,9 +313,9 @@ function ToolbarPills($items, [string]$currentUrl) {
   "<div class='catalog-toolbar'><div class='filter-pills'>$p</div><a href='/iletisim/' class='btn-volt' style='padding:8px 16px;font-size:0.76rem'>$IcoGear Araca Göre Uyum Sor</a></div>"
 }
 $TechPills = @(
-  @('/koleksiyon/forged-jantlar/', 'Forged Jantlar (3)'),
-  @('/koleksiyon/flow-forming-jantlar/', 'Flow Forming Jantlar (11)'),
-  @('/koleksiyon/dokum-jantlar/', 'Döküm Jantlar (13)'),
+  @('/kategori/forged-jantlar/', 'Forged Jantlar (3)'),
+  @('/kategori/flow-forming-jantlar/', 'Flow Forming Jantlar (11)'),
+  @('/kategori/dokum-jantlar/', 'Döküm Jantlar (13)'),
   @('/marka/', 'Tüm Markalar (8)')
 )
 $BrandPills = @($Brands.Keys | ForEach-Object { , @("/marka/$($Brands[$_].Slug)-jant/", "$($Brands[$_].Name) Jantlar ($($BrandModels[$_].Count))") })
@@ -417,13 +433,16 @@ foreach ($w in $Wheels) {
     additionalProperty = $props
   }
   $desc = "$($w.Full) jant özellikleri: $($w.DiaText), $($w.WidthText), $($w.Pcd), $($w.EtText), $(Kg $w.Kg) kg. $($t.Short) üretim, araç uyumluluk kontrolü ve teklif formu."
-  Save $w.Url (Layout -Path $w.Url -Title "$($w.Full) Jant Özellikleri | JANTEEZ" -Desc $desc -Css @('product', 'form') -Body $body -LdList @($prodLd, (CrumbLd $crumb)) -Js @('product', 'form') -Preload ('/' + $imgAngle.TrimStart('/')) -OgImage ('/' + $imgFront.TrimStart('/')) -Nav "/koleksiyon/$($t.Slug)/")
+  Save $w.Url (Layout -Path $w.Url -Title "$($w.Full) Jant Özellikleri | JANTEEZ" -Desc $desc -Css @('product', 'form') -Body $body -LdList @($prodLd, (CrumbLd $crumb)) -Js @('product', 'form') -Preload ('/' + $imgAngle.TrimStart('/')) -OgImage ('/' + $imgFront.TrimStart('/')) -Nav "/kategori/$($t.Slug)/")
 }
 
-# ---------------------------------------------------------------- 2) 3 KOLEKSİYON SAYFASI (/koleksiyon/*/)
+# ---------------------------------------------------------------- 2) 3 KATEGORİ SAYFASI + KATEGORİ DİZİNİ (/kategori/*)
+$catSummaryRows = @()
+$catHubCards = @()
 foreach ($k in $Techs.Keys) {
-  $t = $Techs[$k]; $ws = @($Wheels | Where-Object { $_.Tech -eq $k } | Sort-Object Kg); $path = "/koleksiyon/$($t.Slug)/"
-  $crumb = @(@('Ana Sayfa', '/'), @($t.Title, $path))
+  $t = $Techs[$k]; $ws = @($Wheels | Where-Object { $_.Tech -eq $k } | Sort-Object Kg); $path = "/kategori/$($t.Slug)/"
+  $crumb = @(@('Ana Sayfa', '/'), @('Kategoriler', '/kategori/'), @($t.Title, $path))
+  $brandNames = (@($ws | Select-Object -ExpandProperty BrandName -Unique)) -join ' · '
   $brandLinks = (@($ws | Select-Object -ExpandProperty BrandName -Unique) | ForEach-Object { $bn = $_; $bw = $ws | Where-Object BrandName -eq $bn | Select-Object -First 1; "<a href='$($bw.BrandUrl)'>$bn</a>" }) -join ' · '
   $rows = @($ws | Sort-Object KgInch, Kg | ForEach-Object { , @("<a href='$($_.Url)'>$(H $_.Full)</a>", $_.DiaText, $_.WidthText, $_.Pcd, $_.EtText, $_.WeightText) })
 
@@ -438,7 +457,21 @@ foreach ($k in $Techs.Keys) {
   $desc = "$($t.Title): $($ws.Count) model, $(DiaSpan $ws) çap ve $(KgSpan $ws) ağırlık aralığı. PCD, ET ofset tablosu ve araca özel fitment desteği."
   $entries = @($ws | ForEach-Object { , @($_.Url, $_.Full) })
   Save $path (Layout -Path $path -Title "$($t.Title) | JANTEEZ" -Desc $desc -Css @('category') -Body $body -LdList @((CollectionLd $path $t.Title $desc $entries), (CrumbLd $crumb)) -Nav $path)
+
+  $catSummaryRows += , @("<a href='$path'>$($t.Title)</a>", "$($ws.Count) Model", (DiaSpan $ws), (KgSpan $ws), $brandNames)
+  $catHubCards += "<li><article class='wheel-card'><span class='wheel-card-badge $($t.Badge)'>$($ws.Count) Model</span><a href='$path' class='wheel-card-img'>" + (Img $t.HeroImg $t.Title 'eager') + "</a><h3><a href='$path'>$($t.Title)</a></h3><p class='wheel-card-specs'>$(DiaSpan $ws) · $(KgSpan $ws)</p><p class='cat-hub-desc'>$($t.Def)</p><div class='wheel-card-actions'><a href='$path' class='btn-card-quote'>Jantları Gör</a></div></article></li>"
 }
+
+$path = '/kategori/'
+$crumb = @(@('Ana Sayfa', '/'), @('Kategoriler', $path))
+$desc = 'Forged jantlar, Flow Forming jantlar ve Döküm jantlar. Üretim teknolojilerine göre 3 kategori ve 27 modelin ağırlık, çap ve marka karşılaştırması.'
+$body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>3 Kategori · $($Wheels.Count) Model</span><h1>Jant Kategorileri</h1><p>Forged (dövme), flow forming ve döküm üretim teknolojilerine göre jant kategorilerini inceleyin.</p></div></section>" +
+  "<div class='container'>$(ToolbarPills $TechPills $path)" +
+  "<section class='section-block' style='padding-top:0' aria-labelledby='s-cgrid'><h2 class='section-heading-title' id='s-cgrid' style='font-size:1.35rem;margin-bottom:20px'>Üretim Teknolojisine Göre Jantlar</h2><ul class='cat-hub-grid'>$($catHubCards -join '')</ul></section>" +
+  "<section class='section-block' style='padding-top:0' aria-labelledby='s-ctbl'><h2 class='section-heading-title' id='s-ctbl' style='font-size:1.35rem;margin-bottom:16px'>Kategori Karşılaştırma Tablosu</h2>" + (SpecTable 'Kategorilere Göre Model Sayısı, Çap ve Ağırlık Aralığı' @('Kategori', 'Model', 'Çap Aralığı', 'Birim Ağırlık', 'Markalar') $catSummaryRows) +
+  "<div class='cta-dark-box'><h2>Aracınız İçin Hangi Kategori Uygun?</h2><p>Sürüş tarzınıza, ağırlık hedefinize ve fren kaliper boşluğunuza göre doğru üretim sınıfını birlikte belirleyelim.</p><a href='/iletisim/' class='btn-volt'>Fitment Danışmanına Sor</a></div></section></div>"
+$entries = @($Techs.Keys | ForEach-Object { , @("/kategori/$($Techs[$_].Slug)/", $Techs[$_].Title) })
+Save $path (Layout -Path $path -Title 'Jant Kategorileri: Forged, Flow Forming ve Döküm Jantlar | JANTEEZ' -Desc $desc -Css @('category') -Body $body -LdList @((CollectionLd $path 'Jant Kategorileri' $desc $entries), (CrumbLd $crumb)) -Nav $path)
 
 # ---------------------------------------------------------------- 3) 8 MARKA SAYFASI + MARKA DİZİNİ (/marka/*)
 $brandSummaryRows = @()
@@ -517,7 +550,7 @@ Guide 'et-degeri-nedir' 'Ofset & Fitment Matematiği' 'Jant ET Değeri (Offset) 
   @(@('ET değeri jantın neresinde yazar?', 'Jantın iç kollarının arkasında veya göbek çevresinde genişlik bilgisiyle birlikte (örneğin 8.5Jx19 ET35 şeklinde) kabartma olarak yer alır.'),
     @('Spacer kullanmak ET değerini nasıl etkiler?', 'Spacer kalınlığı mevcut ET değerinden düşülür. ET40 bir janta 12 mm spacer takıldığında efektif ofset ET28 olur.'),
     @('Kademeli (staggered) kurulumda ön ve arka ET neden farklıdır?', 'Arkadan itişli performans araçlarında arka jant daha geniş (ör. ön 8.5J, arka 10.0J) seçildiği için çamurluk hizasını dengelemek adına arka ET değeri farklı kalibre edilir.')) `
-  @(@('/rehber/pcd-bijon-araligi-nedir/', 'Bijon Aralığı (PCD) Nedir?'), @('/rehber/merkez-capi-cb-nedir/', 'Merkez Çapı (CB) Nedir?'), @('/koleksiyon/flow-forming-jantlar/', 'Flow Forming Jantlar'))
+  @(@('/rehber/pcd-bijon-araligi-nedir/', 'Bijon Aralığı (PCD) Nedir?'), @('/rehber/merkez-capi-cb-nedir/', 'Merkez Çapı (CB) Nedir?'), @('/kategori/flow-forming-jantlar/', 'Flow Forming Jantlar'))
 
 # 4b) PCD Rehberi
 $pcdCards = "<section class='guide-card' aria-labelledby='g1'><h2 id='g1'>4, 5 ve 6 Bijonlu Jantlarda PCD Nasıl Ölçülür?</h2><p>4 ve 6 bijonlu jantlarda karşılıklı iki bijon deliğinin merkezleri arasındaki mesafe doğrudan PCD çapını verir. 5 bijonlu jantlarda karşılıklı delik bulunmadığı için komşu iki delik arası mesafe 1,701 katsayısıyla çarpılır.</p>" +
@@ -586,7 +619,7 @@ Guide 'forged-flow-forming-dokum-jant-farki' 'Üretim Mühendisliği' 'Forged, F
   'Jantın ağırlığını, çukur dayanımını ve fren soğutma performansını dış tasarımından çok alüminyumun şekillendirildiği üretim teknolojisi belirler.' $techCardsHtml `
   @(@('Hybrid Forged veya FlowForm gerçek dövme jant mıdır?', 'Hayır. HRE FlowForm, Vossen Hybrid Forged, Enkei MAT ve OZ HLT isimleri akış şekillendirme (flow forming) teknolojisinin marka tescilli adlarıdır.'),
     @('Janttan 2 kg hafiflemek sürüşte neyi değiştirir?', 'Yaylanmayan kütledeki her 1 kg azalma; süspansiyonun asfalt bozukluklarına daha hızlı tepki vermesini, fren mesafesinin kısalmasını ve direksiyon çevikliğini doğrudan iyileştirir.')) `
-  @(@('/koleksiyon/forged-jantlar/', 'Forged Jantlar'), @('/koleksiyon/flow-forming-jantlar/', 'Flow Forming Jantlar'), @('/koleksiyon/dokum-jantlar/', 'Döküm Jantlar'))
+  @(@('/kategori/forged-jantlar/', 'Forged Jantlar'), @('/kategori/flow-forming-jantlar/', 'Flow Forming Jantlar'), @('/kategori/dokum-jantlar/', 'Döküm Jantlar'))
 
 # 4e) Rehber Dizini (/rehber/)
 $path = '/rehber/'
@@ -612,7 +645,7 @@ $heroForm = CleanForm 'JANTEEZ Ana Sayfa Fitment Talebi' (
 $promoCards = foreach ($k in @('forged', 'flow', 'cast')) {
   $t = $Techs[$k]; $ws = @($Wheels | Where-Object Tech -eq $k)
   $rb = if ($t.Ribbon) { " $($t.Ribbon)" } else { '' }
-  "<a href='/koleksiyon/$($t.Slug)/' class='promo-card'><div class='promo-ribbon'><span class='ribbon-line$rb'></span><span class='ribbon-line$rb'></span><span class='ribbon-line$rb'></span></div>" +
+  "<a href='/kategori/$($t.Slug)/' class='promo-card'><div class='promo-ribbon'><span class='ribbon-line$rb'></span><span class='ribbon-line$rb'></span><span class='ribbon-line$rb'></span></div>" +
     "<div class='promo-head'><span class='promo-kicker'>$($t.Kicker)</span><h3>$($t.Title)</h3><p class='promo-desc'>$($t.Def)</p></div>" +
     "<div class='promo-image-box'>" + (Img $t.HeroImg $t.Title 'eager') + "</div>" +
     "<div class='promo-meta-footer'><span>Jantları Gör →</span></div></a>"
@@ -642,9 +675,9 @@ $homeBody = @"
       <h1 class='hero-headline'>ARACINIZA UYGUN JANTI SEÇİN,<br><span class='highlight'>KUSURSUZ FİTMENT</span> İLE TESLİM ALIN</h1>
       <p class='hero-subtext'>BBS, HRE, Vossen, OZ Racing, Enkei, Rotiform, Arceo ve CMS jantlarda şasi kodunuza göre bijon (PCD), ofset (ET) ve fren kaliperi uyumu doğrulanmış performans ve OEM+ modeller.</p>
       <div class='hero-quick-links'>
-        <a href='/koleksiyon/forged-jantlar/' class='hero-pill-link'>Forged Jantlar</a>
-        <a href='/koleksiyon/flow-forming-jantlar/' class='hero-pill-link'>Flow Forming Jantlar</a>
-        <a href='/koleksiyon/dokum-jantlar/' class='hero-pill-link'>Döküm Jantlar</a>
+        <a href='/kategori/forged-jantlar/' class='hero-pill-link'>Forged Jantlar</a>
+        <a href='/kategori/flow-forming-jantlar/' class='hero-pill-link'>Flow Forming Jantlar</a>
+        <a href='/kategori/dokum-jantlar/' class='hero-pill-link'>Döküm Jantlar</a>
         <a href='/marka/' class='hero-pill-link'>Tüm Markalar</a>
       </div>
     </div>
@@ -683,9 +716,9 @@ $homeBody = @"
     </div>
     <div class='cat-pill-row'>
       <a href='/marka/' class='cat-pill dark'>Tüm Jantlar (27)</a>
-      <a href='/koleksiyon/forged-jantlar/' class='cat-pill'>Forged Jantlar (3)</a>
-      <a href='/koleksiyon/flow-forming-jantlar/' class='cat-pill'>Flow Forming Jantlar (11)</a>
-      <a href='/koleksiyon/dokum-jantlar/' class='cat-pill'>Döküm Jantlar (13)</a>
+      <a href='/kategori/forged-jantlar/' class='cat-pill'>Forged Jantlar (3)</a>
+      <a href='/kategori/flow-forming-jantlar/' class='cat-pill'>Flow Forming Jantlar (11)</a>
+      <a href='/kategori/dokum-jantlar/' class='cat-pill'>Döküm Jantlar (13)</a>
     </div>
     $(WheelGrid $featuredWheels 4)
     <div class='btn-center-wrap'><a href='/marka/' class='btn-volt'>Tüm Markaları ve Jantları Gör</a></div>
@@ -766,10 +799,15 @@ Save '/sitemap.xml' $xml
 
 $redir = [ordered]@{
   '/anasayfa' = '/'; '/index.html' = '/'; '/tum-jantlar' = '/marka/'; '/urunler' = '/marka/'; '/urunler.html' = '/marka/'
-  '/urun' = '/marka/'; '/urun.html' = '/marka/'; '/manifesto' = '/hakkimizda/'; '/hakkimizda.html' = '/hakkimizda/'
-  '/blog' = '/rehber/'; '/blog.html' = '/rehber/'; '/iletisim.html' = '/iletisim/'; '/odeme' = '/'; '/odeme.html' = '/'
+  '/urun' = '/marka/'; '/urun.html' = '/marka/'; '/jant' = '/marka/'; '/manifesto' = '/hakkimizda/'; '/hakkimizda.html' = '/hakkimizda/'
+  '/blog' = '/rehber/'; '/blog.html' = '/rehber/'; '/iletisim.html' = '/iletisim/'; '/odeme' = '/'; '/odeme.html' = '/'; '/koleksiyon' = '/kategori/'
 }
-foreach ($w in $Wheels) { $redir[$w.OldUrl.TrimEnd('/')] = $w.Url }
+foreach ($k in $Techs.Keys) { $redir["/koleksiyon/$($Techs[$k].Slug)"] = "/kategori/$($Techs[$k].Slug)/" }
+foreach ($k in $Brands.Keys) { $redir["/jant/$($Brands[$k].Slug)"] = "/marka/$($Brands[$k].Slug)-jant/" }
+foreach ($w in $Wheels) {
+  $redir[$w.OldUrl.TrimEnd('/')] = $w.Url
+  $redir["/jant/$($w.FlatSlug)"] = $w.Url
+}
 [IO.File]::WriteAllText((Join-Path $Root 'build\redirects.json'), (ConvertTo-Json -InputObject $redir -Depth 3), $Utf8)
 
 "Üretilen sayfa: $($script:Written.Count) | Ürün: $($Wheels.Count) | Rehber: $($Guides.Count)"
