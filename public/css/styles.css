@@ -8,10 +8,10 @@
 :root {
   /* Template Brand Colors */
   --primary-color: #0F172A;       /* Deep slate / carbon */
-  --primary-accent: #C6F566;      /* Janteez Exact Signature Volt */
-  --accent-volt: #C6F566;         /* Janteez Exact Signature Volt */
+  --primary-accent: #8CB31D;      /* Janteez Exact Signature Volt */
+  --accent-volt: #8CB31D;         /* Janteez Exact Signature Volt */
   --accent-volt-dark: #65A30D;
-  --accent-hover: #D8FA84;        /* Volt bright hover */
+  --accent-hover: #9EC823;        /* Volt bright hover */
 
   /* Surfaces & Backgrounds */
   --bg-page: #F8FAFC;            /* Clean light grey */
@@ -282,7 +282,7 @@ h1, h2, h3,
   gap: 6px;
   cursor: pointer;
   transition: var(--transition);
-  box-shadow: 0 2px 8px rgba(198, 245, 102, 0.3);
+  box-shadow: 0 2px 8px rgba(140, 179, 29, 0.3);
 }
 
 .btn-header-cta:hover {
@@ -773,14 +773,14 @@ h1, h2, h3,
   display: inline-block;
   cursor: pointer;
   transition: var(--transition);
-  box-shadow: 0 4px 12px rgba(198, 245, 102, 0.25);
+  box-shadow: 0 4px 12px rgba(140, 179, 29, 0.25);
 }
 
 .btn-red-action:hover {
   background: var(--accent-hover);
   color: #000000;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(198, 245, 102, 0.4);
+  box-shadow: 0 6px 18px rgba(140, 179, 29, 0.4);
 }
 
 @media (max-width: 991px) {
@@ -927,8 +927,8 @@ h1, h2, h3,
   font-size: 0.95rem;
   font-weight: 900;
   color: #0F172A;
-  background: rgba(198, 245, 102, 0.3);
-  border: 1px solid #C6F566;
+  background: rgba(140, 179, 29, 0.3);
+  border: 1px solid #8CB31D;
   padding: 4px 10px;
   border-radius: 4px;
   display: inline-block;
@@ -1663,7 +1663,7 @@ h1, h2, h3,
   justify-content: center;
   gap: 8px;
   margin-bottom: 8px;
-  box-shadow: 0 4px 12px rgba(198, 245, 102, 0.3);
+  box-shadow: 0 4px 12px rgba(140, 179, 29, 0.3);
 }
 
 .btn-checkout-action:hover {
@@ -2093,7 +2093,7 @@ h1, h2, h3,
 .pd-thumb-btn.active {
   border-color: var(--primary-accent);
   background: #FFFFFF;
-  box-shadow: 0 2px 8px rgba(198, 245, 102, 0.35);
+  box-shadow: 0 2px 8px rgba(140, 179, 29, 0.35);
 }
 
 .pd-thumb-btn img {
@@ -2488,7 +2488,7 @@ html, body {
 
 .ny-marquee-code {
   background: #0F172A;
-  color: #C6F566;
+  color: #8CB31D;
   padding: 2px 7px;
   border-radius: 4px;
   font-weight: 800;
@@ -2817,7 +2817,7 @@ html, body {
   border-radius: 1px;
 }
 
-.ny-bulb.c1 { background: #C6F566; box-shadow: 0 2px 8px rgba(198, 245, 102, 0.85); animation-delay: 0s; }
+.ny-bulb.c1 { background: #8CB31D; box-shadow: 0 2px 8px rgba(140, 179, 29, 0.85); animation-delay: 0s; }
 .ny-bulb.c2 { background: #38BDF8; box-shadow: 0 2px 8px rgba(56, 189, 248, 0.85); animation-delay: 0.55s; }
 .ny-bulb.c3 { background: #FBBF24; box-shadow: 0 2px 8px rgba(251, 191, 36, 0.85); animation-delay: 1.1s; }
 .ny-bulb.c4 { background: #F87171; box-shadow: 0 2px 8px rgba(248, 113, 113, 0.85); animation-delay: 1.65s; }
@@ -2832,7 +2832,7 @@ html, body {
   top: -12px;
   right: 16px;
   background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-  color: #C6F566;
+  color: #8CB31D;
   border: 1px solid #7DD3FC;
   border-radius: 999px;
   padding: 4px 12px;

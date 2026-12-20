@@ -231,10 +231,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Premium Ofset Lideri",
     "marketPowerTitle": "Ultra Hafif Dövme Pist Mühendisliği",
     "marketPowerDesc": "9.000+ ton basınçla dövülen 6000 serisi alüminyum gövdesi ve kollara açılan özel CNC hafifletme cepleri sayesinde yaylanmayan kütleyi minimuma indirir.",
-    "image": "assets/wheels-v2/bbs-fir/1.webp",
+    "image": "assets/wheels-v2/bbs-fir/1.png",
     "images": [
-      "assets/wheels-v2/bbs-fir/1.webp",
-      "assets/wheels-v2/bbs-fir/2.webp"
+      "assets/wheels-v2/bbs-fir/1.png",
+      "assets/wheels-v2/bbs-fir/2.png"
     ],
     "price": 92000,
     "priceFormatted": "₺92.000",
@@ -286,10 +286,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Klasik Performans İkonu",
     "marketPowerTitle": "Flow-Forming & Çelik Rim Koruma",
     "marketPowerDesc": "BBS'in öncüsü olduğu flow-forming teknolojisiyle inceltilmiş iç çember, arka frezeli kollar ve değiştirilebilir paslanmaz çelik jant koruma halkası sunar.",
-    "image": "assets/wheels-v2/bbs-chr/1.webp",
+    "image": "assets/wheels-v2/bbs-chr/1.png",
     "images": [
-      "assets/wheels-v2/bbs-chr/1.webp",
-      "assets/wheels-v2/bbs-chr/2.webp"
+      "assets/wheels-v2/bbs-chr/1.png",
+      "assets/wheels-v2/bbs-chr/2.png"
     ],
     "price": 54500,
     "priceFormatted": "₺54.500",
@@ -343,10 +343,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Fuar & Prestij Modeli",
     "marketPowerTitle": "Le Mans Efsanesi 2 Parçalı Dövme",
     "marketPowerDesc": "Le Mans 24 Saat yarışlarından doğan iki parçalı modüler dövme yapı; titanyum bağlantı vidaları ve elmas kesim parlak dış çemberiyle hem pist hem proje ikonu.",
-    "image": "assets/wheels-v2/bbs-lm/1.webp",
+    "image": "assets/wheels-v2/bbs-lm/1.png",
     "images": [
-      "assets/wheels-v2/bbs-lm/1.webp",
-      "assets/wheels-v2/bbs-lm/2.webp"
+      "assets/wheels-v2/bbs-lm/1.png",
+      "assets/wheels-v2/bbs-lm/2.png"
     ],
     "price": 86000,
     "priceFormatted": "₺86.000",
@@ -398,10 +398,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "OEM+ Konfor Serisi",
     "marketPowerTitle": "Dört Mevsim OEM+ Alman Kalitesi",
     "marketPowerDesc": "X-ray kontrollü düşük basınç döküm gövdesi ve kış koşullarına dayanıklı özel boyası ile günlük sürüşte konfor ve uzun ömürlü sağlamlık sunar.",
-    "image": "assets/wheels-v2/bbs-sr/1.webp",
+    "image": "assets/wheels-v2/bbs-sr/1.png",
     "images": [
-      "assets/wheels-v2/bbs-sr/1.webp",
-      "assets/wheels-v2/bbs-sr/2.webp"
+      "assets/wheels-v2/bbs-sr/1.png",
+      "assets/wheels-v2/bbs-sr/2.png"
     ],
     "price": 36500,
     "priceFormatted": "₺36.500",
@@ -454,10 +454,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "OEM+ Konfor Serisi",
     "marketPowerTitle": "Modern 7 Y-Kollu Design Serisi",
     "marketPowerDesc": "İç içe geçen 7 Y-kollu dinamik geometrisi, yüksek yük kapasitesi ve opsiyonel paslanmaz çelik kenar korumasıyla şehir içi ve uzun yolda dengeli performans sağlar.",
-    "image": "assets/wheels-v2/bbs-xr/1.webp",
+    "image": "assets/wheels-v2/bbs-xr/1.png",
     "images": [
-      "assets/wheels-v2/bbs-xr/1.webp",
-      "assets/wheels-v2/bbs-xr/2.webp"
+      "assets/wheels-v2/bbs-xr/1.png",
+      "assets/wheels-v2/bbs-xr/2.png"
     ],
     "price": 41000,
     "priceFormatted": "₺41.000",
@@ -510,10 +510,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Üst Segment Vitrin Ürünü",
     "marketPowerTitle": "6061-T6 Havacılık Sınıfı Monoblok",
     "marketPowerDesc": "ABD'de tek parça dövme bloktan CNC ile işlenen P101, yan kol frezeleri ve arka yüzey hafifletmeleriyle süper otomobiller için en düşük dönme ataletini sunar.",
-    "image": "assets/wheels-v2/hre-p101/1.webp",
+    "image": "assets/wheels-v2/hre-p101/1.png",
     "images": [
-      "assets/wheels-v2/hre-p101/1.webp",
-      "assets/wheels-v2/hre-p101/2.webp"
+      "assets/wheels-v2/hre-p101/1.png",
+      "assets/wheels-v2/hre-p101/2.png"
     ],
     "price": 118000,
     "priceFormatted": "₺118.000",
@@ -564,10 +564,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "En Çok Aranan HRE",
     "marketPowerTitle": "Japonya Üretimi FlowForm Klasik",
     "marketPowerDesc": "HRE'nin klasik çok kollu mesh tasarımını flow-forming iç çember sıkıştırmasıyla birleştirir; döküm jantlara kıyasla daha yüksek çekme mukavemeti ve hafiflik sunar.",
-    "image": "assets/wheels-v2/hre-ff01/1.webp",
+    "image": "assets/wheels-v2/hre-ff01/1.png",
     "images": [
-      "assets/wheels-v2/hre-ff01/1.webp",
-      "assets/wheels-v2/hre-ff01/2.webp"
+      "assets/wheels-v2/hre-ff01/1.png",
+      "assets/wheels-v2/hre-ff01/2.png"
     ],
     "price": 52000,
     "priceFormatted": "₺52.000",
@@ -619,10 +619,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Yeni Nesil Premium",
     "marketPowerTitle": "Çok Pencereli Yeni Nesil FlowForm",
     "marketPowerDesc": "İnce çoklu mesh geometrisi ve yüksek yük kapasitesiyle G-kasa sedanlardan performans SUV'larına kadar modern araçların büyük fren kaliperlerine tam uyum sağlar.",
-    "image": "assets/wheels-v2/hre-ff10/1.webp",
+    "image": "assets/wheels-v2/hre-ff10/1.png",
     "images": [
-      "assets/wheels-v2/hre-ff10/1.webp",
-      "assets/wheels-v2/hre-ff10/2.webp"
+      "assets/wheels-v2/hre-ff10/1.png",
+      "assets/wheels-v2/hre-ff10/2.png"
     ],
     "price": 56000,
     "priceFormatted": "₺56.000",
@@ -675,10 +675,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Yeni Nesil Premium",
     "marketPowerTitle": "Dövme Seriden İlham Alan Split-Mesh",
     "marketPowerDesc": "HRE'nin özel dövme serilerinden uyarlanan çift kollu derin profilli mimarisiyle hem agresif görsel derinlik hem de günlük kullanımda yüksek dayanıklılık sunar.",
-    "image": "assets/wheels-v2/hre-ff11/1.webp",
+    "image": "assets/wheels-v2/hre-ff11/1.png",
     "images": [
-      "assets/wheels-v2/hre-ff11/1.webp",
-      "assets/wheels-v2/hre-ff11/2.webp"
+      "assets/wheels-v2/hre-ff11/1.png",
+      "assets/wheels-v2/hre-ff11/2.png"
     ],
     "price": 58000,
     "priceFormatted": "₺58.000",
@@ -731,10 +731,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Hafiflik & Pist Efsanesi",
     "marketPowerTitle": "HLT Teknolojili 6 Çift Kollu İkon",
     "marketPowerDesc": "Formula 1 tecrübesinden gelen HLT (High Light Technology) akış şekillendirme ile üretilen 6 çift ince kol, fren soğutmasını hızlandırır ve tepki süresini kısaltır.",
-    "image": "assets/wheels-v2/oz-ultraleggera/1.webp",
+    "image": "assets/wheels-v2/oz-ultraleggera/1.png",
     "images": [
-      "assets/wheels-v2/oz-ultraleggera/1.webp",
-      "assets/wheels-v2/oz-ultraleggera/2.webp"
+      "assets/wheels-v2/oz-ultraleggera/1.png",
+      "assets/wheels-v2/oz-ultraleggera/2.png"
     ],
     "price": 42500,
     "priceFormatted": "₺42.500",
@@ -788,10 +788,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Rally & Motorsport Tarzı",
     "marketPowerTitle": "WRC Ralli Parkuru Mirası",
     "marketPowerDesc": "Dünya Ralli Şampiyonası'ndan (WRC) ilham alan çok kollu yapısı ve ikonik merkez logosuyla bozuk zeminlerde yüksek darbe direnci ve sportif duruş sunar.",
-    "image": "assets/wheels-v2/oz-superturismo-gt/1.webp",
+    "image": "assets/wheels-v2/oz-superturismo-gt/1.png",
     "images": [
-      "assets/wheels-v2/oz-superturismo-gt/1.webp",
-      "assets/wheels-v2/oz-superturismo-gt/2.webp"
+      "assets/wheels-v2/oz-superturismo-gt/1.png",
+      "assets/wheels-v2/oz-superturismo-gt/2.png"
     ],
     "price": 38900,
     "priceFormatted": "₺38.900",
@@ -845,10 +845,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Rally & Motorsport Tarzı",
     "marketPowerTitle": "Le Mans Dayanıklılık Mühendisliği",
     "marketPowerDesc": "24 Saat Le Mans yarışlarından türetilen göbek oyuntuları sayesinde GT serisine göre daha agresif bir merkez derinliği ve optimize edilmiş ağırlık dağılımı sunar.",
-    "image": "assets/wheels-v2/oz-superturismo-lm/1.webp",
+    "image": "assets/wheels-v2/oz-superturismo-lm/1.png",
     "images": [
-      "assets/wheels-v2/oz-superturismo-lm/1.webp",
-      "assets/wheels-v2/oz-superturismo-lm/2.webp"
+      "assets/wheels-v2/oz-superturismo-lm/1.png",
+      "assets/wheels-v2/oz-superturismo-lm/2.png"
     ],
     "price": 44000,
     "priceFormatted": "₺44.000",
@@ -902,10 +902,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "JDM Pazar Lideri",
     "marketPowerTitle": "F1 Kökenli MAT Teknolojili Hafiflik",
     "marketPowerDesc": "Enkei'nin patentli MAT (Most Advanced Technology) dövme-haddeleme süreciyle üretilen ikonik çift kol yapısı, stresi eşit dağıtarak pist ve sokakta üstün çeviklik sağlar.",
-    "image": "assets/wheels-v2/enkei-rpf1/1.webp",
+    "image": "assets/wheels-v2/enkei-rpf1/1.png",
     "images": [
-      "assets/wheels-v2/enkei-rpf1/1.webp",
-      "assets/wheels-v2/enkei-rpf1/2.webp"
+      "assets/wheels-v2/enkei-rpf1/1.png",
+      "assets/wheels-v2/enkei-rpf1/2.png"
     ],
     "price": 34200,
     "priceFormatted": "₺34.200",
@@ -956,10 +956,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Modern Japon / Crossover",
     "marketPowerTitle": "10 Kollu Temiz Tuning Mimarisi",
     "marketPowerDesc": "Spec-E darbe testlerinden geçen MAT gövdesi ve jant kenarına kadar uzanan 10 ince koluyla modern spor sedan ve crossover'larda büyük ve hafif bir görünüm yaratır.",
-    "image": "assets/wheels-v2/enkei-ts10/1.webp",
+    "image": "assets/wheels-v2/enkei-ts10/1.png",
     "images": [
-      "assets/wheels-v2/enkei-ts10/1.webp",
-      "assets/wheels-v2/enkei-ts10/2.webp"
+      "assets/wheels-v2/enkei-ts10/1.png",
+      "assets/wheels-v2/enkei-ts10/2.png"
     ],
     "price": 36800,
     "priceFormatted": "₺36.800",
@@ -1012,10 +1012,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Modern Concave Lideri",
     "marketPowerTitle": "Dövme S21-01 Tasarımlı Hybrid Forged",
     "marketPowerDesc": "Vossen'in tam dövme S21-01 modelinden türetilen cep frezeli Y-kolları ve akış şekillendirmeli monoblok gövdesiyle derin konkav profil ve yüksek rijitlik sunar.",
-    "image": "assets/wheels-v2/vossen-hf5/1.webp",
+    "image": "assets/wheels-v2/vossen-hf5/1.png",
     "images": [
-      "assets/wheels-v2/vossen-hf5/1.webp",
-      "assets/wheels-v2/vossen-hf5/2.webp"
+      "assets/wheels-v2/vossen-hf5/1.png",
+      "assets/wheels-v2/vossen-hf5/2.png"
     ],
     "price": 73500,
     "priceFormatted": "₺73.500",
@@ -1069,10 +1069,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "SUV & Sedan Joker Model",
     "marketPowerTitle": "S17-01 Mirası Teknik Mesh Profil",
     "marketPowerDesc": "Tam dövme S17-01 çizgilerini taşıyan Hybrid Forged HF-2, kademeli (staggered) ön/arka genişlik seçenekleriyle ağır sedan ve SUV hatlarını güçlü biçimde doldurur.",
-    "image": "assets/wheels-v2/vossen-hf2/1.webp",
+    "image": "assets/wheels-v2/vossen-hf2/1.png",
     "images": [
-      "assets/wheels-v2/vossen-hf2/1.webp",
-      "assets/wheels-v2/vossen-hf2/2.webp"
+      "assets/wheels-v2/vossen-hf2/1.png",
+      "assets/wheels-v2/vossen-hf2/2.png"
     ],
     "price": 69500,
     "priceFormatted": "₺69.500",
@@ -1125,10 +1125,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "SUV & Sedan Joker Model",
     "marketPowerTitle": "M-X2 Türevli Çok Katmanlı Tasarım",
     "marketPowerDesc": "Dövme M-X2 modelinden ilham alan derin oyuntulu ve çift katmanlı kol geometrisiyle her açıdan üç boyutlu derinlik ve yüksek taşıma kapasitesi sağlar.",
-    "image": "assets/wheels-v2/vossen-hf3/1.webp",
+    "image": "assets/wheels-v2/vossen-hf3/1.png",
     "images": [
-      "assets/wheels-v2/vossen-hf3/1.webp",
-      "assets/wheels-v2/vossen-hf3/2.webp"
+      "assets/wheels-v2/vossen-hf3/1.png",
+      "assets/wheels-v2/vossen-hf3/2.png"
     ],
     "price": 71000,
     "priceFormatted": "₺71.000",
@@ -1181,10 +1181,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "VAG Grubu Stance Kültür",
     "marketPowerTitle": "Kaliforniya Euro-Stance Kafes Tasarımı",
     "marketPowerDesc": "Çoklu kafes (multi-mesh) yüzeyi ve ikonik altıgen merkez kapağıyla Avrupa tuning ve stance projelerinde agresif fitment ve yüksek görsel etki için tasarlanmıştır.",
-    "image": "assets/wheels-v2/rotiform-rse/1.webp",
+    "image": "assets/wheels-v2/rotiform-rse/1.png",
     "images": [
-      "assets/wheels-v2/rotiform-rse/1.webp",
-      "assets/wheels-v2/rotiform-rse/2.webp"
+      "assets/wheels-v2/rotiform-rse/1.png",
+      "assets/wheels-v2/rotiform-rse/2.png"
     ],
     "price": 39500,
     "priceFormatted": "₺39.500",
@@ -1237,10 +1237,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "En Yüksek Sirkülasyon (F/P)",
     "marketPowerTitle": "AlSi11 Alaşım & 860 kg Yük Kapasitesi",
     "marketPowerDesc": "FEA mühendislik simülasyonları ve ısıl işlem görmüş AlSi11 alaşımla üretilen Roma; ~9.7 kg başlangıç ağırlığı ve 860 kg'a varan yük kapasitesiyle SUV ve sedanlara uyumludur.",
-    "image": "assets/wheels-v2/arceo-roma/1.webp",
+    "image": "assets/wheels-v2/arceo-roma/1.png",
     "images": [
-      "assets/wheels-v2/arceo-roma/1.webp",
-      "assets/wheels-v2/arceo-roma/2.webp"
+      "assets/wheels-v2/arceo-roma/1.png",
+      "assets/wheels-v2/arceo-roma/2.png"
     ],
     "price": 28900,
     "priceFormatted": "₺28.900",
@@ -1293,10 +1293,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Kitle Pazarı Yıldızı",
     "marketPowerTitle": "870 kg Yük Dayanımlı Exclusive Seri",
     "marketPowerDesc": "Düşük basınçlı alüminyum döküm ve ısıl işlemle TSE/TÜV standartlarında üretilen Valencia, 870 kg'a ulaşan yüksek taşıma kapasitesi ve TPMS sensör uyumuyla öne çıkar.",
-    "image": "assets/wheels-v2/arceo-valencia/1.webp",
+    "image": "assets/wheels-v2/arceo-valencia/1.png",
     "images": [
-      "assets/wheels-v2/arceo-valencia/1.webp",
-      "assets/wheels-v2/arceo-valencia/2.webp"
+      "assets/wheels-v2/arceo-valencia/1.png",
+      "assets/wheels-v2/arceo-valencia/2.png"
     ],
     "price": 26500,
     "priceFormatted": "₺26.500",
@@ -1351,10 +1351,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Mercedes & SUV Odaklı",
     "marketPowerTitle": "~9.0 kg Hafiflik & Akdeniz Dinamizmi",
     "marketPowerDesc": "Yaklaşık 9.0 kg'dan başlayan hafif gövdesi ve 810 kg yük kapasitesiyle estetik çok kollu tasarımı günlük kullanımda yüksek dayanıklılıkla birleştirir.",
-    "image": "assets/wheels-v2/arceo-monaco/1.webp",
+    "image": "assets/wheels-v2/arceo-monaco/1.png",
     "images": [
-      "assets/wheels-v2/arceo-monaco/1.webp",
-      "assets/wheels-v2/arceo-monaco/2.webp"
+      "assets/wheels-v2/arceo-monaco/1.png",
+      "assets/wheels-v2/arceo-monaco/2.png"
     ],
     "price": 32500,
     "priceFormatted": "₺32.500",
@@ -1407,10 +1407,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Ekonomik & Ticari Uyum",
     "marketPowerTitle": "Zarif Çok Kollu & TPMS Uyumlu Yapı",
     "marketPowerDesc": "~9.2 kg başlangıç ağırlığı, 750 kg yük kapasitesi ve X-ray kontrollü ısıl işlemli alüminyum gövdesiyle şehir içi ve ticari kullanımlarda uzun ömürlü performans sunar.",
-    "image": "assets/wheels-v2/arceo-marsillie/1.webp",
+    "image": "assets/wheels-v2/arceo-marsillie/1.png",
     "images": [
-      "assets/wheels-v2/arceo-marsillie/1.webp",
-      "assets/wheels-v2/arceo-marsillie/2.webp"
+      "assets/wheels-v2/arceo-marsillie/1.png",
+      "assets/wheels-v2/arceo-marsillie/2.png"
     ],
     "price": 24900,
     "priceFormatted": "₺24.900",
@@ -1462,10 +1462,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Yerli & OEM Güvencesi",
     "marketPowerTitle": "Avrupa OEM Standartlarında Yerli Üretim",
     "marketPowerDesc": "Dünya otomotiv devlerinin OEM tedarikçisi CMS tarafından Türkiye'de X-ray ve ECE-R124/TÜV testleriyle üretilir; dört mevsim korozyon direnci ve fabrika kalitesi sunar.",
-    "image": "assets/wheels-v2/cms-c22/1.webp",
+    "image": "assets/wheels-v2/cms-c22/1.png",
     "images": [
-      "assets/wheels-v2/cms-c22/1.webp",
-      "assets/wheels-v2/cms-c22/2.webp"
+      "assets/wheels-v2/cms-c22/1.png",
+      "assets/wheels-v2/cms-c22/2.png"
     ],
     "price": 24500,
     "priceFormatted": "₺24.500",
@@ -1518,10 +1518,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Yerli & OEM Güvencesi",
     "marketPowerTitle": "Avrupa OEM Standartlarında Yerli Üretim",
     "marketPowerDesc": "Dünya otomotiv devlerinin OEM tedarikçisi CMS tarafından Türkiye'de X-ray ve ECE-R124/TÜV testleriyle üretilir; dört mevsim korozyon direnci ve fabrika kalitesi sunar.",
-    "image": "assets/wheels-v2/cms-c23/1.webp",
+    "image": "assets/wheels-v2/cms-c23/1.png",
     "images": [
-      "assets/wheels-v2/cms-c23/1.webp",
-      "assets/wheels-v2/cms-c23/2.webp"
+      "assets/wheels-v2/cms-c23/1.png",
+      "assets/wheels-v2/cms-c23/2.png"
     ],
     "price": 25500,
     "priceFormatted": "₺25.500",
@@ -1574,10 +1574,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Yerli & OEM Güvencesi",
     "marketPowerTitle": "Avrupa OEM Standartlarında Yerli Üretim",
     "marketPowerDesc": "Dünya otomotiv devlerinin OEM tedarikçisi CMS tarafından Türkiye'de X-ray ve ECE-R124/TÜV testleriyle üretilir; dört mevsim korozyon direnci ve fabrika kalitesi sunar.",
-    "image": "assets/wheels-v2/cms-c25/1.webp",
+    "image": "assets/wheels-v2/cms-c25/1.png",
     "images": [
-      "assets/wheels-v2/cms-c25/1.webp",
-      "assets/wheels-v2/cms-c25/2.webp"
+      "assets/wheels-v2/cms-c25/1.png",
+      "assets/wheels-v2/cms-c25/2.png"
     ],
     "price": 26200,
     "priceFormatted": "₺26.200",
@@ -1630,10 +1630,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Yerli & OEM Güvencesi",
     "marketPowerTitle": "Avrupa OEM Standartlarında Yerli Üretim",
     "marketPowerDesc": "Dünya otomotiv devlerinin OEM tedarikçisi CMS tarafından Türkiye'de X-ray ve ECE-R124/TÜV testleriyle üretilir; dört mevsim korozyon direnci ve fabrika kalitesi sunar.",
-    "image": "assets/wheels-v2/cms-c27/1.webp",
+    "image": "assets/wheels-v2/cms-c27/1.png",
     "images": [
-      "assets/wheels-v2/cms-c27/1.webp",
-      "assets/wheels-v2/cms-c27/2.webp"
+      "assets/wheels-v2/cms-c27/1.png",
+      "assets/wheels-v2/cms-c27/2.png"
     ],
     "price": 27900,
     "priceFormatted": "₺27.900",
@@ -1686,10 +1686,10 @@ const DEFAULT_WHEEL_PRODUCTS = [
     "badge": "Togg & SUV Özel Üretim",
     "marketPowerTitle": "Ağır SUV & Elektrikli Araç Yük Mühendisliği",
     "marketPowerDesc": "Yüksek aks yüküne sahip elektrikli araçlar ve SUV'lar için güçlendirilmiş 19 inç aerodinamik yapısıyla Togg T10X/T10F ve modern crossover'larda üstün denge sağlar.",
-    "image": "assets/wheels-v2/cms-c32/1.webp",
+    "image": "assets/wheels-v2/cms-c32/1.png",
     "images": [
-      "assets/wheels-v2/cms-c32/1.webp",
-      "assets/wheels-v2/cms-c32/2.webp"
+      "assets/wheels-v2/cms-c32/1.png",
+      "assets/wheels-v2/cms-c32/2.png"
     ],
     "price": 28500,
     "priceFormatted": "₺28.500",

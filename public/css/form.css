@@ -1,0 +1,11 @@
+.j-form{display:grid;gap:14px;background:#FFFFFF;color:var(--text-main);border-radius:var(--radius-md)}
+.pd-quote-section .j-form{padding:22px;box-shadow:0 12px 30px rgba(0,0,0,0.25)}
+.j-form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+.j-field{display:grid;gap:5px}
+.j-field span{font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.4px;color:var(--text-muted)}
+.j-field input,.j-field select,.j-field textarea{width:100%;padding:10px 12px;border:1px solid var(--border-focus);border-radius:var(--radius-sm);background:#FFFFFF;color:var(--text-main);font-size:0.88rem;transition:border-color 0.2s ease}
+.j-field textarea{min-height:92px;resize:vertical}
+.j-field input:focus,.j-field select:focus,.j-field textarea:focus{border-color:var(--accent-volt-dark);outline:none}
+.j-field [aria-invalid="true"]{border-color:#DC2626;background:#FEF2F2}
+.j-form-err{color:#DC2626;font-size:0.82rem;font-weight:600;min-height:1.1em}
+.j-form .btn-volt{width:100%;padding:13px 20px;font-size:0.86rem}

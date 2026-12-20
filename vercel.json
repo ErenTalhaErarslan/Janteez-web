@@ -1,16 +1,35 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
-  "functions": {
-    "api/index.js": {
-      "includeFiles": "public/*.html"
-    }
-  },
   "rewrites": [
-    {
-      "source": "/((?!css/|js/|assets/|api/).*)",
-      "destination": "/api/index"
-    }
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/admin/", "destination": "/admin.html" }
+  ],
+  "redirects": [
+    { "source": "/anasayfa/:path*", "destination": "/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/tum-jantlar/:path*", "destination": "/marka/", "permanent": true },
+    { "source": "/urunler/:path*", "destination": "/marka/", "permanent": true },
+    { "source": "/urunler.html", "destination": "/marka/", "permanent": true },
+    { "source": "/urun.html", "destination": "/marka/", "permanent": true },
+    { "source": "/manifesto/:path*", "destination": "/hakkimizda/", "permanent": true },
+    { "source": "/hakkimizda.html", "destination": "/hakkimizda/", "permanent": true },
+    { "source": "/blog/:path*", "destination": "/rehber/", "permanent": true },
+    { "source": "/blog.html", "destination": "/rehber/", "permanent": true },
+    { "source": "/iletisim.html", "destination": "/iletisim/", "permanent": true },
+    { "source": "/odeme/:path*", "destination": "/", "permanent": true },
+    { "source": "/odeme.html", "destination": "/", "permanent": true },
+    { "source": "/urun/bbs/ci-r/:path*", "destination": "/jant/bbs-fi-r/", "permanent": true },
+    { "source": "/urun/bbs/:model/:path*", "destination": "/jant/bbs-:model/", "permanent": true },
+    { "source": "/urun/hre/:model/:path*", "destination": "/jant/hre-:model/", "permanent": true },
+    { "source": "/urun/oz-racing/:model/:path*", "destination": "/jant/oz-racing-:model/", "permanent": true },
+    { "source": "/urun/enkei/:model/:path*", "destination": "/jant/enkei-:model/", "permanent": true },
+    { "source": "/urun/vossen/:model/:path*", "destination": "/jant/vossen-:model/", "permanent": true },
+    { "source": "/urun/rotiform/:model/:path*", "destination": "/jant/rotiform-:model/", "permanent": true },
+    { "source": "/urun/arceo/:model/:path*", "destination": "/jant/arceo-:model/", "permanent": true },
+    { "source": "/urun/cms/:model/:path*", "destination": "/jant/cms-:model/", "permanent": true },
+    { "source": "/urun", "destination": "/marka/", "permanent": true },
+    { "source": "/urun/", "destination": "/marka/", "permanent": true }
   ],
   "headers": [
     {

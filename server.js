@@ -6,7 +6,6 @@ const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const PORT = Number(process.env.PORT || 3000);
 
-// Yerel geliştirme için .env.local yükle (Vercel salt-okunur ortamda hata vermez)
 try {
   const envPath = path.join(ROOT, '.env.local');
   if (fs.existsSync(envPath)) {
@@ -18,58 +17,48 @@ try {
     }
   }
 } catch (err) {
-  // Vercel read-only veya env okuma hatasında sessizce process.env ile devam et
+  // Vercel read-only ortamında sessizce devam et
 }
+
+let redirects = {};
+try {
+  const redirFile = path.join(ROOT, 'build', 'redirects.json');
+  if (fs.existsSync(redirFile)) {
+    redirects = JSON.parse(fs.readFileSync(redirFile, 'utf8'));
+  }
+} catch (err) {}
 
 const app = express();
 app.use(express.json({ limit: '5mb' }));
 
-// Statik varlık klasörleri (public/)
-app.use('/css', express.static(path.join(PUBLIC_DIR, 'css')));
-app.use('/js', express.static(path.join(PUBLIC_DIR, 'js')));
-app.use('/assets', express.static(path.join(PUBLIC_DIR, 'assets')));
-app.use(express.static(PUBLIC_DIR));
+// Eski URL yönlendirmeleri (301)
+app.use((req, res, next) => {
+  const key = req.path === '/' ? '/' : req.path.replace(/\/+$/, '').toLowerCase();
+  if (redirects[key]) {
+    return res.redirect(301, redirects[key]);
+  }
+  next();
+});
 
-// API / Backend rotaları
+// API / Backend rotaları (Admin paneli)
 const authHandler = require('./api/auth');
 const productsHandler = require('./api/products');
 app.all('/api/auth', (req, res) => authHandler(req, res));
 app.all('/api/products', (req, res) => productsHandler(req, res));
 
-// HTML sayfa rotaları (hem uzantısız hem .html uzantılı)
-app.get(['/', '/anasayfa', '/anasayfa/', '/index.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
-
-app.get(['/urunler', '/urunler/', '/tum-jantlar', '/tum-jantlar/', '/urunler.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'urunler.html'));
-});
-
-app.get(['/urun', '/urun/', '/urun.html', '/urun/:brand/:model', '/urun/:brand/:model/'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'urun.html'));
-});
-
-app.get(['/hakkimizda', '/hakkimizda/', '/manifesto', '/manifesto/', '/hakkimizda.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'hakkimizda.html'));
-});
-
-app.get(['/blog', '/blog/', '/blog.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'blog.html'));
-});
-
-app.get(['/iletisim', '/iletisim/', '/iletisim.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'iletisim.html'));
-});
-
-app.get(['/odeme', '/odeme/', '/odeme.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'odeme.html'));
-});
-
+// Admin paneli rotası
 app.get(['/admin', '/admin/', '/admin.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+  res.sendFile(path.join(PUBLIC_DIR, 'admin.html'));
 });
 
-// Beklenmeyen sunucu hatalarını yakala
+// Statik sayfalar ve varlıklar (public/ altındaki temiz URL klasörleri)
+app.use(express.static(PUBLIC_DIR, { redirect: true }));
+
+// 404 sayfası
+app.use((req, res) => {
+  res.status(404).sendFile(path.join(PUBLIC_DIR, '404.html'));
+});
+
 app.use((err, req, res, next) => {
   console.error('Express error:', err);
   res.status(500).json({ error: 'Sunucu hatası oluştu.' });
