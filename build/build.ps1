@@ -11,7 +11,7 @@ $TR   = [Globalization.CultureInfo]::GetCultureInfo('tr-TR')
 $Inv  = [Globalization.CultureInfo]::InvariantCulture
 
 $Site  = 'https://www.janteez.com'
-$Ver   = '20261220_7'
+$Ver   = '20261220_9'
 $Today = '2026-12-20'
 $Contact = @{
   Phone = '+90 (212) 800 24 24'; PhoneHref = '+902128002424'
@@ -105,7 +105,7 @@ $Techs = [ordered]@{
   forged = @{
     Slug = 'forged-jantlar'; Short = 'Forged'; Label = 'Forged (Dövme)'; Title = 'Forged Jantlar'
     Badge = 'badge-forged'; Ribbon = 'amber'; Kicker = '6061-T6 Monoblok & 2-Piece'
-    HeroImg = 'assets/wheels-v2/bbs-fir/1.png'; Phrase = 'dövme (forged) teknolojisiyle'
+    HeroImg = 'assets/wheels-v2/bbs-fir/1.webp'; Phrase = 'dövme (forged) teknolojisiyle'
     Def = 'Yüksek basınç altında preslenen 6061-T6 alüminyum blokların CNC tezgâhlarında işlenmesiyle üretilen ultra hafif performans jantları.'
     Q = 'Forged Jantlar Ne Zaman Tercih Edilir?'
     A = 'Yüksek beygir gücü, pist kullanımı ve büyük seramik/çok pistonlu fren kaliperlerine sahip spor otomobillerde yaylanmayan kütleyi minimuma indirmek için tercih edilir.'
@@ -114,7 +114,7 @@ $Techs = [ordered]@{
   flow = @{
     Slug = 'flow-forming-jantlar'; Short = 'Flow Forming'; Label = 'Flow Forming'; Title = 'Flow Forming Jantlar'
     Badge = 'badge-flow'; Ribbon = 'volt'; Kicker = 'Akış Şekillendirme Teknolojisi'
-    HeroImg = 'assets/wheels-v2/vossen-hf5/1.png'; Phrase = 'Flow Forming teknolojisiyle'
+    HeroImg = 'assets/wheels-v2/vossen-hf5/1.webp'; Phrase = 'Flow Forming teknolojisiyle'
     Def = 'Döküm merkez gövdenin ısı ve yüksek basınç altında merdanelerle inceltilip sıkılaştırılmasıyla üretilen hafif alaşım performans jantları.'
     Q = 'Flow Forming Jantlar Ne Zaman Tercih Edilir?'
     A = 'Tam dövme (forged) bütçesine çıkmadan standart döküm jantlara kıyasla %15–25 daha hafif ve darbe dayanımı yüksek bir takım arayan sürücüler için ideal dengedir.'
@@ -123,7 +123,7 @@ $Techs = [ordered]@{
   cast = @{
     Slug = 'dokum-jantlar'; Short = 'Döküm'; Label = 'Döküm (Cast)'; Title = 'Döküm Jantlar'
     Badge = 'badge-cast'; Ribbon = ''; Kicker = 'OEM+ & Dört Mevsim Dayanım'
-    HeroImg = 'assets/wheels-v2/rotiform-rse/1.png'; Phrase = 'düşük basınçlı döküm teknolojisiyle'
+    HeroImg = 'assets/wheels-v2/rotiform-rse/1.webp'; Phrase = 'düşük basınçlı döküm teknolojisiyle'
     Def = 'Düşük basınçlı alüminyum döküm ve ısıl işlem süreçleriyle üretilen, şehir içi darbe direnci yüksek günlük sürüş ve OEM+ jantlar.'
     Q = 'Döküm Jantlar Ne Zaman Tercih Edilir?'
     A = 'Günlük binek ve SUV kullanımında fabrika konforunu bozmadan görsel karakteri yenilemek veya kışlık ikinci bir jant-lastik takımı oluşturmak için tercih edilir.'
@@ -229,14 +229,14 @@ function Header([string]$cur) {
     $ac = if ($cur -eq $n[0]) { " aria-current='page'" } elseif ($cur -and $cur.StartsWith($n[0])) { " aria-current='true'" } else { '' }
     "<a href='$($n[0])' class='site-nav-link'$ac>$($n[1])</a>"
   }
-  "<header class='main-header'><div class='container header-container'><a href='/' class='brand-logo-area'><img src='/assets/logo/janteez-logo-h80.png' width='290' height='80' alt='JANTEEZ' class='site-logo'></a><nav class='site-nav' id='siteNav' aria-label='Ana menü'>$($links -join '')</nav><div class='header-actions'><a href='/iletisim/' class='btn-header-cta'>$IcoGear <span>Fitment Danışmanı</span></a><button type='button' class='mobile-menu-btn' id='mobileMenuBtn' aria-label='Menüyü aç' aria-expanded='false'>$IcoMenu</button></div></div></header>"
+  "<header class='main-header'><div class='container header-container'><a href='/' class='brand-logo-area'><img src='/assets/logo/janteez-logo-h80.webp' width='290' height='80' alt='JANTEEZ' class='site-logo'></a><nav class='site-nav' id='siteNav' aria-label='Ana menü'>$($links -join '')</nav><div class='header-actions'><a href='/iletisim/' class='btn-header-cta'>$IcoGear <span>Fitment Danışmanı</span></a><button type='button' class='mobile-menu-btn' id='mobileMenuBtn' aria-label='Menüyü aç' aria-expanded='false'>$IcoMenu</button></div></div></header>"
 }
 
 $fTech = ($Techs.Keys | ForEach-Object { "<li><a href='/koleksiyon/$($Techs[$_].Slug)/'>$($Techs[$_].Title)</a></li>" }) -join ''
 $fBrand = ($Brands.Keys | ForEach-Object { "<li><a href='/marka/$($Brands[$_].Slug)-jant/'>$($Brands[$_].Name) Jantlar</a></li>" }) -join ''
 $Footer = @"
 <footer class='template-footer'><div class='container'><div class='footer-top-grid'>
-<div><img src='/assets/logo/janteez-logo-disi-h80.png' width='290' height='80' alt='JANTEEZ' class='footer-logo' loading='lazy' decoding='async'><p style='line-height:1.65;margin-bottom:14px'>Performans ve OEM+ jant markaları, şasi koduna göre doğrulanmış bijon/ofset uyumu ve Türkiye geneli sigortalı sevkiyat.</p><p>$IcoPhone <a href='tel:$($Contact.PhoneHref)'>$($Contact.Phone)</a><br>$IcoMail <a href='mailto:$($Contact.Email)'>$($Contact.Email)</a></p></div>
+<div><img src='/assets/logo/janteez-logo-disi-h80.webp' width='290' height='80' alt='JANTEEZ' class='footer-logo' loading='lazy' decoding='async'><p style='line-height:1.65;margin-bottom:14px'>Performans ve OEM+ jant markaları, şasi koduna göre doğrulanmış bijon/ofset uyumu ve Türkiye geneli sigortalı sevkiyat.</p><p>$IcoPhone <a href='tel:$($Contact.PhoneHref)'>$($Contact.Phone)</a><br>$IcoMail <a href='mailto:$($Contact.Email)'>$($Contact.Email)</a></p></div>
 <div><h2 class='footer-heading'>Jant Kategorileri</h2><ul class='footer-link-list'>$fTech<li><a href='/rehber/forged-flow-forming-dokum-jant-farki/'>Üretim Teknolojileri Farkı</a></li></ul></div>
 <div><h2 class='footer-heading'>Markalar</h2><ul class='footer-link-list'>$fBrand</ul></div>
 <div><h2 class='footer-heading'>Kurumsal &amp; İletişim</h2><ul class='footer-link-list'><li><a href='/hakkimizda/'>Hakkımızda</a></li><li><a href='/rehber/'>Teknik Fitment Rehberi</a></li><li><a href='/iletisim/'>Fitment &amp; Fiyat Teklif Formu</a></li></ul><dl class='footer-contact-dl'><dt>Çalışma Saatleri</dt><dd>$($Contact.Hours -join '<br>')</dd></dl></div>
@@ -245,7 +245,7 @@ $Footer = @"
 
 function Layout {
   param([string]$Path, [string]$Title, [string]$Desc, [string[]]$Css = @(), [string]$Body, [object[]]$LdList = @(),
-        [string[]]$Js = @(), [string]$Preload = '', [string]$OgImage = '/assets/wheels-v2/bbs-chr/1.png', [string]$Nav = '',
+        [string[]]$Js = @(), [string]$Preload = '', [string]$OgImage = '/assets/wheels-v2/bbs-chr/1.webp', [string]$Nav = '',
         [string]$MainClass = '', [switch]$NoIndex)
   $canon = "$Site$Path"
   $links = ((@('base') + $Css) | ForEach-Object { "<link rel='stylesheet' href='/css/$_.css?v=$Ver'>" }) -join ''
@@ -384,10 +384,7 @@ foreach ($w in $Wheels) {
       '</section>' +
 
       "<div class='acg-deck'>" +
-      "<div class='acg-col1'>" +
-        "<figure class='acg-float-detail'>" + (Img $imgFront "$($w.Full) kol ve göbek geometrisi") + "</figure>" +
-        "<section class='acg-card' aria-labelledby='s-eng'><div><span class='acg-card-sub'>Mühendislik &amp; Yapı</span><h2 class='acg-card-h2' id='s-eng'>$(H $w.PowerTitle)</h2><p>$(H $powerText)</p>$featHtml</div></section>" +
-      '</div>' +
+      "<figure class='acg-float-detail'>" + (Img $imgFront "$($w.Full) kol ve göbek geometrisi") + "</figure>" +
 
       "<section class='acg-card' aria-labelledby='s-spec'><div><span class='acg-card-sub'>Ölçü Mimarisi</span><h2 class='acg-card-h2' id='s-spec'>Teknik Özellikler</h2>$kvTable$fitNotes</div><div class='acg-card-foot-wheel'><span>$($w.WidthText)<br>$($w.EtText)</span>" + (Img $imgAngle "$($w.Full) yan açı") + "</div></section>" +
 
@@ -395,6 +392,8 @@ foreach ($w in $Wheels) {
         "<ul class='acg-trust-micro'><li>$IcoCheck <span>Şasi ve fren kaliperi uyum kontrolü</span></li><li>$IcoCheck <span>Türkiye geneli sigortalı kutu sevkiyat</span></li></ul></div>" +
         "$form" +
       '</section>' +
+
+      "<section class='acg-card acg-eng-card' aria-labelledby='s-eng'><div><span class='acg-card-sub'>Mühendislik &amp; Yapı</span><h2 class='acg-card-h2' id='s-eng'>$(H $w.PowerTitle)</h2><p>$(H $powerText)</p>$featHtml</div></section>" +
     '</div></div></div>' +
 
     "<section class='acg-related' aria-labelledby='s-rel'><div class='container'><div class='section-header-centered'><h2 class='section-heading-title' id='s-rel'>Benzer Jantlar</h2><p class='section-heading-subtitle'>Aynı üretim ve performans sınıfındaki diğer jantlar.</p></div>$(WheelGrid $sibs)</div></section>" +
@@ -616,7 +615,7 @@ $promoCards = foreach ($k in @('forged', 'flow', 'cast')) {
   "<a href='/koleksiyon/$($t.Slug)/' class='promo-card'><div class='promo-ribbon'><span class='ribbon-line$rb'></span><span class='ribbon-line$rb'></span><span class='ribbon-line$rb'></span></div>" +
     "<div class='promo-head'><span class='promo-kicker'>$($t.Kicker)</span><h3>$($t.Title)</h3><p class='promo-desc'>$($t.Def)</p></div>" +
     "<div class='promo-image-box'>" + (Img $t.HeroImg $t.Title 'eager') + "</div>" +
-    "<div class='promo-meta-footer'><span>$($ws.Count) Model · $(DiaSpan $ws)</span><span>Jantları Gör →</span></div></a>"
+    "<div class='promo-meta-footer'><span>Jantları Gör →</span></div></a>"
 }
 
 $featuredIds = @('bbs-fir', 'bbs-chr', 'hre-p101', 'hre-ff10', 'vossen-hf5', 'oz-ultraleggera', 'enkei-rpf1', 'arceo-roma')
@@ -634,7 +633,7 @@ $guidePreviews = ($Guides.Keys | ForEach-Object {
 
 $homeBody = @"
 <section class='hero-template-wrap'>
-  <div class='hero-video-bg-container' id='heroVideoBox' data-poster='/assets/wheels-v2/bbs-chr/1.png'>
+  <div class='hero-video-bg-container' id='heroVideoBox' data-poster='/assets/wheels-v2/bbs-chr/1.webp'>
     <div class='hero-video-overlay'></div>
   </div>
   <div class='container hero-content-relative'>
@@ -715,7 +714,7 @@ $homeBody = @"
 "@
 
 $siteLd = [ordered]@{ '@context' = 'https://schema.org'; '@type' = 'WebSite'; '@id' = "$Site/#website"; name = 'JANTEEZ'; url = "$Site/"; inLanguage = 'tr-TR'; publisher = $OrgRef }
-Save '/' (Layout -Path '/' -Title 'JANTEEZ | Premium & Performans Jantlar' -Desc 'BBS, HRE, Vossen, OZ Racing, Enkei, Rotiform, Arceo ve CMS jantlar. Şasi koduna göre doğrulanmış PCD, ET ofset, ağırlık verileri ve fitment danışmanlığı.' -Css @('home', 'form') -Body $homeBody -LdList @($OrgLd, $siteLd) -Js @('home', 'form') -Preload '/assets/wheels-v2/bbs-fir/1.png' -Nav '/')
+Save '/' (Layout -Path '/' -Title 'JANTEEZ | Premium & Performans Jantlar' -Desc 'BBS, HRE, Vossen, OZ Racing, Enkei, Rotiform, Arceo ve CMS jantlar. Şasi koduna göre doğrulanmış PCD, ET ofset, ağırlık verileri ve fitment danışmanlığı.' -Css @('home', 'form') -Body $homeBody -LdList @($OrgLd, $siteLd) -Js @('home', 'form') -Preload '/assets/wheels-v2/bbs-fir/1.webp' -Nav '/')
 
 # ---------------------------------------------------------------- 6) KURUMSAL (/hakkimizda/ ve /iletisim/)
 $path = '/hakkimizda/'

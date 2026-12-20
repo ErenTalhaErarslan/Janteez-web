@@ -52,7 +52,7 @@
 .promo-image-box{height:185px;display:flex;align-items:center;justify-content:center;margin:18px 0}
 .promo-image-box img{max-height:100%;width:auto;object-fit:contain;transition:transform 0.35s ease}
 .promo-card:hover .promo-image-box img{transform:scale(1.06)}
-.promo-meta-footer{margin-top:auto;padding-top:12px;border-top:1px solid var(--border-light);display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--text-main)}
+.promo-meta-footer{margin-top:auto;padding-top:12px;border-top:1px solid var(--border-light);display:flex;justify-content:flex-end;align-items:center;font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--text-main)}
 .promo-meta-footer span:last-child{color:var(--accent-volt-dark)}
 .featured-section{background:#FFFFFF;border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light)}
 .cat-pill-row{display:flex;justify-content:center;gap:10px;margin-bottom:30px;flex-wrap:wrap}

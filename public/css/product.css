@@ -27,20 +27,20 @@
 
 .acg-sub-caption{font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-main);margin-top:12px}
 
-/* 2) YATAY ŞASİ KONTROL ŞERİDİ + ALT 3 SÜTUNLU EDİTORYAL IZGARA */
+/* 2) YATAY ŞASİ KONTROL ŞERİDİ + ALT 4 SÜTUNLU EDİTORYAL IZGARA */
 .acg-deck-band{background:linear-gradient(132deg,#FFFFFF 0%,#FFFFFF 35%,#ECF0F6 35.1%,#F3F6FA 100%);padding:28px 0 68px;border-top:1px solid rgba(226,232,240,0.6)}
+.acg-deck-band .container{max-width:1420px}
 .acg-fit-strip{background:#FFFFFF;border-left:4px solid var(--primary-accent);box-shadow:0 12px 32px rgba(15,23,42,0.05);padding:20px 26px;margin-bottom:26px;display:grid;gap:14px}
 .acg-fit-strip-main{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:center}
 .acg-fit-strip-head{display:flex;align-items:center;gap:14px}
 .acg-fit-strip-ico{width:44px;height:44px;border-radius:50%;background:#ECFCCB;color:#3F6212;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
 .acg-fit-strip-compat{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #F1F5F9}
 .acg-compat-label{font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:#94A3B8}
-.acg-deck{display:grid;grid-template-columns:1.08fr 1fr 0.96fr;gap:22px;align-items:stretch}
+.acg-deck{display:grid;grid-template-columns:0.95fr 1fr 1fr 1fr;gap:22px;align-items:stretch}
 
-/* Sütun 1: Üstte Çerçevesiz Süzülen Jant + Altta Mühendislik Kartı */
-.acg-col1{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
-.acg-float-detail{margin:0;padding:12px 16px;display:flex;align-items:center;justify-content:center}
-.acg-float-detail img{max-width:250px;width:100%;height:auto;object-fit:contain;transition:transform 0.35s ease}
+/* Sütun 1: Çerçevesiz Ortalanmış Süzülen Jant */
+.acg-float-detail{margin:0;padding:0;display:flex;align-items:center;justify-content:center;align-self:center}
+.acg-float-detail img{max-width:340px;width:100%;height:auto;object-fit:contain;transition:transform 0.35s ease}
 .acg-float-detail:hover img{transform:scale(1.05)}
 
 .acg-card{background:#FFFFFF;padding:26px 24px;box-shadow:0 12px 32px rgba(15,23,42,0.045);display:flex;flex-direction:column;justify-content:space-between}
@@ -81,9 +81,11 @@
 .acg-card-foot-wheel span{font-size:0.72rem;font-weight:800;text-transform:uppercase;color:#94A3B8;letter-spacing:0.5px}
 .acg-card-foot-wheel img{width:96px;height:96px;object-fit:contain}
 
-/* Sütun 4: Özel Fitment & Teklif Kartı (Alt Kısımda Tam Genişlik Volt CTA Bloğu) */
+/* Sütun 3 & 4: Özel Fitment & Teklif Kartı + Dikey Ortalanmış Mühendislik Kartı */
+.acg-quote-card{justify-content:flex-start;gap:12px}
 .acg-quote-card .j-form{gap:11px}
 .acg-quote-card .j-form-row{grid-template-columns:1fr}
+.acg-eng-card{align-self:stretch;justify-content:flex-start}
 .acg-trust-micro{display:grid;gap:6px;margin:14px 0;padding-top:12px;border-top:1px solid #F1F5F9;font-size:0.76rem;color:#64748B}
 .acg-trust-micro li{display:flex;align-items:center;gap:6px}
 .acg-trust-micro .j-icon{color:var(--accent-volt-dark)}
@@ -108,12 +110,14 @@
 .btn-card-quote{flex:1;background:#0F172A;color:#FFFFFF;padding:9px 10px;border-radius:var(--radius-sm);font-size:0.73rem;font-weight:800;text-transform:uppercase;text-align:center}
 .btn-card-quote:hover{background:var(--primary-accent);color:#090C0E}
 
+@media(max-width:1180px){
+  .acg-deck{grid-template-columns:1fr 1fr}
+}
 @media(max-width:1100px){
   .acg-stage{grid-template-columns:1fr 1fr;min-height:auto;gap:20px}
   .acg-headline-col{grid-column:1/-1;order:-1;padding:10px 0 0}
   .acg-wheel-primary,.acg-wheel-secondary{transform:none}
   .acg-fit-strip-main{grid-template-columns:1fr}
-  .acg-deck{grid-template-columns:1fr 1fr}
   .wheel-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:640px){
