@@ -11,7 +11,7 @@ $TR   = [Globalization.CultureInfo]::GetCultureInfo('tr-TR')
 $Inv  = [Globalization.CultureInfo]::InvariantCulture
 
 $Site  = 'https://www.janteez.com'
-$Ver   = '20261220_15'
+$Ver   = '20261220_16'
 $Today = '2026-12-20'
 $Contact = @{
   Phone = '+90 (212) 800 24 24'; PhoneHref = '+902128002424'
@@ -158,9 +158,10 @@ $Wheels = @(foreach ($p in $Products) {
   $flatSlug = "$($bm.Slug)-$modelSlug"
   $dia = @(Nums $p.specs.diameter); $wid = @(Nums $p.specs.width); $et = @(Nums $p.specs.et); $wt = @(Nums $p.specs.weight)
   $tech = if ($TechOf.ContainsKey($p.id)) { $TechOf[$p.id] } else { 'cast' }
+  $techSlug = $Techs[$tech].Slug
   $dMin = [int]$dia[0]; $dMax = [int]$dia[-1]
   [pscustomobject]@{
-    Id = $p.id; Slug = $modelSlug; FlatSlug = $flatSlug; Url = "/jant/$($bm.Slug)/$modelSlug/"; OldUrl = $p.url
+    Id = $p.id; Slug = $modelSlug; FlatSlug = $flatSlug; TechSlug = $techSlug; PrevUrl = "/jant/$($bm.Slug)/$modelSlug"; Url = "/kategori/$techSlug/$($bm.Slug)/$modelSlug/"; OldUrl = $p.url
     BrandName = $bm.Name; BrandSlug = $bm.Slug; BrandUrl = "/marka/$($bm.Slug)-jant/"
     Model = $p.name; Full = "$($bm.Name) $($p.name)"; Category = $p.category; Tech = $tech
     Badge = $p.badge; Desc = $p.description
@@ -320,7 +321,7 @@ $TechPills = @(
 )
 $BrandPills = @($Brands.Keys | ForEach-Object { , @("/marka/$($Brands[$_].Slug)-jant/", "$($Brands[$_].Name) Jantlar ($($BrandModels[$_].Count))") })
 
-# ---------------------------------------------------------------- 1) 27 ÜRÜN DETAY SAYFASI (/jant/{slug}/) - Nike ACG Diyagonal Vitrin
+# ---------------------------------------------------------------- 1) 27 ÜRÜN DETAY SAYFASI (/kategori/{kategori}/{marka}/{model}/) - Nike ACG Diyagonal Vitrin
 foreach ($w in $Wheels) {
   $t = $Techs[$w.Tech]
   $kind = switch ($w.Category) { 'performans' { 'performans jantıdır' } 'premium' { 'premium alaşım janttır' } default { 'OEM+ binek ve SUV jantıdır' } }
@@ -372,7 +373,7 @@ foreach ($w in $Wheels) {
     $sibs = @($sibs | Select-Object -First 4)
   }
 
-  $crumb = @(@('Ana Sayfa', '/'), @('Markalar', '/marka/'), @("$($w.BrandName) Jantlar", $w.BrandUrl), @($w.Full, $w.Url))
+  $crumb = @(@('Ana Sayfa', '/'), @('Kategoriler', '/kategori/'), @($t.Title, "/kategori/$($t.Slug)/"), @($w.BrandName, $w.BrandUrl), @($w.Full, $w.Url))
   $body = "<article>" +
     "<section class='acg-hero' aria-label='$(H $w.Full) vitrin sahnesi'><div class='container'>$(Crumbs $crumb)" +
       "<div class='acg-stage' id='acgStage'>" +
@@ -804,9 +805,16 @@ $redir = [ordered]@{
 }
 foreach ($k in $Techs.Keys) { $redir["/koleksiyon/$($Techs[$k].Slug)"] = "/kategori/$($Techs[$k].Slug)/" }
 foreach ($k in $Brands.Keys) { $redir["/jant/$($Brands[$k].Slug)"] = "/marka/$($Brands[$k].Slug)-jant/" }
+$catBrandSeen = @{}
 foreach ($w in $Wheels) {
+  $cbKey = "/kategori/$($w.TechSlug)/$($w.BrandSlug)"
+  if (-not $catBrandSeen.ContainsKey($cbKey)) {
+    $catBrandSeen[$cbKey] = $true
+    $redir[$cbKey] = "/marka/$($w.BrandSlug)-jant/"
+  }
   $redir[$w.OldUrl.TrimEnd('/')] = $w.Url
   $redir["/jant/$($w.FlatSlug)"] = $w.Url
+  $redir[$w.PrevUrl] = $w.Url
 }
 [IO.File]::WriteAllText((Join-Path $Root 'build\redirects.json'), (ConvertTo-Json -InputObject $redir -Depth 3), $Utf8)
 

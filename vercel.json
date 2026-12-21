@@ -1,92 +1,760 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "version": 2,
-  "rewrites": [
-    { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/admin/", "destination": "/admin.html" }
-  ],
-  "redirects": [
-    { "source": "/anasayfa/:path*", "destination": "/", "permanent": true },
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/tum-jantlar/:path*", "destination": "/marka/", "permanent": true },
-    { "source": "/urunler/:path*", "destination": "/marka/", "permanent": true },
-    { "source": "/urunler.html", "destination": "/marka/", "permanent": true },
-    { "source": "/urun.html", "destination": "/marka/", "permanent": true },
-    { "source": "/manifesto/:path*", "destination": "/hakkimizda/", "permanent": true },
-    { "source": "/hakkimizda.html", "destination": "/hakkimizda/", "permanent": true },
-    { "source": "/blog/:path*", "destination": "/rehber/", "permanent": true },
-    { "source": "/blog.html", "destination": "/rehber/", "permanent": true },
-    { "source": "/iletisim.html", "destination": "/iletisim/", "permanent": true },
-    { "source": "/odeme/:path*", "destination": "/", "permanent": true },
-    { "source": "/odeme.html", "destination": "/", "permanent": true },
-    { "source": "/urun/bbs/ci-r/:path*", "destination": "/jant/bbs/fi-r/", "permanent": true },
-    { "source": "/urun/bbs/:model/:path*", "destination": "/jant/bbs/:model/", "permanent": true },
-    { "source": "/urun/hre/:model/:path*", "destination": "/jant/hre/:model/", "permanent": true },
-    { "source": "/urun/oz-racing/:model/:path*", "destination": "/jant/oz-racing/:model/", "permanent": true },
-    { "source": "/urun/enkei/:model/:path*", "destination": "/jant/enkei/:model/", "permanent": true },
-    { "source": "/urun/vossen/:model/:path*", "destination": "/jant/vossen/:model/", "permanent": true },
-    { "source": "/urun/rotiform/:model/:path*", "destination": "/jant/rotiform/:model/", "permanent": true },
-    { "source": "/urun/arceo/:model/:path*", "destination": "/jant/arceo/:model/", "permanent": true },
-    { "source": "/urun/cms/:model/:path*", "destination": "/jant/cms/:model/", "permanent": true },
-    { "source": "/urun", "destination": "/marka/", "permanent": true },
-    { "source": "/urun/", "destination": "/marka/", "permanent": true },
-    { "source": "/jant/bbs-:model/:path*", "destination": "/jant/bbs/:model/", "permanent": true },
-    { "source": "/jant/hre-:model/:path*", "destination": "/jant/hre/:model/", "permanent": true },
-    { "source": "/jant/oz-racing-:model/:path*", "destination": "/jant/oz-racing/:model/", "permanent": true },
-    { "source": "/jant/enkei-:model/:path*", "destination": "/jant/enkei/:model/", "permanent": true },
-    { "source": "/jant/vossen-:model/:path*", "destination": "/jant/vossen/:model/", "permanent": true },
-    { "source": "/jant/rotiform-:model/:path*", "destination": "/jant/rotiform/:model/", "permanent": true },
-    { "source": "/jant/arceo-:model/:path*", "destination": "/jant/arceo/:model/", "permanent": true },
-    { "source": "/jant/cms-:model/:path*", "destination": "/jant/cms/:model/", "permanent": true },
-    { "source": "/jant", "destination": "/marka/", "permanent": true },
-    { "source": "/jant/", "destination": "/marka/", "permanent": true },
-    { "source": "/jant/bbs", "destination": "/marka/bbs-jant/", "permanent": true },
-    { "source": "/jant/bbs/", "destination": "/marka/bbs-jant/", "permanent": true },
-    { "source": "/jant/hre", "destination": "/marka/hre-jant/", "permanent": true },
-    { "source": "/jant/hre/", "destination": "/marka/hre-jant/", "permanent": true },
-    { "source": "/jant/oz-racing", "destination": "/marka/oz-racing-jant/", "permanent": true },
-    { "source": "/jant/oz-racing/", "destination": "/marka/oz-racing-jant/", "permanent": true },
-    { "source": "/jant/enkei", "destination": "/marka/enkei-jant/", "permanent": true },
-    { "source": "/jant/enkei/", "destination": "/marka/enkei-jant/", "permanent": true },
-    { "source": "/jant/vossen", "destination": "/marka/vossen-jant/", "permanent": true },
-    { "source": "/jant/vossen/", "destination": "/marka/vossen-jant/", "permanent": true },
-    { "source": "/jant/rotiform", "destination": "/marka/rotiform-jant/", "permanent": true },
-    { "source": "/jant/rotiform/", "destination": "/marka/rotiform-jant/", "permanent": true },
-    { "source": "/jant/arceo", "destination": "/marka/arceo-jant/", "permanent": true },
-    { "source": "/jant/arceo/", "destination": "/marka/arceo-jant/", "permanent": true },
-    { "source": "/jant/cms", "destination": "/marka/cms-jant/", "permanent": true },
-    { "source": "/jant/cms/", "destination": "/marka/cms-jant/", "permanent": true },
-    { "source": "/koleksiyon", "destination": "/kategori/", "permanent": true },
-    { "source": "/koleksiyon/", "destination": "/kategori/", "permanent": true },
-    { "source": "/koleksiyon/:slug/:path*", "destination": "/kategori/:slug/", "permanent": true }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/(css|js)/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400, must-revalidate"
-        }
-      ]
-    }
-  ]
+    "$schema":  "https://openapi.vercel.sh/vercel.json",
+    "version":  2,
+    "rewrites":  [
+                     {
+                         "source":  "/admin",
+                         "destination":  "/admin.html"
+                     },
+                     {
+                         "source":  "/admin/",
+                         "destination":  "/admin.html"
+                     }
+                 ],
+    "redirects":  [
+                      {
+                          "source":  "/anasayfa/:path*",
+                          "destination":  "/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/index.html",
+                          "destination":  "/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/tum-jantlar/:path*",
+                          "destination":  "/marka/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urunler/:path*",
+                          "destination":  "/marka/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urunler.html",
+                          "destination":  "/marka/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun.html",
+                          "destination":  "/marka/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/manifesto/:path*",
+                          "destination":  "/hakkimizda/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/hakkimizda.html",
+                          "destination":  "/hakkimizda/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blog/:path*",
+                          "destination":  "/rehber/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blog.html",
+                          "destination":  "/rehber/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iletisim.html",
+                          "destination":  "/iletisim/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/odeme/:path*",
+                          "destination":  "/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/odeme.html",
+                          "destination":  "/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun",
+                          "destination":  "/marka/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/",
+                          "destination":  "/marka/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant",
+                          "destination":  "/marka/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/",
+                          "destination":  "/marka/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/koleksiyon",
+                          "destination":  "/kategori/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/koleksiyon/",
+                          "destination":  "/kategori/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/koleksiyon/:slug/:path*",
+                          "destination":  "/kategori/:slug/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/bbs",
+                          "destination":  "/marka/bbs-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/bbs/",
+                          "destination":  "/marka/bbs-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/hre",
+                          "destination":  "/marka/hre-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/hre/",
+                          "destination":  "/marka/hre-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/oz-racing",
+                          "destination":  "/marka/oz-racing-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/oz-racing/",
+                          "destination":  "/marka/oz-racing-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/enkei",
+                          "destination":  "/marka/enkei-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/enkei/",
+                          "destination":  "/marka/enkei-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/vossen",
+                          "destination":  "/marka/vossen-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/vossen/",
+                          "destination":  "/marka/vossen-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/rotiform",
+                          "destination":  "/marka/rotiform-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/rotiform/",
+                          "destination":  "/marka/rotiform-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/arceo",
+                          "destination":  "/marka/arceo-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/arceo/",
+                          "destination":  "/marka/arceo-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/cms",
+                          "destination":  "/marka/cms-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/cms/",
+                          "destination":  "/marka/cms-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/forged-jantlar/bbs",
+                          "destination":  "/marka/bbs-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/forged-jantlar/bbs/",
+                          "destination":  "/marka/bbs-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/flow-forming-jantlar/bbs",
+                          "destination":  "/marka/bbs-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/flow-forming-jantlar/bbs/",
+                          "destination":  "/marka/bbs-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/dokum-jantlar/bbs",
+                          "destination":  "/marka/bbs-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/dokum-jantlar/bbs/",
+                          "destination":  "/marka/bbs-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/forged-jantlar/hre",
+                          "destination":  "/marka/hre-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/forged-jantlar/hre/",
+                          "destination":  "/marka/hre-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/flow-forming-jantlar/hre",
+                          "destination":  "/marka/hre-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/flow-forming-jantlar/hre/",
+                          "destination":  "/marka/hre-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/flow-forming-jantlar/oz-racing",
+                          "destination":  "/marka/oz-racing-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/flow-forming-jantlar/oz-racing/",
+                          "destination":  "/marka/oz-racing-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/dokum-jantlar/oz-racing",
+                          "destination":  "/marka/oz-racing-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/dokum-jantlar/oz-racing/",
+                          "destination":  "/marka/oz-racing-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/flow-forming-jantlar/enkei",
+                          "destination":  "/marka/enkei-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/flow-forming-jantlar/enkei/",
+                          "destination":  "/marka/enkei-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/flow-forming-jantlar/vossen",
+                          "destination":  "/marka/vossen-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/flow-forming-jantlar/vossen/",
+                          "destination":  "/marka/vossen-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/dokum-jantlar/rotiform",
+                          "destination":  "/marka/rotiform-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/dokum-jantlar/rotiform/",
+                          "destination":  "/marka/rotiform-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/flow-forming-jantlar/arceo",
+                          "destination":  "/marka/arceo-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/flow-forming-jantlar/arceo/",
+                          "destination":  "/marka/arceo-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/dokum-jantlar/arceo",
+                          "destination":  "/marka/arceo-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/dokum-jantlar/arceo/",
+                          "destination":  "/marka/arceo-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/dokum-jantlar/cms",
+                          "destination":  "/marka/cms-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kategori/dokum-jantlar/cms/",
+                          "destination":  "/marka/cms-jant/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/bbs/ci-r/:path*",
+                          "destination":  "/kategori/forged-jantlar/bbs/fi-r/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/bbs-fi-r/:path*",
+                          "destination":  "/kategori/forged-jantlar/bbs/fi-r/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/bbs/fi-r/:path*",
+                          "destination":  "/kategori/forged-jantlar/bbs/fi-r/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/bbs/ch-r/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/bbs/ch-r/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/bbs-ch-r/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/bbs/ch-r/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/bbs/ch-r/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/bbs/ch-r/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/bbs/lm/:path*",
+                          "destination":  "/kategori/forged-jantlar/bbs/lm/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/bbs-lm/:path*",
+                          "destination":  "/kategori/forged-jantlar/bbs/lm/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/bbs/lm/:path*",
+                          "destination":  "/kategori/forged-jantlar/bbs/lm/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/bbs/sr/:path*",
+                          "destination":  "/kategori/dokum-jantlar/bbs/sr/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/bbs-sr/:path*",
+                          "destination":  "/kategori/dokum-jantlar/bbs/sr/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/bbs/sr/:path*",
+                          "destination":  "/kategori/dokum-jantlar/bbs/sr/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/bbs/xr/:path*",
+                          "destination":  "/kategori/dokum-jantlar/bbs/xr/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/bbs-xr/:path*",
+                          "destination":  "/kategori/dokum-jantlar/bbs/xr/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/bbs/xr/:path*",
+                          "destination":  "/kategori/dokum-jantlar/bbs/xr/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/hre/p101/:path*",
+                          "destination":  "/kategori/forged-jantlar/hre/p101/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/hre-p101/:path*",
+                          "destination":  "/kategori/forged-jantlar/hre/p101/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/hre/p101/:path*",
+                          "destination":  "/kategori/forged-jantlar/hre/p101/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/hre/ff01/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/hre/ff01/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/hre-ff01/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/hre/ff01/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/hre/ff01/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/hre/ff01/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/hre/ff10/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/hre/ff10/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/hre-ff10/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/hre/ff10/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/hre/ff10/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/hre/ff10/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/hre/ff11/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/hre/ff11/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/hre-ff11/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/hre/ff11/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/hre/ff11/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/hre/ff11/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/oz-racing/ultraleggera/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/oz-racing/ultraleggera/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/oz-racing-ultraleggera/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/oz-racing/ultraleggera/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/oz-racing/ultraleggera/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/oz-racing/ultraleggera/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/oz-racing/superturismo-gt/:path*",
+                          "destination":  "/kategori/dokum-jantlar/oz-racing/superturismo-gt/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/oz-racing-superturismo-gt/:path*",
+                          "destination":  "/kategori/dokum-jantlar/oz-racing/superturismo-gt/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/oz-racing/superturismo-gt/:path*",
+                          "destination":  "/kategori/dokum-jantlar/oz-racing/superturismo-gt/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/oz-racing/superturismo-lm/:path*",
+                          "destination":  "/kategori/dokum-jantlar/oz-racing/superturismo-lm/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/oz-racing-superturismo-lm/:path*",
+                          "destination":  "/kategori/dokum-jantlar/oz-racing/superturismo-lm/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/oz-racing/superturismo-lm/:path*",
+                          "destination":  "/kategori/dokum-jantlar/oz-racing/superturismo-lm/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/enkei/rpf1/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/enkei/rpf1/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/enkei-rpf1/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/enkei/rpf1/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/enkei/rpf1/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/enkei/rpf1/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/enkei/ts-10/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/enkei/ts-10/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/enkei-ts-10/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/enkei/ts-10/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/enkei/ts-10/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/enkei/ts-10/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/vossen/hf-5/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/vossen/hf-5/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/vossen-hf-5/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/vossen/hf-5/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/vossen/hf-5/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/vossen/hf-5/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/vossen/hf-2/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/vossen/hf-2/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/vossen-hf-2/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/vossen/hf-2/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/vossen/hf-2/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/vossen/hf-2/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/vossen/hf-3/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/vossen/hf-3/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/vossen-hf-3/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/vossen/hf-3/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/vossen/hf-3/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/vossen/hf-3/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/rotiform/rse/:path*",
+                          "destination":  "/kategori/dokum-jantlar/rotiform/rse/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/rotiform-rse/:path*",
+                          "destination":  "/kategori/dokum-jantlar/rotiform/rse/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/rotiform/rse/:path*",
+                          "destination":  "/kategori/dokum-jantlar/rotiform/rse/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/arceo/roma/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/arceo/roma/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/arceo-roma/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/arceo/roma/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/arceo/roma/:path*",
+                          "destination":  "/kategori/flow-forming-jantlar/arceo/roma/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/arceo/valencia/:path*",
+                          "destination":  "/kategori/dokum-jantlar/arceo/valencia/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/arceo-valencia/:path*",
+                          "destination":  "/kategori/dokum-jantlar/arceo/valencia/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/arceo/valencia/:path*",
+                          "destination":  "/kategori/dokum-jantlar/arceo/valencia/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/arceo/monaco/:path*",
+                          "destination":  "/kategori/dokum-jantlar/arceo/monaco/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/arceo-monaco/:path*",
+                          "destination":  "/kategori/dokum-jantlar/arceo/monaco/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/arceo/monaco/:path*",
+                          "destination":  "/kategori/dokum-jantlar/arceo/monaco/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/arceo/marseille/:path*",
+                          "destination":  "/kategori/dokum-jantlar/arceo/marseille/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/arceo-marseille/:path*",
+                          "destination":  "/kategori/dokum-jantlar/arceo/marseille/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/arceo/marseille/:path*",
+                          "destination":  "/kategori/dokum-jantlar/arceo/marseille/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/cms/c22/:path*",
+                          "destination":  "/kategori/dokum-jantlar/cms/c22/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/cms-c22/:path*",
+                          "destination":  "/kategori/dokum-jantlar/cms/c22/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/cms/c22/:path*",
+                          "destination":  "/kategori/dokum-jantlar/cms/c22/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/cms/c23/:path*",
+                          "destination":  "/kategori/dokum-jantlar/cms/c23/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/cms-c23/:path*",
+                          "destination":  "/kategori/dokum-jantlar/cms/c23/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/cms/c23/:path*",
+                          "destination":  "/kategori/dokum-jantlar/cms/c23/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/cms/c25/:path*",
+                          "destination":  "/kategori/dokum-jantlar/cms/c25/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/cms-c25/:path*",
+                          "destination":  "/kategori/dokum-jantlar/cms/c25/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/cms/c25/:path*",
+                          "destination":  "/kategori/dokum-jantlar/cms/c25/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/cms/c27/:path*",
+                          "destination":  "/kategori/dokum-jantlar/cms/c27/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/cms-c27/:path*",
+                          "destination":  "/kategori/dokum-jantlar/cms/c27/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/cms/c27/:path*",
+                          "destination":  "/kategori/dokum-jantlar/cms/c27/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/urun/cms/c32/:path*",
+                          "destination":  "/kategori/dokum-jantlar/cms/c32/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/cms-c32/:path*",
+                          "destination":  "/kategori/dokum-jantlar/cms/c32/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jant/cms/c32/:path*",
+                          "destination":  "/kategori/dokum-jantlar/cms/c32/",
+                          "permanent":  true
+                      }
+                  ],
+    "headers":  [
+                    {
+                        "source":  "/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "X-Robots-Tag",
+                                            "value":  "noindex, nofollow"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/assets/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=31536000, immutable"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/(css|js)/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=86400, must-revalidate"
+                                        }
+                                    ]
+                    }
+                ]
 }
