@@ -11,7 +11,7 @@ $TR   = [Globalization.CultureInfo]::GetCultureInfo('tr-TR')
 $Inv  = [Globalization.CultureInfo]::InvariantCulture
 
 $Site  = 'https://www.janteez.com'
-$Ver   = '20261220_29'
+$Ver   = '20261220_30'
 $Today = '2026-12-20'
 $Contact = @{
   Phone = '+90 (212) 800 24 24'; PhoneHref = '+902128002424'
@@ -676,7 +676,7 @@ $featuredWheels = @($featuredIds | ForEach-Object { $fid = $_; $Wheels | Where-O
 
 $brandBadges = ($Brands.Keys | ForEach-Object {
   $b = $Brands[$_]
-  "<a href='/marka/$($b.Slug)-jant/' class='brand-box-badge'>$($b.Name) Jantlar</a>"
+  "<a href='/marka/$($b.Slug)-jant/' class='brand-box-badge' aria-label='$($b.Name) Jantlar'>" + (Img "assets/brands/$($b.Slug).webp" $b.Name 'lazy') + "</a>"
 }) -join ''
 
 $marqueeItems = ($Brands.Keys | ForEach-Object {
