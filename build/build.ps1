@@ -11,7 +11,7 @@ $TR   = [Globalization.CultureInfo]::GetCultureInfo('tr-TR')
 $Inv  = [Globalization.CultureInfo]::InvariantCulture
 
 $Site  = 'https://www.janteez.com'
-$Ver   = '20261220_30'
+$Ver   = '20261220_33'
 $Today = '2026-12-20'
 $Contact = @{
   Phone = '+90 (212) 800 24 24'; PhoneHref = '+902128002424'
@@ -191,7 +191,7 @@ function TechLink([string]$k) { "<a href='/kategori/$($Techs[$k].Slug)/'>$($Tech
 
 function WheelCard($w, [string]$mode = 'lazy') {
   $t = $Techs[$w.Tech]
-  "<li><article class='wheel-card'><span class='wheel-card-badge $($t.Badge)'>$($t.Short)</span><a href='$($w.Url)' class='wheel-card-img'>" + (Img $w.Images[0] "$($w.Full) jant" $mode) + "</a><h3><a href='$($w.Url)'>$(H $w.Full)</a></h3><p class='wheel-card-specs'>$($w.DiaText) · $($w.Pcd) · $(Kg $w.Kg) kg</p><div class='wheel-card-actions'><a href='$($w.Url)' class='btn-card-details'>İncele</a><a href='$($w.Url)#talep' class='btn-card-quote'>Teklif Al</a></div></article></li>"
+  "<li data-brand='$($w.BrandSlug)' data-tech='$($w.Tech)'><article class='wheel-card'><span class='wheel-card-badge $($t.Badge)'>$($t.Short)</span><a href='$($w.Url)' class='wheel-card-img'>" + (Img $w.Images[0] "$($w.Full) jant" $mode) + "</a><h3><a href='$($w.Url)'>$(H $w.Full)</a></h3><p class='wheel-card-specs'>$($w.DiaText) · $($w.Pcd) · $(Kg $w.Kg) kg</p><div class='wheel-card-actions'><a href='$($w.Url)' class='btn-card-details'>İncele</a><a href='$($w.Url)#talep' class='btn-card-quote'>Teklif Al</a></div></article></li>"
 }
 function WheelGrid($ws, [int]$eager = 0) { $i = 0; "<ul class='wheel-grid'>" + ((@($ws) | ForEach-Object { $i++; WheelCard $_ $(if ($i -le $eager) { 'eager' } else { 'lazy' }) }) -join '') + '</ul>' }
 
@@ -313,13 +313,30 @@ function CleanForm([string]$waIntro, [string]$inner, [string]$btnLabel) {
 }
 $TelInput = "<input name='tel' type='tel' data-l='Telefon' required autocomplete='tel' inputmode='tel' placeholder='05XX XXX XX XX' pattern='[0-9+() -]{10,}'>"
 
-function CatalogSidebar($items, [string]$currentUrl, [string]$heading = 'Filtrele') {
+function CatalogSidebar($items, [string]$currentUrl, [string]$heading = 'Filtrele', $secondaryItems = $null, [string]$secondaryHeading = '') {
   $p = ($items | ForEach-Object {
     $ac = if ($_[0] -eq $currentUrl) { " aria-current='page'" } else { '' }
-    "<a href='$($_[0])' class='filter-pill'$ac>$($_[1])</a>"
+    $df = if ($_.Count -ge 3 -and $_[2]) { " data-filter-brand='$($_[2])'" } else { '' }
+    "<a href='$($_[0])' class='filter-pill'$ac$df>$($_[1])</a>"
   }) -join ''
-  "<aside class='catalog-sidebar' aria-label='$heading'><div class='sidebar-heading'>$heading</div><div class='filter-pills'>$p</div><a href='/iletisim/' class='btn-volt sidebar-cta'>$IcoGear Araca Göre Uyum Sor</a></aside>"
+  $sec = ''
+  $resetBtn = ''
+  if ($secondaryItems) {
+    $sp = ($secondaryItems | ForEach-Object {
+      $ac = if ($_[0] -eq $currentUrl) { " aria-current='page'" } else { '' }
+      $df = if ($_.Count -ge 3 -and $_[2]) { " data-filter-tech='$($_[2])'" } else { '' }
+      "<a href='$($_[0])' class='filter-pill'$ac$df>$($_[1])</a>"
+    }) -join ''
+    $sec = "<div class='sidebar-heading sidebar-heading-sub'>$secondaryHeading</div><div class='filter-pills'>$sp</div>"
+    $resetBtn = "<a href='/kategori/tum-jantlar/' class='sidebar-reset' id='sidebarReset'>Filtreleri Temizle</a>"
+  }
+  "<aside class='catalog-sidebar' aria-label='$heading'><div class='sidebar-heading'>$heading</div><div class='filter-pills'>$p</div>$sec<a href='/iletisim/' class='btn-volt sidebar-cta'>$IcoGear Araca Göre Uyum Sor</a>$resetBtn</aside>"
 }
+$StylePills = @(
+  @('/kategori/forged-jantlar/', 'Forged Jantlar', 'forged'),
+  @('/kategori/flow-forming-jantlar/', 'Flow Forming Jantlar', 'flow'),
+  @('/kategori/dokum-jantlar/', 'Döküm Jantlar', 'cast')
+)
 $TechPills = @(
   @('/kategori/tum-jantlar/', 'Tüm Jantlar'),
   @('/kategori/forged-jantlar/', 'Forged Jantlar'),
@@ -327,7 +344,7 @@ $TechPills = @(
   @('/kategori/dokum-jantlar/', 'Döküm Jantlar'),
   @('/marka/', 'Tüm Markalar')
 )
-$BrandPills = @(, @('/kategori/tum-jantlar/', 'Tüm Jantlar')) + @($Brands.Keys | ForEach-Object { , @("/marka/$($Brands[$_].Slug)-jant/", "$($Brands[$_].Name) Jantlar") })
+$BrandPills = @(, @('/kategori/tum-jantlar/', 'Tüm Jantlar', 'all')) + @($Brands.Keys | ForEach-Object { , @("/marka/$($Brands[$_].Slug)-jant/", "$($Brands[$_].Name) Jantlar", $Brands[$_].Slug) })
 
 # ---------------------------------------------------------------- 1) 27 ÜRÜN DETAY SAYFASI (/kategori/{kategori}/{marka}/{model}/) - Nike ACG Diyagonal Vitrin
 foreach ($w in $Wheels) {
@@ -488,11 +505,12 @@ $crumb = @(@('Ana Sayfa', '/'), @('Kategoriler', '/kategori/'), @('Tüm Jantlar'
 $desc = 'BBS, HRE, Vossen, OZ Racing, Enkei, Rotiform, Arceo ve CMS markalarına ait tüm 27 jant modelini tek sayfada inceleyin.'
 $body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>8 Marka · $($Wheels.Count) Model</span><h1>Tüm Jantlar</h1><p>Forged, flow forming ve döküm üretim sınıflarındaki tüm jant modellerini marka veya kategoriye göre karşılaştırın.</p>" +
   "<dl class='hero-metrics'><div><dt>Model Sayısı</dt><dd>$($Wheels.Count) Model</dd></div><div><dt>Çap Aralığı</dt><dd>$(DiaSpan $Wheels)</dd></div><div><dt>Birim Ağırlık</dt><dd>$(KgSpan $Wheels)</dd></div></dl></div></section>" +
-  "<div class='container catalog-layout'>$(CatalogSidebar $BrandPills $path 'Markalar')<div class='catalog-content'>" +
+  "<div class='container catalog-layout' data-catalog-mode='all'>$(CatalogSidebar $BrandPills $path 'Markalar' $StylePills 'Üretim Tarzı')<div class='catalog-content'>" +
   "<section class='section-block' aria-labelledby='s-all'><h2 class='section-heading-title' id='s-all' style='font-size:1.35rem;margin-bottom:18px'>Tüm Jant Modelleri</h2>$(WheelGrid $Wheels 8)" +
+  "<div class='catalog-empty' id='catEmpty' hidden><p></p><button type='button' class='btn-volt'>Filtreleri Temizle</button></div>" +
   "<div class='cta-dark-box'><h2>Aracınıza Hangi Jant Uygun?</h2><p>Şasi kodunuza ve fren kaliperi boşluğunuza birebir uyan jant ölçülerini uzman ekibimizle doğrulayın.</p><a href='/iletisim/' class='btn-volt'>Fitment Danışmanına Sor</a></div></section></div></div>"
 $entries = @($Wheels | ForEach-Object { , @($_.Url, $_.Full) })
-Save $path (Layout -Path $path -Title 'Tüm Jantlar: 8 Marka, 27 Model | JANTEEZ' -Desc $desc -Css @('category') -Body $body -LdList @((CollectionLd $path 'Tüm Jantlar' $desc $entries), (CrumbLd $crumb)) -Nav '/kategori/')
+Save $path (Layout -Path $path -Title 'Tüm Jantlar: 8 Marka, 27 Model | JANTEEZ' -Desc $desc -Css @('category') -Body $body -LdList @((CollectionLd $path 'Tüm Jantlar' $desc $entries), (CrumbLd $crumb)) -Js @('catalog') -Nav '/kategori/')
 
 # ---------------------------------------------------------------- 3) 8 MARKA SAYFASI + MARKA DİZİNİ (/marka/*)
 $brandSummaryRows = @()
@@ -510,15 +528,15 @@ foreach ($k in $Brands.Keys) {
   $rows = @($ws | Sort-Object KgInch, Kg | ForEach-Object { , @("<a href='$($_.Url)'>$(H $_.Model)</a>", $Techs[$_.Tech].Short, $_.DiaText, $_.WidthText, $_.Pcd, $_.EtText, $_.WeightText) })
 
   $body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>$($b.Name) Jant Kataloğu</span><h1>$title</h1><p>$(H $lead)</p>" +
-    "<dl class='hero-metrics'><div><dt>Model Sayısı</dt><dd>$($ws.Count) Model</dd></div><div><dt>Çap Aralığı</dt><dd>$(DiaSpan $ws)</dd></div><div><dt>Bijon (PCD)</dt><dd>$(PcdSet $ws)</dd></div><div><dt>Üretim</dt><dd>$(($techKeys | ForEach-Object { TechLink $_ }) -join ' · ')</dd></div><div><dt>Menşei</dt><dd>$(H $origins)</dd></div></dl></div></section>" +
-    "<div class='container catalog-layout'>$(CatalogSidebar $BrandPills $path 'Markalar')<div class='catalog-content'>" +
-    "<section class='section-block' aria-labelledby='s-grid'><h2 class='section-heading-title' id='s-grid' style='font-size:1.35rem;margin-bottom:18px'>Tüm $title</h2>$(WheelGrid $ws 4)</section>" +
+    "<dl class='hero-metrics'><div><dt>Model Sayısı</dt><dd>$($ws.Count) Model</dd></div><div><dt>Çap Aralığı</dt><dd>$(DiaSpan $ws)</dd></div><div><dt>Bijon (PCD)</dt><dd>$(PcdSet $ws)</dd></div><div><dt>Menşei</dt><dd>$(H $origins)</dd></div></dl></div></section>" +
+    "<div class='container catalog-layout' data-catalog-mode='brand' data-page-brand='$($b.Slug)'>$(CatalogSidebar $BrandPills $path 'Markalar' $StylePills 'Üretim Tarzı')<div class='catalog-content'>" +
+    "<section class='section-block' aria-labelledby='s-grid'><h2 class='section-heading-title' id='s-grid' style='font-size:1.35rem;margin-bottom:18px'>Tüm $title</h2>$(WheelGrid $ws 4)<div class='catalog-empty' id='catEmpty' hidden><p></p><button type='button' class='btn-volt'>Üretim Filtresini Temizle</button></div></section>" +
     "<section class='section-block' aria-labelledby='s-tbl'><h2 class='section-heading-title' id='s-tbl' style='font-size:1.35rem;margin-bottom:16px'>$title Teknik Ölçü Karşılaştırması</h2>" + (SpecTable "$title Ölçü ve Ağırlık Verileri" @('Model', 'Üretim', 'Çap', 'Genişlik', 'Bijon (PCD)', 'Ofset (ET)', 'Ağırlık') $rows) +
     "<div class='cta-dark-box'><h2>Aracınız İçin $($b.Name) Fitment Kontrolü</h2><p>Şasi kodunuza uygun $($b.Name) çap, genişlik ve ET kombinasyonunu birlikte belirleyelim.</p><a href='/iletisim/' class='btn-volt'>Teklif &amp; Uyum Sor</a></div></section></div></div>"
 
   $desc = "$($b.Name) jantlar: $($ws.Count) model, $(DiaSpan $ws) çap, $(PcdSet $ws) bijon ve ağırlık tablosu. Araca özel $($b.Name) fitment danışmanlığı."
   $entries = @($ws | ForEach-Object { , @($_.Url, $_.Full) })
-  Save $path (Layout -Path $path -Title "$title | JANTEEZ" -Desc $desc -Css @('category') -Body $body -LdList @((CollectionLd $path $title $desc $entries), (CrumbLd $crumb)) -Nav '/marka/')
+  Save $path (Layout -Path $path -Title "$title | JANTEEZ" -Desc $desc -Css @('category') -Body $body -LdList @((CollectionLd $path $title $desc $entries), (CrumbLd $crumb)) -Js @('catalog') -Nav '/marka/')
 
   $brandSummaryRows += , @("<a href='$path'>$($b.Name) Jantlar</a>", (H $origins), "$($ws.Count) Model", (DiaSpan $ws), (PcdSet $ws), $techPlain)
   $rep = $ws[0]
@@ -529,7 +547,7 @@ $path = '/marka/'
 $crumb = @(@('Ana Sayfa', '/'), @('Markalar', $path))
 $desc = 'BBS, HRE, Vossen, OZ Racing, Enkei, Rotiform, Arceo ve CMS jantlar. 8 marka, 27 model teknik ölçü ve ağırlık karşılaştırması.'
 $body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>8 Marka · 27 Model</span><h1>Jant Markaları</h1><p>Dövme (forged), akış şekillendirmeli (flow forming) ve OEM+ alaşım jant markalarını tek çatı altında inceleyin.</p></div></section>" +
-  "<div class='container catalog-layout'>$(CatalogSidebar $BrandPills $path 'Markalar')<div class='catalog-content'>" +
+  "<div class='container catalog-layout'>$(CatalogSidebar $BrandPills $path 'Markalar' $StylePills 'Üretim Tarzı')<div class='catalog-content'>" +
   "<section class='section-block' aria-labelledby='s-bgrid'><h2 class='section-heading-title' id='s-bgrid' style='font-size:1.35rem;margin-bottom:18px'>Markalara Göre Jantlar</h2><ul class='wheel-grid'>$($brandHubCards -join '')</ul></section>" +
   "<section class='section-block' aria-labelledby='s-btbl'><h2 class='section-heading-title' id='s-btbl' style='font-size:1.35rem;margin-bottom:16px'>Marka Karşılaştırma Tablosu</h2>" + (SpecTable 'Markalara Göre Çap, Bijon ve Üretim Teknolojisi' @('Marka', 'Menşei', 'Model', 'Çap Aralığı', 'Bijon (PCD)', 'Üretim') $brandSummaryRows) + '</section></div></div>'
 $entries = @($Brands.Keys | ForEach-Object { , @("/marka/$($Brands[$_].Slug)-jant/", "$($Brands[$_].Name) Jantlar") })
