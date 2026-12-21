@@ -14,7 +14,7 @@ if (box && desktop && !calm && !saveData) {
     v.preload = 'none';
     v.poster = box.dataset.poster || '';
     v.setAttribute('aria-hidden', 'true');
-    v.src = '/assets/video/hero-bg.mp4';
+    v.src = '/assets/video/hero-bg.mp4?v=20261221';
     box.prepend(v);
     v.play().catch(() => v.remove());
   });

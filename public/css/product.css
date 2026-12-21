@@ -93,8 +93,8 @@
 /* 3) ALT BENZER JANTLAR VİTRİNİ (Görsel Önde, Ferah Minimalist Galeri) */
 .acg-related{background:#FFFFFF;padding:56px 0 64px;border-top:1px solid var(--border-light)}
 .wheel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.wheel-card{background:#F8FAFC;border:1px solid transparent;border-radius:14px;padding:22px 18px;text-align:center;transition:var(--transition);display:flex;flex-direction:column;position:relative;height:100%}
-.wheel-card:hover{background:#FFFFFF;border-color:var(--border-light);box-shadow:0 14px 34px rgba(9,12,16,0.07);transform:translateY(-4px)}
+.wheel-card{background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:14px;padding:22px 18px;text-align:center;transition:var(--transition);display:flex;flex-direction:column;position:relative;height:100%;box-shadow:0 2px 8px rgba(9,12,16,0.06)}
+.wheel-card:hover{background:#FFFFFF;border-color:#64748B;box-shadow:0 14px 34px rgba(9,12,16,0.12);transform:translateY(-4px)}
 .wheel-card-badge{position:absolute;top:14px;left:14px;font-size:0.66rem;font-weight:800;text-transform:uppercase;padding:3px 9px;border-radius:999px}
 .badge-forged{background:#FEF3C7;color:#B45309}
 .badge-flow{background:#ECFCCB;color:#3F6212}

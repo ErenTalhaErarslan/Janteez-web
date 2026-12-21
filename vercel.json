@@ -24,7 +24,7 @@
                       },
                       {
                           "source":  "/tum-jantlar/:path*",
-                          "destination":  "/marka/",
+                          "destination":  "/kategori/tum-jantlar/",
                           "permanent":  true
                       },
                       {

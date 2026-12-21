@@ -1,5 +1,59 @@
-// JANTEEZ form.js - Fitment talep ve iletişim formu doğrulaması
+// JANTEEZ form.js - Fitment talep/iletişim formu doğrulaması + Araç Marka/Model seçici
 const WA = '905300000000';
+
+let vehiclesPromise = null;
+function loadVehicles() {
+  if (!vehiclesPromise) {
+    vehiclesPromise = fetch('/js/vehicles.json')
+      .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => ({}));
+  }
+  return vehiclesPromise;
+}
+
+const carForms = [...document.querySelectorAll('form')].filter(
+  (f) => f.querySelector('[data-car-make]') && f.querySelector('[data-car-model]')
+);
+
+if (carForms.length) {
+  loadVehicles().then((vehicleMap) => {
+    for (const form of carForms) {
+      const makeSel = form.querySelector('[data-car-make]');
+      const modelSel = form.querySelector('[data-car-model]');
+      if (!makeSel || !modelSel) continue;
+
+      if (makeSel.options.length <= 1) {
+        for (const mk of Object.keys(vehicleMap)) makeSel.add(new Option(mk, mk));
+        makeSel.add(new Option('Diğer', 'Diğer'));
+      }
+
+      const populateModels = () => {
+        const mk = makeSel.value;
+        const pending = modelSel.dataset.pendingModel || '';
+        modelSel.length = 0;
+        if (!mk) {
+          modelSel.disabled = true;
+          modelSel.add(new Option('Önce Marka Seçin', ''));
+        } else if (mk === 'Diğer' || !Array.isArray(vehicleMap[mk])) {
+          modelSel.disabled = false;
+          modelSel.add(new Option('Diğer / Belirtilecek', 'Diğer / Belirtilecek'));
+          modelSel.value = 'Diğer / Belirtilecek';
+        } else {
+          modelSel.disabled = false;
+          modelSel.add(new Option('Model / Kasa Seçin', ''));
+          for (const model of vehicleMap[mk]) modelSel.add(new Option(model, model));
+          if (pending && vehicleMap[mk].includes(pending)) {
+            modelSel.value = pending;
+          }
+        }
+        delete modelSel.dataset.pendingModel;
+      };
+
+      makeSel.addEventListener('change', populateModels);
+      if (makeSel.value) populateModels();
+    }
+  });
+}
 
 for (const form of document.querySelectorAll('form[data-wa]')) {
   const out = form.querySelector('.j-form-err');

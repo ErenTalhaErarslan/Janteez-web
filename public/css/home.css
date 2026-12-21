@@ -1,6 +1,6 @@
 .wheel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.wheel-card{background:#FFFFFF;border:1px solid var(--border-light);border-radius:var(--radius-md);padding:20px 16px;text-align:center;transition:var(--transition);display:flex;flex-direction:column;position:relative;height:100%}
-.wheel-card:hover{border-color:#94A3B8;box-shadow:var(--shadow-md);transform:translateY(-3px)}
+.wheel-card{background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:var(--radius-md);padding:20px 16px;text-align:center;transition:var(--transition);display:flex;flex-direction:column;position:relative;height:100%;box-shadow:0 2px 8px rgba(9,12,16,0.06)}
+.wheel-card:hover{border-color:#64748B;box-shadow:0 12px 26px rgba(9,12,16,0.12);transform:translateY(-4px)}
 .wheel-card-badge{position:absolute;top:12px;left:12px;font-size:0.68rem;font-weight:800;text-transform:uppercase;padding:3px 9px;border-radius:4px;letter-spacing:0.3px}
 .badge-forged{background:#FEF3C7;color:#B45309;border:1px solid #FDE68A}
 .badge-flow{background:#ECFCCB;color:#3F6212;border:1px solid #BEF264}
@@ -31,16 +31,19 @@
 .hero-selector-card{background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);border-radius:var(--radius-md);box-shadow:0 18px 40px rgba(0,0,0,0.38);padding:24px;border-top:4px solid var(--primary-accent)}
 .hero-selector-card h2{font-size:1.05rem;font-weight:900;color:var(--text-main);margin-bottom:4px}
 .hero-selector-card > p{font-size:0.82rem;color:var(--text-muted);margin-bottom:16px}
-.process-banner-strip{background:var(--primary-accent);color:#090C0E}
-.process-steps-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-.process-step-item{display:flex;align-items:center;gap:14px;padding:20px 22px;border-right:1px solid rgba(9,12,14,0.15)}
-.process-step-item:last-child{border-right:none}
-.step-digit{font-family:var(--font-heading);font-size:2.1rem;font-weight:900;line-height:1}
-.step-label{display:block;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:0.75}
-.process-step-title{font-size:0.9rem;font-weight:900;text-transform:uppercase;line-height:1.2}
+.brand-marquee-strip{background:#090C10;border-top:1px solid #1F242D;border-bottom:3px solid var(--primary-accent);padding:6px 0;overflow:hidden;position:relative}
+.brand-marquee-viewport{overflow:hidden;padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.brand-marquee-track{display:flex;align-items:center;width:max-content;animation:janteezMarquee 48s linear infinite;will-change:transform}
+.brand-marquee-strip:hover .brand-marquee-track,.brand-marquee-strip:focus-within .brand-marquee-track{animation-play-state:paused}
+.brand-marquee-group{display:flex;align-items:center;gap:36px;padding-right:36px;flex-shrink:0}
+.marquee-brand{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:var(--radius-sm);border:1px solid transparent;opacity:0.9;transition:transform 0.24s cubic-bezier(0.22,1,0.36,1),opacity 0.22s ease,background-color 0.22s ease,border-color 0.22s ease,box-shadow 0.22s ease}
+.marquee-brand img{height:46px;width:auto;max-width:170px;object-fit:contain;display:block}
+.marquee-brand:hover,.marquee-brand:focus-visible{opacity:1;transform:translateY(-3px) scale(1.08);background:rgba(140,179,29,0.1);border-color:rgba(140,179,29,0.45);box-shadow:0 8px 20px rgba(0,0,0,0.35)}
+@keyframes janteezMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){.brand-marquee-track{animation:none}}
 .promo-triplet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.promo-card{background:#FFFFFF;border:1px solid var(--border-light);border-radius:var(--radius-md);padding:24px;box-shadow:var(--shadow-sm);transition:var(--transition);display:flex;flex-direction:column;position:relative;overflow:hidden;height:100%}
-.promo-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:#94A3B8}
+.promo-card{background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:var(--radius-md);padding:24px;box-shadow:0 3px 10px rgba(9,12,16,0.06);transition:var(--transition);display:flex;flex-direction:column;position:relative;overflow:hidden;height:100%}
+.promo-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(9,12,16,0.12);border-color:#64748B}
 .promo-ribbon{position:absolute;top:20px;left:18px;display:flex;flex-direction:column;gap:3px}
 .ribbon-line{width:4px;height:22px;background:#0284C7;border-radius:2px}
 .ribbon-line.volt{background:var(--primary-accent)}
@@ -66,7 +69,6 @@
 .brand-text-col p{color:#94A3B8;font-size:0.88rem}
 .brand-logos-row{display:flex;flex-wrap:wrap;gap:12px;flex:1}
 .brand-box-badge{background:#14181F;border:1px solid #1F242D;padding:12px 18px;border-radius:var(--radius-sm);font-family:var(--font-heading);font-size:0.95rem;font-weight:800;color:#E2E8F0;display:inline-flex;align-items:center;gap:8px}
-.brand-box-badge small{font-size:0.72rem;color:var(--primary-accent);font-weight:700}
 .brand-box-badge:hover{color:var(--primary-accent);border-color:var(--primary-accent);transform:translateY(-2px)}
 .guide-preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .guide-preview-card{background:#FFFFFF;border:1px solid var(--border-light);border-radius:var(--radius-md);padding:22px;display:flex;flex-direction:column;gap:8px;height:100%;box-shadow:var(--shadow-sm)}
@@ -76,9 +78,9 @@
 .guide-preview-card p{font-size:0.85rem;color:var(--text-muted);flex:1}
 .guide-more{font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--text-main)}
 @media (max-width:991px){.hero-content-relative,.promo-triplet-grid{grid-template-columns:1fr}
-.process-steps-grid,.guide-preview-grid{grid-template-columns:1fr 1fr}
-.process-step-item{border-bottom:1px solid rgba(9,12,14,0.12)}
+.guide-preview-grid{grid-template-columns:1fr 1fr}
 }
-@media (max-width:560px){.process-steps-grid,.guide-preview-grid{grid-template-columns:1fr}
-.process-step-item{border-right:none}
+@media (max-width:560px){.guide-preview-grid{grid-template-columns:1fr}
+.marquee-brand{padding:8px 16px}
+.marquee-brand img{height:34px;max-width:130px}
 }

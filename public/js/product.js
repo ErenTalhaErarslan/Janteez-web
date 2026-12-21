@@ -1,4 +1,4 @@
-// JANTEEZ product.js - Diyagonal Çift Açı Jant Sahnesi + Anlık Şasi/PCD Uyum Motoru
+// JANTEEZ product.js - Diyagonal Çift Açı Jant Sahnesi + TURKEY_VEHICLE_MAP Şasi/PCD Uyum Motoru
 const stage = document.getElementById('acgStage');
 const figPrimary = document.querySelector('.acg-wheel-primary');
 const figSecondary = document.querySelector('.acg-wheel-secondary');
@@ -7,96 +7,95 @@ if (stage && figPrimary && figSecondary) {
   figSecondary.addEventListener('click', () => stage.classList.add('swap'));
 }
 
-const CARS = {
-  'BMW': [
-    ['1 Serisi (F40 / F70)', '5x112'], ['1 Serisi (E87 / F20)', '5x120'],
-    ['2 Serisi / M2 (G42 / G87)', '5x112'], ['2 Serisi / M2 (F22 / F87)', '5x120'],
-    ['3 Serisi / M3 (G20 / G80)', '5x112'], ['3 Serisi / M3 (E90 / F30 / F80)', '5x120'],
-    ['4 Serisi / M4 (G22 / G82)', '5x112'], ['4 Serisi / M4 (F32 / F82)', '5x120'],
-    ['5 Serisi / M5 (G30 / G60 / F90)', '5x112'], ['5 Serisi (E60 / F10)', '5x120'],
-    ['X1 / X2 / X3 / X5 (G & U Kasa)', '5x112']
-  ],
-  'Mercedes-Benz': [
-    ['A / CLA Serisi (W177 / C118)', '5x112'], ['C Serisi (W204 / W205 / W206)', '5x112'],
-    ['E Serisi (W212 / W213 / W214)', '5x112'], ['CLE / CLS / AMG GT', '5x112'],
-    ['GLA / GLB / GLC (X253 / X254)', '5x112'], ['S Serisi (W222 / W223)', '5x112']
-  ],
-  'Audi': [
-    ['A3 / S3 / RS3 (8P / 8V / 8Y)', '5x112'], ['A4 / S4 / RS4 (B8 / B9)', '5x112'],
-    ['A5 / S5 / RS5 (8T / F5)', '5x112'], ['A6 / RS6 / A7 (C7 / C8)', '5x112'],
-    ['Q3 / Q5 / Q7 / e-tron', '5x112'], ['A1 / TT (8N)', '5x100']
-  ],
-  'Volkswagen': [
-    ['Golf 7 / 7.5 / 8 / GTI / R', '5x112'], ['Passat B8 / Arteon', '5x112'],
-    ['Tiguan / T-Roc / Caddy', '5x112'], ['Scirocco / Jetta', '5x112'],
-    ['Polo (6R / AW) / Taigo', '5x100']
-  ],
-  'Porsche': [
-    ['Macan (95B)', '5x112'], ['911 / Taycan / Panamera / Cayenne', '5x130']
-  ],
-  'Cupra / Seat / Skoda': [
-    ['Cupra Formentor / Leon', '5x112'], ['Seat Leon (5F / KL) / Ateca', '5x112'],
-    ['Skoda Octavia / Superb / Kodiaq', '5x112'], ['Seat Ibiza / Skoda Fabia / Scala', '5x100']
-  ],
-  'Togg & Tesla': [
-    ['Togg T10X / T10F', '5x114.3'], ['Tesla Model Y / Model 3', '5x114.3']
-  ],
-  'Honda & Toyota': [
-    ['Honda Civic (FD6 / FC5 / FE1)', '5x114.3'], ['Civic Type-R (FK8 / FL5)', '5x120'],
-    ['Toyota Corolla (E170 / E210) / C-HR', '5x114.3'], ['Honda Jazz / City', '4x100']
-  ],
-  'Renault & Fiat': [
-    ['Renault Megane 4 / Austral / Talisman', '5x114.3'], ['Renault Clio 4 / Clio 5', '4x100'],
-    ['Fiat Egea / Doblo', '5x98'], ['Fiat Punto / 500', '4x100']
-  ],
-  'Chery / Hyundai / Kia': [
-    ['Chery Omoda 5 / Tiggo 7 & 8 Pro', '5x114.3'], ['Hyundai Tucson / i30 / Kona', '5x114.3'],
-    ['Kia Sportage / Ceed / Proceed', '5x114.3'], ['Hyundai i20 / Bayon', '4x100']
-  ]
-};
+function inferPcds(brand, model) {
+  const m = model.toLowerCase();
+  if (brand === 'BMW') {
+    const has120 = /\b(e39|e46|e53|e60|e61|e63|e64|e65|e66|e70|e71|e72|e81|e82|e83|e84|e85|e86|e87|e88|e89|e90|e91|e92|e93|f01|f02|f06|f07|f10|f11|f12|f13|f15|f16|f18|f20|f21|f22|f23|f25|f26|f30|f31|f32|f33|f34|f35|f36|f80|f82|f83|f85|f86|f87)\b/.test(m);
+    const has112 = /\b(f39|f40|f44|f45|f46|f48|f49|f70|f74|f78|f90|f91|f92|f93|f95|f96|f97|f98|g01|g02|g05|g06|g07|g08|g09|g11|g12|g14|g15|g16|g18|g20|g21|g22|g23|g26|g28|g29|g30|g31|g32|g38|g42|g45|g60|g61|g68|g70|g80|g81|g82|g83|g87|g90|g99|u06|u10|u11)\b/.test(m);
+    if (has120 && has112) return ['5x112', '5x120'];
+    if (has120) return ['5x120'];
+    return ['5x112'];
+  }
+  if (brand === 'Mercedes' || brand === 'Cupra') return ['5x112'];
+  if (brand === 'Audi') return /\b(a1|a2|tt\s*\(8n\))\b/.test(m) ? ['5x100'] : ['5x112'];
+  if (brand === 'Volkswagen') return /\b(polo|taigo|fox|up)\b/.test(m) ? ['5x100'] : ['5x112'];
+  if (brand === 'Seat') return /\b(ibiza|arona|toledo|cordoba|mii)\b/.test(m) ? ['5x100'] : ['5x112'];
+  if (brand === 'Porsche') return /\bmacan\b/.test(m) ? ['5x112'] : ['5x130'];
+  if (brand === 'Ferrari') return /\b(360|f430|456|550|575|612|enzo|599)\b/.test(m) ? ['5x108'] : ['5x114.3'];
+  if (brand === 'Fiat') return /\b(egea|tipo|linea|doblo|fiorino|scudo|ducato)\b/.test(m) ? ['5x98'] : ['4x98', '4x100'];
+  if (brand === 'Renault') return /\b(megane|austral|talisman|koleos|kadjar|laguna|espace|scenic|rafale)\b/.test(m) ? ['5x114.3'] : ['4x100'];
+  if (brand === 'Citroen') return /\b(c5|c6|berlingo|spacetourer|jumpy)\b/.test(m) ? ['5x108'] : ['4x108'];
+  if (brand === 'Honda') {
+    if (/type[- ]?r|\b(fk8|fl5)\b/.test(m)) return ['5x120'];
+    if (/\b(jazz|city)\b/.test(m)) return ['4x100'];
+    return ['5x114.3'];
+  }
+  return [];
+}
 
 const fitBox = document.getElementById('pdFitBox');
 const makeSel = document.getElementById('pdMake');
 const modelSel = document.getElementById('pdModel');
 const fitRes = document.getElementById('pdFitRes');
-const quoteCarInput = document.querySelector('#talep input[name="arac"]');
+const quoteMakeSel = document.querySelector('#talep select[data-car-make]');
+const quoteModelSel = document.querySelector('#talep select[data-car-model]');
 
 if (fitBox && makeSel && modelSel && fitRes) {
   const wheelPcd = (fitBox.dataset.pcd || '').toLowerCase();
   const wheelEt = fitBox.dataset.et || '';
+  let vehicleMap = {};
 
-  for (const mk of Object.keys(CARS)) makeSel.add(new Option(mk, mk));
+  fetch('/js/vehicles.json')
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((data) => {
+      vehicleMap = data || {};
+      for (const mk of Object.keys(vehicleMap)) makeSel.add(new Option(mk, mk));
+    })
+    .catch(() => {});
+
+  function syncQuoteForm(mk, model) {
+    if (!quoteMakeSel || !quoteModelSel || !mk) return;
+    quoteModelSel.dataset.pendingModel = model || '';
+    quoteMakeSel.value = mk;
+    quoteMakeSel.dispatchEvent(new Event('change'));
+  }
 
   function evaluate() {
     const mk = makeSel.value;
-    const idxOpt = modelSel.selectedIndex;
-    if (!mk || idxOpt <= 0) {
+    const model = modelSel.value;
+    if (!mk || !model) {
       fitRes.className = 'acg-fit-res';
       fitRes.textContent = '';
       return;
     }
-    const [label, carPcd] = CARS[mk][idxOpt - 1];
-    if (quoteCarInput) quoteCarInput.value = `${mk.split(' ')[0]} ${label}`;
 
-    if (wheelPcd.includes(carPcd.toLowerCase())) {
+    syncQuoteForm(mk, model);
+    const pcds = inferPcds(mk, model);
+    const matched = pcds.filter((p) => wheelPcd.includes(p.toLowerCase()));
+    const pcdLabel = pcds.join(' / ');
+
+    if (matched.length > 0) {
       fitRes.className = 'acg-fit-res ok';
-      fitRes.textContent = `✓ ${label} (${carPcd}) ile uyumlu (${wheelEt}). Yan sütundan teklif isteyebilirsiniz.`;
+      fitRes.textContent = `✓ ${mk} ${model} (${matched.join(' / ')}) ile uyumlu (${wheelEt}). Teklif formu araç bilginizle güncellendi.`;
+    } else if (pcdLabel) {
+      fitRes.className = 'acg-fit-res warn';
+      fitRes.textContent = `ℹ ${mk} ${model} (${pcdLabel}), standart bijondan (${fitBox.dataset.pcd}) farklıdır; özel aplikasyon için danışın.`;
     } else {
       fitRes.className = 'acg-fit-res warn';
-      fitRes.textContent = `ℹ ${label} (${carPcd}), standart bijondan (${fitBox.dataset.pcd}) farklıdır; özel aplikasyon için danışın.`;
+      fitRes.textContent = `ℹ ${mk} ${model} için bijon ve kaliper doğrulaması teklif aşamasında yapılacaktır.`;
     }
   }
 
   makeSel.addEventListener('change', () => {
     const mk = makeSel.value;
     modelSel.length = 0;
-    if (!mk || !CARS[mk]) {
+    if (!mk || !Array.isArray(vehicleMap[mk])) {
       modelSel.disabled = true;
       modelSel.add(new Option('Önce Marka Seçin', ''));
     } else {
       modelSel.disabled = false;
       modelSel.add(new Option('Model / Kasa Seçin', ''));
-      for (const [label, pcd] of CARS[mk]) modelSel.add(new Option(`${label} (${pcd})`, label));
+      for (const model of vehicleMap[mk]) modelSel.add(new Option(model, model));
     }
     evaluate();
   });
