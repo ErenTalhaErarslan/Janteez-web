@@ -55,6 +55,13 @@ if (carForms.length) {
   });
 }
 
+for (const tel of document.querySelectorAll('input[name="tel"]')) {
+  tel.addEventListener('input', () => {
+    const clean = tel.value.replace(/\D/g, '').slice(0, 11);
+    if (tel.value !== clean) tel.value = clean;
+  });
+}
+
 for (const form of document.querySelectorAll('form[data-wa]')) {
   const out = form.querySelector('.j-form-err');
   form.addEventListener('submit', (e) => {
@@ -67,7 +74,12 @@ for (const form of document.querySelectorAll('form[data-wa]')) {
       if (!ok && !first) first = el;
     }
     if (first) {
-      if (out) out.textContent = 'Lütfen zorunlu alanları doldurun.';
+      if (out) {
+        out.textContent =
+          first.name === 'tel'
+            ? 'Lütfen sadece rakam kullanarak geçerli bir telefon numarası girin (10–11 hane).'
+            : 'Lütfen zorunlu alanları doldurun.';
+      }
       first.focus();
       return;
     }

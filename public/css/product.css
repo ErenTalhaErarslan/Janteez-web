@@ -5,7 +5,7 @@
 .acg-stage{position:relative;display:grid;grid-template-columns:1.15fr 0.95fr 0.9fr;gap:12px;align-items:center;min-height:560px;padding:12px 0 24px}
 
 .acg-wheel-fig{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;transition:transform 0.45s cubic-bezier(0.16,1,0.3,1),opacity 0.35s ease}
-.acg-wheel-fig img{width:100%;height:auto;object-fit:contain;will-change:transform}
+.acg-wheel-fig img{width:100%;height:auto;object-fit:contain;transition:transform 0.35s ease}
 .acg-wheel-primary{z-index:2;transform:translateY(-28px)}
 .acg-wheel-primary img{max-width:470px}
 .acg-wheel-secondary{z-index:3;transform:translate(-26px,56px)}
@@ -16,14 +16,22 @@
 .acg-stage.swap .acg-wheel-secondary{transform:translate(-34px,38px) scale(1.08);z-index:4}
 
 /* Sağ Üst Minimalist Editoryal Başlık Bloğu (Nike / ACG Oranı) */
-.acg-headline-col{padding-left:20px;align-self:start;padding-top:34px}
+.acg-headline-col{padding-left:20px;align-self:start;padding-top:20px}
 .acg-brand{display:inline-block;font-family:var(--font-heading);font-size:1.35rem;font-weight:800;color:var(--text-main);letter-spacing:0.6px;margin-bottom:2px;text-transform:uppercase}
 .acg-brand:hover{color:var(--accent-volt-dark)}
 .acg-h1{font-size:clamp(2.35rem,4vw,3.5rem);font-weight:900;line-height:0.98;letter-spacing:-0.5px;color:var(--primary-accent);margin-bottom:18px;text-transform:uppercase}
 .acg-h1 span{display:block;color:var(--text-main);font-size:0.52em;letter-spacing:1.2px;margin-top:8px;font-weight:800}
 .acg-whisper{color:var(--text-muted);font-size:0.88rem;line-height:1.68;max-width:34ch;margin-bottom:20px}
-.acg-quick-specs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-main);margin-bottom:22px}
+.acg-quick-specs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-main);margin-bottom:16px}
 .acg-quick-specs span{color:#94A3B8}
+.acg-config{display:grid;gap:14px;margin-bottom:20px;padding:14px 16px;background:rgba(255,255,255,0.88);border:1px solid var(--border-light);border-radius:var(--radius-md);backdrop-filter:blur(6px)}
+.acg-cfg-group{display:grid;gap:7px}
+.acg-cfg-label{font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.6px;color:#64748B}
+.acg-cfg-label strong{color:var(--text-main)}
+.acg-cfg-pills{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.acg-size-chip{padding:6px 13px;border-radius:var(--radius-sm);background:#F8FAFC;border:1.5px solid #CBD5E1;font-size:0.78rem;font-weight:800;color:var(--text-main);cursor:pointer;transition:var(--transition)}
+.acg-size-chip:hover{border-color:#090C10;background:#E2E8F0}
+.acg-size-chip.active{background:#090C10;color:#FFFFFF;border-color:#090C10;box-shadow:inset 0 -2px 0 var(--primary-accent)}
 
 .acg-sub-caption{font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-main);margin-top:12px}
 
@@ -60,6 +68,9 @@
 .acg-spec-table th{padding:8px 8px 8px 0;color:#64748B;font-weight:600;text-align:left;width:44%}
 .acg-spec-table td{padding:8px 0;color:var(--text-main);font-weight:800;text-align:right}
 .acg-spec-table a{color:var(--accent-volt-dark)}
+.acg-color-swatch{width:36px;height:36px;border-radius:6px;border:2px solid #CBD5E1;cursor:pointer;padding:0;position:relative;transition:transform 0.18s ease,border-color 0.18s ease,box-shadow 0.18s ease;box-shadow:inset 0 1px 2px rgba(255,255,255,0.35),0 1px 3px rgba(9,12,16,0.12)}
+.acg-color-swatch:hover{transform:translateY(-2px) scale(1.06);border-color:#090C10}
+.acg-color-swatch.active{border-color:var(--primary-accent);box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px var(--primary-accent);transform:scale(1.06)}
 
 .acg-mini-dl{display:grid;gap:10px;padding-top:12px;border-top:1px solid #F1F5F9}
 .acg-mini-dl dt{font-size:0.7rem;font-weight:800;text-transform:uppercase;color:var(--text-main);letter-spacing:0.4px}

@@ -255,7 +255,7 @@ const DEFAULT_WHEEL_PRODUCTS = [
       "et": "ET20 - ET45",
       "material": "Havacılık Sınıfı Dövme Alüminyum",
       "weight": "7.9 kg (20\")",
-      "finish": "Platinum Silver / Satin Black / Bronze",
+      "finish": "Platinum Silver / Brilliant Silver / Satin Black / Satin Bronze",
       "origin": "Almanya",
       "compatibility": [
         "BMW (F30, G20, G30, 4 Serisi)",
@@ -310,7 +310,7 @@ const DEFAULT_WHEEL_PRODUCTS = [
       "et": "ET25 - ET48",
       "material": "Flow-Formed Hafif Alaşım",
       "weight": "9.6 kg (19\")",
-      "finish": "Satin Black / Brilliant Silver / Titanium",
+      "finish": "Brilliant Silver / Satin Black / Satin Titanium",
       "origin": "Almanya",
       "compatibility": [
         "BMW (E90, F30)",
@@ -367,7 +367,7 @@ const DEFAULT_WHEEL_PRODUCTS = [
       "et": "ET20 - ET45",
       "material": "2-Piece Forged Alüminyum",
       "weight": "9.2 kg (19\")",
-      "finish": "Diamond Silver / Gold / Diamond Black",
+      "finish": "Diamond Silver / Diamond Black",
       "origin": "Japonya / Almanya",
       "compatibility": [
         "BMW (F10, F30)",
@@ -422,7 +422,7 @@ const DEFAULT_WHEEL_PRODUCTS = [
       "et": "ET35 - ET48",
       "material": "Düşük Basınç Döküm Alaşım",
       "weight": "10.8 kg (18\")",
-      "finish": "Himalaya Grey Satin / Vulcano Grey",
+      "finish": "Himalaya Grey Satin / Vulcano Grey Diamond Cut",
       "origin": "Almanya",
       "compatibility": [
         "VW Golf",
@@ -478,7 +478,7 @@ const DEFAULT_WHEEL_PRODUCTS = [
       "et": "ET35 - ET45",
       "material": "Özel Hafif Alaşım",
       "weight": "10.4 kg (18\")",
-      "finish": "Platinum Silver / Gloss Black / Bronze",
+      "finish": "Platinum Silver / Gloss Black / Satin Black / Satin Bronze",
       "origin": "Almanya",
       "compatibility": [
         "VW Golf",
@@ -534,7 +534,7 @@ const DEFAULT_WHEEL_PRODUCTS = [
       "et": "ET20 - ET45",
       "material": "6061-T6 Aerospace Forged",
       "weight": "8.2 kg (20\")",
-      "finish": "Brushed Dark Clear / Satin Bronze / Gloss Black",
+      "finish": "Brushed Clear / Brushed Dark Clear / Satin Charcoal / Satin Bronze / Gloss Black / Satin Black",
       "origin": "ABD",
       "compatibility": [
         "BMW (G20, G30, F10)",
@@ -588,7 +588,7 @@ const DEFAULT_WHEEL_PRODUCTS = [
       "et": "ET28 - ET45",
       "material": "Flow-Formed Alüminyum",
       "weight": "9.5 kg (19\")",
-      "finish": "Tarmac Black / Liquid Metal / Fog",
+      "finish": "Liquid Metal / Tarmac / Fog / Liquid Black / Anthracite",
       "origin": "ABD / Japonya",
       "compatibility": [
         "BMW (E90, F30, 4 Serisi)",
@@ -643,7 +643,7 @@ const DEFAULT_WHEEL_PRODUCTS = [
       "et": "ET25 - ET45",
       "material": "Flow-Formed Alüminyum",
       "weight": "9.8 kg (20\")",
-      "finish": "Liquid Metal / Tarmac / Stone Dark",
+      "finish": "Liquid Metal / Tarmac / Liquid Black / Fog / Anthracite / IPA Bronze",
       "origin": "ABD / Japonya",
       "compatibility": [
         "BMW (G20, G30, G22)",
@@ -699,7 +699,7 @@ const DEFAULT_WHEEL_PRODUCTS = [
       "et": "ET25 - ET45",
       "material": "Flow-Formed Alüminyum",
       "weight": "9.4 kg (20\")",
-      "finish": "Liquid Metal / Tarmac",
+      "finish": "Liquid Metal / Tarmac / Liquid Black / Fog / Anthracite",
       "origin": "ABD / Japonya",
       "compatibility": [
         "BMW (G20, G30, G22)",
@@ -755,7 +755,7 @@ const DEFAULT_WHEEL_PRODUCTS = [
       "et": "ET35 - ET48",
       "material": "HLT Özel Hafif Alaşım",
       "weight": "8.4 kg (18\")",
-      "finish": "Matt Black / Race Gold / Grigio Corsa",
+      "finish": "Matt Black / Grigio Corsa",
       "origin": "İtalya",
       "compatibility": [
         "VW Golf 7",
@@ -926,7 +926,7 @@ const DEFAULT_WHEEL_PRODUCTS = [
       "et": "ET35 - ET45",
       "material": "MAT Alaşım Dövme",
       "weight": "7.8 kg (18\")",
-      "finish": "F1 Silver / Matte Black / Gold",
+      "finish": "F1 Silver / Matte Black",
       "origin": "Japonya",
       "compatibility": [
         "Honda Civic (FD6, FC5, FE1)",
@@ -1001,6 +1001,62 @@ const DEFAULT_WHEEL_PRODUCTS = [
       "Japon jant"
     ],
     "seoMetaDescription": "Enkei Tuning Series TS-10 17-18 inç 5x114.3 jant fiyatları. Corolla, C-HR, Civic FC5 ve Chery Omoda 5 ile uyumlu."
+  },
+  {
+    "id": "enkei-ts5",
+    "url": "/urun/enkei/ts5/",
+    "name": "Tuning Series TS5",
+    "brand": "ENKEI",
+    "category": "performans",
+    "categoryLabel": "Performans",
+    "badge": "JDM 5 Kollu Klasik",
+    "marketPowerTitle": "5 Kollu Klasik Yarış Geometrisi",
+    "marketPowerDesc": "Enkei'nin patentli MAT (Most Advanced Technology) akış şekillendirme süreci ve Spec-E darbe testleriyle üretilen 5 kollu kademeli dudak tasarımı, düşük yaylanmayan kütle ve yüksek rijitlik sunar.",
+    "image": "assets/wheels-v2/enkei-ts5/1.webp",
+    "images": [
+      "assets/wheels-v2/enkei-ts5/1.webp",
+      "assets/wheels-v2/enkei-ts5/2.webp"
+    ],
+    "price": 36400,
+    "priceFormatted": "₺36.400",
+    "stockStatus": "instock",
+    "stockCount": 8,
+    "rating": 4.9,
+    "description": "5 klasik yarış kolu ve kademeli dudak (stepped lip) profiliyle pist ve cadde kullanımı için tasarlanan hafif MAT akış şekillendirmeli performans jantı.",
+    "features": [
+      "MAT (Most Advanced Tech) Üretim",
+      "5 Kollu Kademeli Dudak (Stepped Lip) Tasarımı",
+      "Spec-E Dayanıklılık Testinden Geçmiş",
+      "Yüksek Fren Kaliperi Boşluğu"
+    ],
+    "specs": {
+      "diameter": "17\" - 18\"",
+      "width": "8.0J - 9.5J",
+      "pcd": "5x114.3 / 5x112 / 5x100",
+      "et": "ET38 - ET45",
+      "material": "MAT Flow-Formed Alaşım",
+      "weight": "8.6 kg (18\")",
+      "finish": "Gloss Black / Storm Gray / Matte Bronze",
+      "origin": "Japonya",
+      "compatibility": [
+        "Honda Civic (FC5, FE1)",
+        "Toyota Corolla (E210)",
+        "VW Golf 7 / 8",
+        "Subaru WRX / BRZ"
+      ]
+    },
+    "seoHeading": "Enkei TS5 5 Kollu Klasik Yarış Jantı",
+    "seoText": "Enkei TS5, 5 klasik kol ve kademeli dudak (stepped lip) profiliyle hem pist hem günlük performans sürüşleri için geliştirilen hafif MAT flow forming jant modelidir. 17 ve 18 inç ölçülerde 5x114.3, 5x112 ve 5x100 bijon seçenekleriyle Honda Civic FC5/FE1, Toyota Corolla E210, VW Golf 7/8 ve Subaru WRX/BRZ modelleriyle uyumludur.",
+    "seoKeywords": [
+      "Enkei TS5",
+      "Enkei TS-5",
+      "Enkei 5 kollu jant",
+      "Enkei 18 inç jant",
+      "MAT flow forming jant",
+      "Honda Civic FC5 jant",
+      "VW Golf 8 jant"
+    ],
+    "seoMetaDescription": "Enkei Tuning Series TS5 17-18 inç 5x114.3 / 5x112 / 5x100 MAT flow forming jant. Civic, Corolla, Golf 7/8 ve WRX/BRZ uyumlu."
   },
   {
     "id": "vossen-hf5",

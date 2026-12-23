@@ -11,6 +11,23 @@ if (layout && sidebar && cards.length) {
   const techLinks = [...sidebar.querySelectorAll('[data-filter-tech]')];
   const heading = document.getElementById('s-all') || document.getElementById('s-grid');
   const defaultHeading = heading ? heading.textContent : '';
+  const hero = document.querySelector('.page-hero');
+  const heroH1 = hero?.querySelector('h1');
+  const heroEyebrow = hero?.querySelector('.eyebrow-pill');
+  const heroCrumb = hero?.querySelector(".crumbs [aria-current='page']");
+  const defaultH1 = heroH1 ? heroH1.textContent : '';
+  const defaultEyebrow = heroEyebrow ? heroEyebrow.textContent : '';
+  const defaultCrumb = heroCrumb ? heroCrumb.textContent : '';
+  const defaultTitle = document.title;
+  const metricMap = {};
+  if (hero) {
+    for (const box of hero.querySelectorAll('.hero-metrics > div')) {
+      const dt = box.querySelector('dt');
+      const dd = box.querySelector('dd');
+      if (dt && dd) metricMap[dt.textContent.trim().toLowerCase()] = { dd, def: dd.textContent };
+    }
+  }
+  const fmtKg = (n) => n.toFixed(1).replace('.', ',');
   const emptyBox = document.getElementById('catEmpty');
   const resetBtn = emptyBox?.querySelector('button');
 
@@ -41,12 +58,20 @@ if (layout && sidebar && cards.length) {
 
   function apply() {
     let shown = 0;
+    let dMin = Infinity, dMax = -Infinity, kMin = Infinity, kMax = -Infinity;
     for (const li of cards) {
       const okBrand = activeBrand === 'all' || li.dataset.brand === activeBrand;
       const okTech = !activeTech || li.dataset.tech === activeTech;
       const vis = okBrand && okTech;
       li.hidden = !vis;
-      if (vis) shown++;
+      if (vis) {
+        shown++;
+        const a = Number(li.dataset.dmin), b = Number(li.dataset.dmax), kg = Number(li.dataset.kg);
+        if (a && a < dMin) dMin = a;
+        if (b && b > dMax) dMax = b;
+        if (kg && kg < kMin) kMin = kg;
+        if (kg && kg > kMax) kMax = kg;
+      }
     }
 
     for (const a of brandLinks) {
@@ -60,24 +85,47 @@ if (layout && sidebar && cards.length) {
       else a.removeAttribute('aria-current');
     }
 
+    const isDefault = (mode === 'all' && activeBrand === 'all' && !activeTech) || (mode === 'brand' && !activeTech);
+    const bName = activeBrand !== 'all' ? (brandLabels[activeBrand] || activeBrand) : '';
+    const tName = activeTech ? techLabels[activeTech] : '';
+    const heroText = isDefault
+      ? defaultH1
+      : (bName && tName ? `${bName} · ${tName}` : (bName ? `${bName} Jantlar` : tName));
+
     if (heading) {
-      if (activeBrand === 'all' && !activeTech) {
-        heading.textContent = defaultHeading;
-      } else if (activeBrand !== 'all' && activeTech) {
-        heading.textContent = `${brandLabels[activeBrand] || activeBrand} · ${techLabels[activeTech]}`;
-      } else if (activeBrand !== 'all') {
-        heading.textContent = `Tüm ${brandLabels[activeBrand] || activeBrand} Jantlar`;
-      } else {
-        heading.textContent = techLabels[activeTech];
-      }
+      if (isDefault) heading.textContent = defaultHeading;
+      else if (bName && tName) heading.textContent = `${bName} · ${tName}`;
+      else if (bName) heading.textContent = `Tüm ${bName} Jantlar`;
+      else heading.textContent = tName;
+    }
+
+    if (heroH1) heroH1.textContent = heroText;
+    if (heroCrumb) heroCrumb.textContent = isDefault ? defaultCrumb : heroText;
+    if (heroEyebrow) {
+      heroEyebrow.textContent = isDefault
+        ? defaultEyebrow
+        : `${bName ? bName + ' · ' : ''}${shown} Model`;
+    }
+    document.title = isDefault ? defaultTitle : `${heroText} | JANTEEZ`;
+
+    if (metricMap['model sayısı']) {
+      metricMap['model sayısı'].dd.textContent = isDefault ? metricMap['model sayısı'].def : `${shown} Model`;
+    }
+    if (metricMap['çap aralığı']) {
+      metricMap['çap aralığı'].dd.textContent = isDefault
+        ? metricMap['çap aralığı'].def
+        : (shown > 0 && dMin <= dMax ? (dMin === dMax ? `${dMin} inç` : `${dMin}–${dMax} inç`) : '—');
+    }
+    if (metricMap['birim ağırlık']) {
+      metricMap['birim ağırlık'].dd.textContent = isDefault
+        ? metricMap['birim ağırlık'].def
+        : (shown > 0 && kMin <= kMax ? (kMin === kMax ? `${fmtKg(kMin)} kg` : `${fmtKg(kMin)} – ${fmtKg(kMax)} kg`) : '—');
     }
 
     if (emptyBox) {
       emptyBox.hidden = shown > 0;
       const msg = emptyBox.querySelector('p');
       if (msg && shown === 0) {
-        const bName = brandLabels[activeBrand] || '';
-        const tName = techLabels[activeTech] || '';
         msg.textContent = `${bName} markasında ${tName} sınıfında model bulunamadı.`;
       }
     }

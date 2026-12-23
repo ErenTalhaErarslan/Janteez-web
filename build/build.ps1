@@ -11,7 +11,7 @@ $TR   = [Globalization.CultureInfo]::GetCultureInfo('tr-TR')
 $Inv  = [Globalization.CultureInfo]::InvariantCulture
 
 $Site  = 'https://www.janteez.com'
-$Ver   = '20261220_33'
+$Ver   = '20261220_44'
 $Today = '2026-12-20'
 $Contact = @{
   Phone = '+90 (212) 800 24 24'; PhoneHref = '+902128002424'
@@ -139,7 +139,7 @@ $Techs = [ordered]@{
 $TechOf = @{
   'bbs-fir' = 'forged'; 'bbs-lm' = 'forged'; 'hre-p101' = 'forged'
   'bbs-chr' = 'flow'; 'hre-ff01' = 'flow'; 'hre-ff10' = 'flow'; 'hre-ff11' = 'flow'; 'oz-ultraleggera' = 'flow'
-  'enkei-rpf1' = 'flow'; 'enkei-ts10' = 'flow'; 'vossen-hf5' = 'flow'; 'vossen-hf2' = 'flow'; 'vossen-hf3' = 'flow'; 'arceo-roma' = 'flow'
+  'enkei-rpf1' = 'flow'; 'enkei-ts10' = 'flow'; 'enkei-ts5' = 'flow'; 'vossen-hf5' = 'flow'; 'vossen-hf2' = 'flow'; 'vossen-hf3' = 'flow'; 'arceo-roma' = 'flow'
 }
 $TechNote = @{
   'bbs-lm' = 'İki parçalı (2-Piece) dövme gövde ve titanyum bağlantı cıvataları.'
@@ -147,6 +147,7 @@ $TechNote = @{
   'hre-p101' = '6061-T6 havacılık sınıfı alüminyumdan tek parça CNC işleme monoblok yapı.'
   'enkei-rpf1' = 'Enkei MAT (Most Advanced Technology) akış şekillendirme üretimi.'
   'enkei-ts10' = 'Enkei MAT akış şekillendirme üretimi ve Spec-E test standardı.'
+  'enkei-ts5' = 'Enkei MAT akış şekillendirme üretimi ve Spec-E test standardı.'
   'oz-ultraleggera' = 'OZ Racing HLT (High Light Technology) akış şekillendirme üretimi.'
   'vossen-hf5' = 'Vossen Hybrid Forged akış şekillendirme teknolojisi.'
   'vossen-hf2' = 'Vossen Hybrid Forged akış şekillendirme teknolojisi.'
@@ -188,10 +189,55 @@ function DiaSpan($ws) { $a = ($ws | Measure-Object DiaMin -Minimum).Minimum; $b 
 function KgSpan($ws) { $s = @($ws | Sort-Object Kg); if ($s.Count -eq 1) { return $s[0].WeightText }; "$(Kg $s[0].Kg) – $(Kg $s[-1].Kg) kg" }
 function PcdSet($ws) { (@($ws | ForEach-Object { $_.Pcds }) | Sort-Object -Unique) -join ' · ' }
 function TechLink([string]$k) { "<a href='/kategori/$($Techs[$k].Slug)/'>$($Techs[$k].Title)</a>" }
+function ColorSwatch([string]$name) {
+  $n = $name.ToLowerInvariant()
+  if ($n -match 'red lettering') { return 'linear-gradient(135deg,#1C1D21 62%,#C81E1E 62%)' }
+  if ($n -match 'race gold') { return 'linear-gradient(135deg,#D4B254 0%,#B48E38 55%,#8E6D24 100%)' }
+  if ($n -match 'gold') { return 'linear-gradient(135deg,#D6B86C 0%,#B59348 55%,#8C6F2E 100%)' }
+  if ($n -match 'copper') { return 'linear-gradient(135deg,#C4825A 0%,#9A5A35 58%,#6E3D22 100%)' }
+  if ($n -match 'satin bronze') { return 'linear-gradient(135deg,#A4896B 0%,#7F6649 58%,#594530 100%)' }
+  if ($n -match 'bronze') { return 'linear-gradient(135deg,#9E805E 0%,#755B3E 58%,#4F3C28 100%)' }
+  if ($n -match 'diamond cut') { return 'linear-gradient(135deg,#4B5563 50%,#D1D5DB 50%)' }
+  if ($n -match 'machined|diamond.*black|black.*diamond') { return 'linear-gradient(135deg,#1D1F24 49%,#C6CCD2 51%)' }
+  if ($n -match 'liquid black|gloss black') { return 'linear-gradient(135deg,#2E3138 0%,#0E1014 60%,#050608 100%)' }
+  if ($n -match 'tarmac|matt.*black|matte.*black|satin.*black|tinted.*black') { return 'linear-gradient(135deg,#33363D 0%,#1E2025 100%)' }
+  if ($n -match 'brushed dark') { return 'linear-gradient(135deg,#8E959E 0%,#5E646D 55%,#444950 100%)' }
+  if ($n -match 'charcoal|grigio corsa|titan|gunmetal|anthracite|graphite|stone dark|himalaya|vulcano|storm|matte grey') { return 'linear-gradient(135deg,#858B94 0%,#5A6068 60%,#3F444B 100%)' }
+  if ($n -match 'brushed clear') { return 'linear-gradient(135deg,#E7EBEE 0%,#C2C8D0 55%,#9DA5AF 100%)' }
+  if ($n -match 'brushed') { return 'linear-gradient(135deg,#A8AEB6 0%,#787E87 55%,#565B63 100%)' }
+  if ($n -match 'liquid metal|platinum') { return 'linear-gradient(135deg,#E2E6EA 0%,#BFC5CC 55%,#969DA6 100%)' }
+  if ($n -match 'fog') { return 'linear-gradient(135deg,#B8BDC4 0%,#8B929B 55%,#6E757E 100%)' }
+  if ($n -match 'silver') { return 'linear-gradient(135deg,#EEF1F4 0%,#CBD1D8 58%,#A6AEB8 100%)' }
+  return 'linear-gradient(135deg,#9AA1AA 0%,#6B727B 100%)'
+}
+function FinishTone([string]$name) {
+  $n = $name.ToLowerInvariant()
+  if ($n -match 'black|tarmac|red lettering|anthracite|graphite|stone dark') { return 'dark' }
+  if ($n -match 'silver|platinum|liquid metal|fog') { return 'light' }
+  return 'mid'
+}
+$DefaultFinishMap = @{
+  'bbs-fir' = 'Platinum Silver'; 'bbs-lm' = 'Diamond Black'; 'rotiform-rse' = 'Matte Anthracite'
+  'bbs-xr' = 'Gloss Black'; 'oz-superturismo-gt' = 'Matt Black Red Lettering'
+  'hre-p101' = 'Brushed Clear'; 'hre-ff01' = 'Liquid Metal'; 'hre-ff10' = 'Tarmac'; 'hre-ff11' = 'Tarmac'
+  'vossen-hf5' = 'Satin Black'
+  'cms-c23' = 'Gloss Black Machined'; 'cms-c27' = 'Diamond Black'
+  'enkei-ts5' = 'Gloss Black'
+}
+$PhotoToneMap = @{
+  'bbs-fir' = 'mid'; 'bbs-chr' = 'light'; 'bbs-lm' = 'mid'; 'bbs-sr' = 'mid'; 'bbs-xr' = 'dark'
+  'hre-p101' = 'mid'; 'hre-ff01' = 'mid'; 'hre-ff10' = 'dark'; 'hre-ff11' = 'dark'
+  'oz-ultraleggera' = 'mid'; 'oz-superturismo-gt' = 'dark'; 'oz-superturismo-lm' = 'light'
+  'enkei-rpf1' = 'light'; 'enkei-ts10' = 'mid'; 'enkei-ts5' = 'dark'
+  'vossen-hf5' = 'dark'; 'vossen-hf2' = 'mid'; 'vossen-hf3' = 'mid'
+  'rotiform-rse' = 'dark'
+  'arceo-roma' = 'mid'; 'arceo-valencia' = 'light'; 'arceo-monaco' = 'mid'; 'arceo-marsillie' = 'mid'
+  'cms-c22' = 'mid'; 'cms-c23' = 'dark'; 'cms-c25' = 'mid'; 'cms-c27' = 'dark'; 'cms-c32' = 'mid'
+}
 
 function WheelCard($w, [string]$mode = 'lazy') {
   $t = $Techs[$w.Tech]
-  "<li data-brand='$($w.BrandSlug)' data-tech='$($w.Tech)'><article class='wheel-card'><span class='wheel-card-badge $($t.Badge)'>$($t.Short)</span><a href='$($w.Url)' class='wheel-card-img'>" + (Img $w.Images[0] "$($w.Full) jant" $mode) + "</a><h3><a href='$($w.Url)'>$(H $w.Full)</a></h3><p class='wheel-card-specs'>$($w.DiaText) · $($w.Pcd) · $(Kg $w.Kg) kg</p><div class='wheel-card-actions'><a href='$($w.Url)' class='btn-card-details'>İncele</a><a href='$($w.Url)#talep' class='btn-card-quote'>Teklif Al</a></div></article></li>"
+  "<li data-brand='$($w.BrandSlug)' data-tech='$($w.Tech)' data-dmin='$($w.DiaMin)' data-dmax='$($w.DiaMax)' data-kg='$($w.Kg.ToString('0.0', $Inv))'><article class='wheel-card'><span class='wheel-card-badge $($t.Badge)'>$($t.Short)</span><a href='$($w.Url)' class='wheel-card-img'>" + (Img $w.Images[0] "$($w.Full) jant" $mode) + "</a><h3><a href='$($w.Url)'>$(H $w.Full)</a></h3><p class='wheel-card-specs'>$($w.DiaText) · $($w.Pcd) · $(Kg $w.Kg) kg</p><div class='wheel-card-actions'><a href='$($w.Url)' class='btn-card-details'>İncele</a><a href='$($w.Url)#talep' class='btn-card-quote'>Teklif Al</a></div></article></li>"
 }
 function WheelGrid($ws, [int]$eager = 0) { $i = 0; "<ul class='wheel-grid'>" + ((@($ws) | ForEach-Object { $i++; WheelCard $_ $(if ($i -le $eager) { 'eager' } else { 'lazy' }) }) -join '') + '</ul>' }
 
@@ -311,7 +357,7 @@ function Field([string]$label, [string]$control) { "<label class='j-field'><span
 function CleanForm([string]$waIntro, [string]$inner, [string]$btnLabel) {
   "<form class='j-form' data-wa='$(H $waIntro)' novalidate>$inner<p class='j-form-err' aria-live='polite'></p><button class='btn-volt' type='submit'>$IcoWa $btnLabel</button></form>"
 }
-$TelInput = "<input name='tel' type='tel' data-l='Telefon' required autocomplete='tel' inputmode='tel' placeholder='05XX XXX XX XX' pattern='[0-9+() -]{10,}'>"
+$TelInput = "<input name='tel' type='tel' data-l='Telefon' required autocomplete='tel' inputmode='numeric' maxlength='11' placeholder='05XXXXXXXXX' pattern='[0-9]{10,11}' title='Sadece rakam giriniz (en fazla 11 hane)'>"
 
 function CatalogSidebar($items, [string]$currentUrl, [string]$heading = 'Filtrele', $secondaryItems = $null, [string]$secondaryHeading = '') {
   $p = ($items | ForEach-Object {
@@ -363,6 +409,28 @@ foreach ($w in $Wheels) {
   $featHtml = "<ul class='acg-feat-list'>" + (($w.Features | ForEach-Object { "<li>$(H $_)</li>" }) -join '') + '</ul>'
   $compatHtml = "<ul class='acg-compat-list'>" + (($w.Compat | ForEach-Object { "<li>$(H $_)</li>" }) -join '') + '</ul>'
 
+  $colors = @($w.Finish -split '\s*/\s*' | Where-Object { $_ })
+  $wTone = if ($PhotoToneMap.ContainsKey($w.Id)) { $PhotoToneMap[$w.Id] } else { 'mid' }
+  $defaultIdx = 0
+  if ($DefaultFinishMap.ContainsKey($w.Id)) {
+    for ($idx = 0; $idx -lt $colors.Count; $idx++) {
+      if ($colors[$idx] -eq $DefaultFinishMap[$w.Id]) { $defaultIdx = $idx; break }
+    }
+  }
+  $defaultColor = $colors[$defaultIdx]
+  $ci = 0
+  $heroColorBtns = ($colors | ForEach-Object {
+    $ac = if ($ci -eq $defaultIdx) { ' active' } else { '' }
+    $ci++
+    "<button type='button' class='acg-color-swatch$ac' data-color='$(H $_)' title='$(H $_)' aria-label='$(H $_)' style='background:$(ColorSwatch $_)'></button>"
+  }) -join ''
+  $si = 0
+  $heroSizeBtns = ($w.DiaMin..$w.DiaMax | ForEach-Object {
+    $ac = if ($si -eq 0) { ' active' } else { '' }
+    $si++
+    "<button type='button' class='acg-size-chip$ac' data-size='$_ inç'>$_&quot;</button>"
+  }) -join ''
+
   $kvRows = @(
     @('Marka', "<a href='$($w.BrandUrl)'>$($w.BrandName)</a>"),
     @('Kategori', (TechLink $w.Tech)),
@@ -372,7 +440,7 @@ foreach ($w in $Wheels) {
     @('Ofset (ET)', $w.EtText),
     @('Üretim', (H $w.Material)),
     @('Ağırlık', $w.WeightText),
-    @('Yüzey', (H $w.Finish)),
+    @('Renk Seçenekleri', (H $w.Finish)),
     @('Menşei', (H $w.Origin))
   )
   $kvTable = "<table class='acg-spec-table'><caption>$(H $w.Full) Teknik Verileri</caption><tbody>" + (($kvRows | ForEach-Object { "<tr><th scope='row'>$($_[0])</th><td>$($_[1])</td></tr>" }) -join '') + '</tbody></table>'
@@ -382,10 +450,12 @@ foreach ($w in $Wheels) {
     "<div><dt>Fren Kaliperi</dt><dd>$calInfo</dd></div></dl>"
 
   $capOpts = ($w.DiaMin..$w.DiaMax | ForEach-Object { "<option>$_ inç</option>" }) -join ''
+  $renkOpts = ($colors | ForEach-Object { "<option value='$(H $_)'>$(H $_)</option>" }) -join ''
   $form = CleanForm "JANTEEZ Fitment & Fiyat Talebi - $($w.Full)" (
     (Field 'Araç Markası' "<select name='marka' data-l='Araç Markası' data-car-make required><option value=''>Araç Markası Seçin</option>$vehOpts<option value='Diğer'>Diğer</option></select>") +
     (Field 'Araç Modeli / Kasa' "<select name='model' data-l='Model / Kasa' data-car-model required disabled><option value=''>Önce Marka Seçin</option></select>") +
     (Field 'Tercih Edilen Çap' "<select name='cap' data-l='Çap' required><option value=''>Çap Seçin</option>$capOpts</select>") +
+    (Field 'Tercih Edilen Renk' "<select name='renk' data-l='Renk' required><option value=''>Renk Seçin</option>$renkOpts</select>") +
     (Field 'Fren Paketi / Not (Opsiyonel)' "<input name='not' data-l='Not' autocomplete='off' placeholder='Örn: M Sport kaliper, staggered'>") +
     (Field 'Telefon Numaranız' $TelInput)
   ) 'Teklif Al →'
@@ -409,7 +479,11 @@ foreach ($w in $Wheels) {
           "<a href='$($w.BrandUrl)' class='acg-brand'>$($w.BrandName)</a>" +
           "<h1 class='acg-h1'>$(H $w.Model)<span>$($t.Title)</span></h1>" +
           "<p class='acg-whisper'>$(H $w.Desc)</p>" +
-          "<div class='acg-quick-specs'>$($w.DiaText) <span>/</span> $($w.Pcd) <span>/</span> $($w.WeightText)</div>" +
+          "<div class='acg-quick-specs'>$($w.DiaText) <span>/</span> $($w.Pcd) <span>/</span> $(Kg $w.Kg) kg</div>" +
+          "<div class='acg-config' id='acgConfig' data-base-color='$(H $defaultColor)' data-photo-tone='$wTone'>" +
+            "<div class='acg-cfg-group'><span class='acg-cfg-label'>Renk Seçenekleri: <strong id='acgColorLabel'>$(H $defaultColor)</strong></span><div class='acg-cfg-pills'>$heroColorBtns</div></div>" +
+            "<div class='acg-cfg-group'><span class='acg-cfg-label'>Boyutlar (İnç):</span><div class='acg-cfg-pills'>$heroSizeBtns</div></div>" +
+          '</div>' +
           "<a href='#talep' class='btn-volt'>Teklif Al →</a>" +
         '</div>' +
       '</div>' +
@@ -491,7 +565,7 @@ foreach ($k in $Techs.Keys) {
 
 $path = '/kategori/'
 $crumb = @(@('Ana Sayfa', '/'), @('Kategoriler', $path))
-$desc = 'Forged jantlar, Flow Forming jantlar ve Döküm jantlar. Üretim teknolojilerine göre 3 kategori ve 27 modelin ağırlık, çap ve marka karşılaştırması.'
+$desc = "Forged jantlar, Flow Forming jantlar ve Döküm jantlar. Üretim teknolojilerine göre 3 kategori ve $($Wheels.Count) modelin ağırlık, çap ve marka karşılaştırması."
 $body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>3 Kategori · $($Wheels.Count) Model</span><h1>Jant Kategorileri</h1><p>Forged (dövme), flow forming ve döküm üretim teknolojilerine göre jant kategorilerini inceleyin.</p></div></section>" +
   "<div class='container catalog-layout'>$(CatalogSidebar $TechPills $path 'Kategoriler')<div class='catalog-content'>" +
   "<section class='section-block' aria-labelledby='s-cgrid'><h2 class='section-heading-title' id='s-cgrid' style='font-size:1.35rem;margin-bottom:18px'>Üretim Teknolojisine Göre Jantlar</h2><ul class='cat-hub-grid'>$($catHubCards -join '')</ul></section>" +
@@ -502,7 +576,7 @@ Save $path (Layout -Path $path -Title 'Jant Kategorileri: Forged, Flow Forming v
 
 $path = '/kategori/tum-jantlar/'
 $crumb = @(@('Ana Sayfa', '/'), @('Kategoriler', '/kategori/'), @('Tüm Jantlar', $path))
-$desc = 'BBS, HRE, Vossen, OZ Racing, Enkei, Rotiform, Arceo ve CMS markalarına ait tüm 27 jant modelini tek sayfada inceleyin.'
+$desc = "BBS, HRE, Vossen, OZ Racing, Enkei, Rotiform, Arceo ve CMS markalarına ait tüm $($Wheels.Count) jant modelini tek sayfada inceleyin."
 $body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>8 Marka · $($Wheels.Count) Model</span><h1>Tüm Jantlar</h1><p>Forged, flow forming ve döküm üretim sınıflarındaki tüm jant modellerini marka veya kategoriye göre karşılaştırın.</p>" +
   "<dl class='hero-metrics'><div><dt>Model Sayısı</dt><dd>$($Wheels.Count) Model</dd></div><div><dt>Çap Aralığı</dt><dd>$(DiaSpan $Wheels)</dd></div><div><dt>Birim Ağırlık</dt><dd>$(KgSpan $Wheels)</dd></div></dl></div></section>" +
   "<div class='container catalog-layout' data-catalog-mode='all'>$(CatalogSidebar $BrandPills $path 'Markalar' $StylePills 'Üretim Tarzı')<div class='catalog-content'>" +
@@ -510,7 +584,7 @@ $body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span
   "<div class='catalog-empty' id='catEmpty' hidden><p></p><button type='button' class='btn-volt'>Filtreleri Temizle</button></div>" +
   "<div class='cta-dark-box'><h2>Aracınıza Hangi Jant Uygun?</h2><p>Şasi kodunuza ve fren kaliperi boşluğunuza birebir uyan jant ölçülerini uzman ekibimizle doğrulayın.</p><a href='/iletisim/' class='btn-volt'>Fitment Danışmanına Sor</a></div></section></div></div>"
 $entries = @($Wheels | ForEach-Object { , @($_.Url, $_.Full) })
-Save $path (Layout -Path $path -Title 'Tüm Jantlar: 8 Marka, 27 Model | JANTEEZ' -Desc $desc -Css @('category') -Body $body -LdList @((CollectionLd $path 'Tüm Jantlar' $desc $entries), (CrumbLd $crumb)) -Js @('catalog') -Nav '/kategori/')
+Save $path (Layout -Path $path -Title "Tüm Jantlar: 8 Marka, $($Wheels.Count) Model | JANTEEZ" -Desc $desc -Css @('category') -Body $body -LdList @((CollectionLd $path 'Tüm Jantlar' $desc $entries), (CrumbLd $crumb)) -Js @('catalog') -Nav '/kategori/')
 
 # ---------------------------------------------------------------- 3) 8 MARKA SAYFASI + MARKA DİZİNİ (/marka/*)
 $brandSummaryRows = @()
@@ -545,8 +619,8 @@ foreach ($k in $Brands.Keys) {
 
 $path = '/marka/'
 $crumb = @(@('Ana Sayfa', '/'), @('Markalar', $path))
-$desc = 'BBS, HRE, Vossen, OZ Racing, Enkei, Rotiform, Arceo ve CMS jantlar. 8 marka, 27 model teknik ölçü ve ağırlık karşılaştırması.'
-$body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>8 Marka · 27 Model</span><h1>Jant Markaları</h1><p>Dövme (forged), akış şekillendirmeli (flow forming) ve OEM+ alaşım jant markalarını tek çatı altında inceleyin.</p></div></section>" +
+$desc = "BBS, HRE, Vossen, OZ Racing, Enkei, Rotiform, Arceo ve CMS jantlar. 8 marka, $($Wheels.Count) model teknik ölçü ve ağırlık karşılaştırması."
+$body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>8 Marka · $($Wheels.Count) Model</span><h1>Jant Markaları</h1><p>Dövme (forged), akış şekillendirmeli (flow forming) ve OEM+ alaşım jant markalarını tek çatı altında inceleyin.</p></div></section>" +
   "<div class='container catalog-layout'>$(CatalogSidebar $BrandPills $path 'Markalar' $StylePills 'Üretim Tarzı')<div class='catalog-content'>" +
   "<section class='section-block' aria-labelledby='s-bgrid'><h2 class='section-heading-title' id='s-bgrid' style='font-size:1.35rem;margin-bottom:18px'>Markalara Göre Jantlar</h2><ul class='wheel-grid'>$($brandHubCards -join '')</ul></section>" +
   "<section class='section-block' aria-labelledby='s-btbl'><h2 class='section-heading-title' id='s-btbl' style='font-size:1.35rem;margin-bottom:16px'>Marka Karşılaştırma Tablosu</h2>" + (SpecTable 'Markalara Göre Çap, Bijon ve Üretim Teknolojisi' @('Marka', 'Menşei', 'Model', 'Çap Aralığı', 'Bijon (PCD)', 'Üretim') $brandSummaryRows) + '</section></div></div>'
@@ -651,7 +725,7 @@ $techCardsHtml = "<section class='guide-card' aria-labelledby='g1'><h2 id='g1'>�
     @('Kaliper Boşluğu', 'Maksimum (ince kol kesiti)', 'Geniş', 'Standart OEM uyumlu'),
     @('İdeal Kullanım', 'Süper spor, pist, yüksek tork', 'Performanslı günlük & spor sürüş', 'Günlük konfor, SUV ve kışlık takım')
   )) + '</section>' +
-  "<section class='guide-card' aria-labelledby='g3'><h2 id='g3'>JANTEEZ Kataloğunda Çapa Göre Ortalama Ağırlıklar</h2><p>Aşağıdaki veriler katalogdaki 27 modelin üretici ağırlık değerlerinden çapa göre hesaplanmıştır:</p>" +
+  "<section class='guide-card' aria-labelledby='g3'><h2 id='g3'>JANTEEZ Kataloğunda Çapa Göre Ortalama Ağırlıklar</h2><p>Aşağıdaki veriler katalogdaki $($Wheels.Count) modelin üretici ağırlık değerlerinden çapa göre hesaplanmıştır:</p>" +
   (SpecTable 'Jant Çapı ve Üretim Yöntemine Göre Ortalama Birim Ağırlık' @('Jant Çapı', 'Forged', 'Flow Forming', 'Döküm') $wRows) + '</section>'
 Guide 'forged-flow-forming-dokum-jant-farki' 'Üretim Mühendisliği' 'Forged, Flow Forming ve Döküm Jant Farkı' 'Forged, Flow Forming ve Döküm Jant Farkı: Ağırlık ve Dayanım' `
   'Forged (dövme), flow forming ve döküm (cast) jant arasındaki ağırlık, dayanım ve üretim farkları. 17–20 inç gerçek katalog ağırlık karşılaştırması.' `
@@ -718,7 +792,7 @@ $homeBody = @"
   </div>
   <div class='container hero-content-relative'>
     <div>
-      <span class='eyebrow-pill'>8 Dünya Markası · 27 Model</span>
+      <span class='eyebrow-pill'>8 Dünya Markası · $($Wheels.Count) Model</span>
       <h1 class='hero-headline'>ARACINIZA UYGUN JANTI SEÇİN,<br><span class='highlight'>KUSURSUZ FİTMENT</span> İLE TESLİM ALIN</h1>
       <p class='hero-subtext'>BBS, HRE, Vossen, OZ Racing, Enkei, Rotiform, Arceo ve CMS jantlarda şasi kodunuza göre bijon (PCD), ofset (ET) ve fren kaliperi uyumu doğrulanmış performans ve OEM+ modeller.</p>
       <div class='hero-quick-links'>
