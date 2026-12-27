@@ -8,13 +8,18 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { buildCssBundles } = require('./build-css');
 
 const ROOT = path.resolve(__dirname, '..');
 const PUB = path.join(ROOT, 'public');
 const CONTENT_HTML = 'D:\\Works\\JANTEEZ\\Content Sprints\\Tum-Icerikler.html';
 const SITE = 'https://www.janteez.com';
-const VER = '20261220_54';
+const VER = '20261220_55';
 const TODAY = '2026-12-27';
+
+// Compile modular minified CSS bundles before generating pages
+const cssStats = buildCssBundles();
+console.log(`Built ${cssStats.length} CSS bundles (${cssStats.reduce((s, x) => s + x.bytes, 0)} total bytes across all bundles)`);
 
 const CONTACT = {
   phone: '+90 (212) 800 24 24',
@@ -477,6 +482,16 @@ function footerHtml() {
     `</div><div class='footer-bottom-bar'><p>&copy; 2026 JANTEEZ Wheels. Tüm hakları saklıdır. janteez.com</p><p>${CONTACT.legal}</p></div></div></footer>`;
 }
 
+const FONT_HEAD_HTML =
+  `<link rel='preload' href='/assets/fonts/libre-franklin-tr-var.woff2' as='font' type='font/woff2' crossorigin>` +
+  `<link rel='preload' href='/assets/fonts/unbounded-tr-var.woff2' as='font' type='font/woff2' crossorigin>` +
+  `<style>` +
+  `@font-face{font-family:'Libre Franklin';font-style:normal;font-weight:400 900;font-display:swap;src:url('/assets/fonts/libre-franklin-tr-var.woff2') format('woff2')}` +
+  `@font-face{font-family:'Libre Franklin Fallback';src:local('Arial'),local('Helvetica Neue');size-adjust:103.77%;ascent-override:93.09%;descent-override:23.71%;line-gap-override:0%}` +
+  `@font-face{font-family:'Unbounded';font-style:normal;font-weight:400 900;font-display:swap;src:url('/assets/fonts/unbounded-tr-var.woff2') format('woff2')}` +
+  `@font-face{font-family:'Unbounded Fallback';src:local('Arial Bold'),local('Arial'),local('Helvetica Neue Bold'),local('Helvetica Neue');size-adjust:127.64%;ascent-override:77.95%;descent-override:19.19%;line-gap-override:0%}` +
+  `</style>`;
+
 function layout({ urlPath, title, desc, css = [], body, ldList = [], js = [], preload = '', ogImage = '/assets/wheels-v2/bbs-chr/1.webp', nav = '', noIndex = false }) {
   const fullTitle = title.includes('JANTEEZ') ? title : `${title} | JANTEEZ`;
   const robots = noIndex ? `<meta name='robots' content='noindex'>` : '';
@@ -499,7 +514,7 @@ ${robots}${canon}
 <meta property='og:title' content='${esc(fullTitle)}'><meta property='og:description' content='${esc(desc)}'><meta property='og:url' content='${SITE}${urlPath}'><meta property='og:image' content='${SITE}${ogImage}'>
 <meta name='theme-color' content='#0B0F15'>
 <link rel='icon' href='/assets/logo/icon-32.png' sizes='32x32' type='image/png'><link rel='apple-touch-icon' href='/assets/logo/icon-192.png'>
-${preloadTag}${cssTags}
+${FONT_HEAD_HTML}${preloadTag}${cssTags}
 ${ldTags}
 </head>
 <body>
@@ -791,7 +806,7 @@ function pcdSet(ws) {
 
   const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'JANTEEZ', url: `${SITE}/`, inLanguage: 'tr-TR', publisher: ORG_REF };
   savePage('/', layout({
-    urlPath: '/', title: art.title, desc: art.desc, css: ['home', 'form'], body: homeBody,
+    urlPath: '/', title: art.title, desc: art.desc, css: ['home'], body: homeBody,
     ldList: [ORG_LD, siteLd], js: ['home', 'form'], preload: '/assets/wheels-v2/bbs-fir/1.webp', nav: '/',
   }));
 }
@@ -901,15 +916,18 @@ for (const cfg of CAT_CONFIGS) {
   }
 
   const layoutAttrs = cfg.mode === 'all' ? " data-catalog-mode='all'" : '';
+  const seoHtml = catSeoBox(p, `${art.h1} Hakkında`);
+  const catCss = cfg.mode === 'hub' ? 'cat-hub' : (cfg.mode === 'all' ? 'catalog' : 'category');
+  const catJs = [...(cfg.js || []), ...(seoHtml.includes('cat-seo-toggle') ? ['seo-toggle'] : [])];
   const body = `<section class='page-hero'><div class='container'>${crumbsHtml(crumb)}<h1>${esc(art.h1)}</h1>${p.introHtml}${metricsHtml}</div></section>` +
     `<div class='container catalog-layout'${layoutAttrs}>${catSidebar(art.url, cfg.mode === 'all' ? 'all' : 'cat')}` +
-    `<div class='catalog-content'>${mainGrid}${leadTableSection}${catSeoBox(p, `${art.h1} Hakkında`)}` +
+    `<div class='catalog-content'>${mainGrid}${leadTableSection}${seoHtml}` +
     `${ctaBox('Aracınıza Hangi Ölçü Uygun?', 'Kasa kodunuzu ve fren paketinizi paylaşın; uyum kontrolü yapılmış jant seçeneklerini iletelim.')}</div></div>`;
 
   savePage(art.url, layout({
-    urlPath: art.url, title: art.title, desc: art.desc, css: ['category'], body,
+    urlPath: art.url, title: art.title, desc: art.desc, css: [catCss], body,
     ldList: [collectionLd(art.url, art.h1, art.desc, entries), crumbLd(crumb)],
-    js: cfg.js || [], nav: art.url,
+    js: catJs, nav: art.url,
   }));
 }
 
@@ -930,14 +948,16 @@ for (const cfg of CAT_CONFIGS) {
   const leadTableSection = p.leadTableHtml
     ? `<section class='section-block' aria-labelledby='s-btbl'><h2 class='section-heading-title' id='s-btbl' style='font-size:1.35rem;margin-bottom:16px'>Marka Karşılaştırma Tablosu</h2>${p.leadTableHtml}</section>`
     : '';
+  const seoHtml = catSeoBox(p, 'Marka Seçimi');
   const body = `<section class='page-hero'><div class='container'>${crumbsHtml(crumb)}<h1>${esc(art.h1)}</h1>${p.introHtml}</div></section>` +
     `<div class='container catalog-layout'>${catSidebar('/marka/', 'brand')}` +
     `<div class='catalog-content'><section class='section-block' aria-labelledby='s-bgrid'><h2 class='section-heading-title' id='s-bgrid' style='font-size:1.35rem;margin-bottom:18px'>Markalara Göre Jantlar</h2><ul class='wheel-grid'>${brandHubCards}</ul></section>` +
-    `${leadTableSection}${catSeoBox(p, 'Marka Seçimi')}${ctaBox('Aracınız İçin Hangi Marka Uygun?', 'Kasa kodunuzu ve kullanım amacınızı yazın; uyumlu markaları ve modelleri birlikte belirleyelim.')}</div></div>`;
+    `${leadTableSection}${seoHtml}${ctaBox('Aracınız İçin Hangi Marka Uygun?', 'Kasa kodunuzu ve kullanım amacınızı yazın; uyumlu markaları ve modelleri birlikte belirleyelim.')}</div></div>`;
   const entries = BRANDS.map((b) => [`/marka/${b.slug}-jant/`, `${b.name} Jantlar`]);
   savePage('/marka/', layout({
-    urlPath: '/marka/', title: art.title, desc: art.desc, css: ['category'], body,
-    ldList: [collectionLd('/marka/', art.h1, art.desc, entries), crumbLd(crumb)], nav: '/marka/',
+    urlPath: '/marka/', title: art.title, desc: art.desc, css: ['brand-hub'], body,
+    ldList: [collectionLd('/marka/', art.h1, art.desc, entries), crumbLd(crumb)],
+    js: seoHtml.includes('cat-seo-toggle') ? ['seo-toggle'] : [], nav: '/marka/',
   }));
 }
 
@@ -951,14 +971,16 @@ for (const b of BRANDS) {
   const leadTableSection = p.leadTableHtml
     ? `<section class='section-block' aria-labelledby='s-tbl'><h2 class='section-heading-title' id='s-tbl' style='font-size:1.35rem;margin-bottom:16px'>${esc(art.h1)} Karşılaştırması</h2>${p.leadTableHtml}</section>`
     : '';
+  const seoHtml = catSeoBox(p, `${b.name} Hakkında`);
   const body = `<section class='page-hero'><div class='container'>${crumbsHtml(crumb)}<h1>${esc(art.h1)}</h1>${p.introHtml}${metrics}</div></section>` +
     `<div class='container catalog-layout' data-catalog-mode='brand' data-page-brand='${b.slug}'>${catSidebar(art.url, 'brand')}` +
     `<div class='catalog-content'><section class='section-block' aria-labelledby='s-grid'><h2 class='section-heading-title' id='s-grid' style='font-size:1.35rem;margin-bottom:18px'>Tüm ${esc(art.h1)}</h2>${wheelGrid(ws, 4)}<div class='catalog-empty' id='catEmpty' hidden><p></p><button type='button' class='btn-volt'>Üretim Filtresini Temizle</button></div></section>` +
-    `${leadTableSection}${catSeoBox(p, `${b.name} Hakkında`)}${ctaBox(`Aracınız İçin ${b.name} Uyum Kontrolü`, `Kasa kodunuza uygun ${b.name} çap, genişlik ve ET kombinasyonunu birlikte belirleyelim.`, '/iletisim/', 'Teklif & Uyum Sor')}</div></div>`;
+    `${leadTableSection}${seoHtml}${ctaBox(`Aracınız İçin ${b.name} Uyum Kontrolü`, `Kasa kodunuza uygun ${b.name} çap, genişlik ve ET kombinasyonunu birlikte belirleyelim.`, '/iletisim/', 'Teklif & Uyum Sor')}</div></div>`;
   const entries = ws.map((w) => [w.url, w.full]);
   savePage(art.url, layout({
-    urlPath: art.url, title: art.title, desc: art.desc, css: ['category'], body,
-    ldList: [collectionLd(art.url, art.h1, art.desc, entries), crumbLd(crumb)], js: ['catalog'], nav: '/marka/',
+    urlPath: art.url, title: art.title, desc: art.desc, css: ['catalog'], body,
+    ldList: [collectionLd(art.url, art.h1, art.desc, entries), crumbLd(crumb)],
+    js: ['catalog', ...(seoHtml.includes('cat-seo-toggle') ? ['seo-toggle'] : [])], nav: '/marka/',
   }));
 }
 
@@ -1053,7 +1075,7 @@ for (const w of WHEELS) {
       `<section class='acg-fit-strip' id='pdFitBox' data-pcd='${esc(w.pcd)}' data-et='${esc(w.etText)}' aria-labelledby='s-fit'>` +
         `<div class='acg-fit-strip-main'>` +
           `<div class='acg-fit-strip-head'><h2 class='acg-card-h2' id='s-fit'>Aracına Uygun mu?</h2><p class='acg-fit-spec'>${w.pcd} · ${w.etText}</p></div>` +
-          `<div class='acg-fit-controls'><select id='pdMake' aria-label='Araç markası'><option value=''>Araç Markası Seçin</option></select><select id='pdModel' aria-label='Model ve kasa' disabled><option value=''>Önce Marka Seçin</option></select></div>` +
+          `<div class='acg-fit-controls'><select id='pdMake' aria-label='Araç markası'><option value=''>Araç Markası Seçin</option>${VehOpts}</select><select id='pdModel' aria-label='Model ve kasa' disabled><option value=''>Önce Marka Seçin</option></select></div>` +
         `</div><div class='acg-fit-res' id='pdFitRes' aria-live='polite'></div>` +
         `<div class='acg-fit-strip-compat'><span class='acg-compat-label'>Popüler Uyumlu Platformlar:</span>${compatHtml}</div>` +
       `</section>` +
@@ -1088,7 +1110,7 @@ for (const w of WHEELS) {
   };
 
   savePage(w.url, layout({
-    urlPath: w.url, title: art.title, desc: art.desc, css: ['product', 'form'], body,
+    urlPath: w.url, title: art.title, desc: art.desc, css: ['product'], body,
     ldList: [prodLd, crumbLd(crumb)], js: ['product', 'form'],
     preload: '/' + imgAngle.replace(/^\//, ''), ogImage: '/' + imgFront.replace(/^\//, ''),
     nav: `/kategori/${t.slug}/`,
@@ -1129,9 +1151,11 @@ for (const fid of FIT_IDS) {
     `<div class='catalog-content'>${recGrid}${leadTableBlock}${sectionCards}` +
     `${ctaBox('Kasa Kodunuza Göre Uyum Kontrolü', 'Ruhsat yılı, fren paketi ve hedef çapınızı gönderin; beş aşamalı kontrolden geçmiş teklifinizi hazırlayalım.', '/iletisim/', 'Teklif & Uyum Sor', `<a href='/kategori/tum-jantlar/' class='btn-dark-outline'>Tüm Jantları İncele</a>`)}</div></div>`;
 
+  const hasFitTable = (leadTableBlock + sectionCards).includes('spec-table');
+  const fitCss = !recGrid ? 'fitment-hub' : (hasFitTable ? 'fitment' : 'fitment-notable');
   const entries = recWheels.map((w) => [w.url, w.full]);
   savePage(art.url, layout({
-    urlPath: art.url, title: art.title, desc: art.desc, css: ['category'], body,
+    urlPath: art.url, title: art.title, desc: art.desc, css: [fitCss], body,
     ldList: [collectionLd(art.url, art.h1, art.desc, entries), crumbLd(crumb)], nav: art.url,
   }));
 }
@@ -1158,7 +1182,7 @@ const GUIDE_GROUPS = [
     `<div class='container section-block'>${groupHtml}${ctaBox('Ölçünüzden Emin Değil misiniz?', 'Kasa kodunuzu ve fren paketinizi paylaşın; uzman ekibimiz kontrol etsin.')}</div>`;
   const entries = GUIDE_GROUPS.flatMap((g) => g.ids.map((gid) => [articles[gid].url, articles[gid].h1]));
   savePage('/rehber/', layout({
-    urlPath: '/rehber/', title: art.title, desc: art.desc, css: ['category'], body,
+    urlPath: '/rehber/', title: art.title, desc: art.desc, css: ['guide-hub'], body,
     ldList: [collectionLd('/rehber/', art.h1, art.desc, entries), crumbLd(crumb)], nav: '/rehber/',
   }));
 }
@@ -1185,8 +1209,9 @@ for (const g of GUIDE_GROUPS) {
       datePublished: TODAY, dateModified: TODAY, author: ORG_REF, publisher: ORG_REF,
       mainEntityOfPage: `${SITE}${art.url}`, image: `${SITE}/assets/wheels-v2/bbs-chr/1.webp`,
     };
+    const guideCss = (leadTableBlock + sectionCards).includes('spec-table') ? 'guide' : 'guide-plain';
     savePage(art.url, layout({
-      urlPath: art.url, title: art.title, desc: art.desc, css: ['guide'], body,
+      urlPath: art.url, title: art.title, desc: art.desc, css: [guideCss], body,
       ldList: [artLd, crumbLd(crumb), ORG_LD], nav: '/rehber/',
     }));
   }
@@ -1203,7 +1228,7 @@ for (const g of GUIDE_GROUPS) {
     `${ctaBox('Aracınız İçin Doğru Kurulumu Planlayalım', 'Kasa kodunuzu paylaşın; beş aşamalı kontrolden geçmiş önerimizi hızla iletelim.', '/iletisim/', 'İletişim & Teklif Formu')}</article></div>`;
   const aboutLd = { '@context': 'https://schema.org', '@type': 'AboutPage', '@id': `${SITE}/hakkimizda/#page`, url: `${SITE}/hakkimizda/`, name: art.h1, inLanguage: 'tr-TR', mainEntity: ORG_REF, isPartOf: { '@id': `${SITE}/#website` } };
   savePage('/hakkimizda/', layout({
-    urlPath: '/hakkimizda/', title: art.title, desc: art.desc, css: ['guide'], body,
+    urlPath: '/hakkimizda/', title: art.title, desc: art.desc, css: ['about'], body,
     ldList: [aboutLd, ORG_LD, crumbLd(crumb)], nav: '/hakkimizda/',
   }));
 }
@@ -1232,14 +1257,53 @@ for (const g of GUIDE_GROUPS) {
     `</div><div style='margin-top:24px'>${extraCards}</div></div>`;
   const contactLd = { '@context': 'https://schema.org', '@type': 'ContactPage', '@id': `${SITE}/iletisim/#page`, url: `${SITE}/iletisim/`, name: art.h1, inLanguage: 'tr-TR', mainEntity: ORG_REF, isPartOf: { '@id': `${SITE}/#website` } };
   savePage('/iletisim/', layout({
-    urlPath: '/iletisim/', title: art.title, desc: art.desc, css: ['guide', 'form'], body,
+    urlPath: '/iletisim/', title: art.title, desc: art.desc, css: ['contact'], body,
     ldList: [contactLd, ORG_LD, crumbLd(crumb)], js: ['form'], nav: '/iletisim/',
   }));
 }
 
 {
-  const body = `<section class='page-hero'><div class='container'><h1>Aradığınız Sayfa Bulunamadı</h1><p>Bağlantı taşınmış veya kaldırılmış olabilir. Jant kategorilerimizi aşağıdaki bağlantılardan inceleyebilirsiniz.</p><div style='margin-top:22px;display:flex;gap:12px;flex-wrap:wrap'><a href='/' class='btn-volt'>Ana Sayfaya Dön</a><a href='/marka/' class='btn-dark-outline'>Jant Markalarını Gör</a></div></div></section>`;
-  savePage('/404.html', layout({ urlPath: '/404.html', title: 'Sayfa Bulunamadı | JANTEEZ', desc: 'Aradığınız sayfa bulunamadı.', body, noIndex: true }));
+  const skylineSvg = `<svg class='nf-skyline' viewBox='0 0 1200 180' fill='currentColor' aria-hidden='true'>` +
+    `<rect x='40' y='88' width='48' height='92'/><rect x='96' y='54' width='38' height='126'/><rect x='142' y='110' width='56' height='70'/>` +
+    `<rect x='210' y='72' width='34' height='108'/><rect x='252' y='96' width='64' height='84'/>` +
+    `<path d='M330 166h12l8-16h44l10 16h12v14h-86z'/><circle cx='350' cy='176' r='8'/><circle cx='398' cy='176' r='8'/>` +
+    `<rect x='840' y='92' width='42' height='88'/><rect x='890' y='60' width='48' height='120'/><rect x='948' y='104' width='36' height='76'/>` +
+    `<rect x='994' y='76' width='58' height='104'/><rect x='1062' y='44' width='40' height='136'/><rect x='1110' y='102' width='52' height='78'/>` +
+    `<path d='M710 166h12l10-18h50l10 18h14v14h-96z'/><circle cx='732' cy='176' r='8'/><circle cx='784' cy='176' r='8'/>` +
+    `</svg>`;
+  const body = `<section class='nf-stage' aria-labelledby='nf-title'>` +
+    `${skylineSvg}<div class='nf-horizon' aria-hidden='true'></div>` +
+    `<div class='nf-inner'>` +
+      `<div class='nf-code' aria-label='404'>` +
+        `<span class='nf-digit' aria-hidden='true'>4</span>` +
+        `<span class='nf-wheel-wrap'><img class='nf-wheel-img' src='/assets/wheels-v2/bbs-chr/1.webp' width='760' height='760' alt='BBS CH-R jant' fetchpriority='high'></span>` +
+        `<span class='nf-digit' aria-hidden='true'>4</span>` +
+      `</div>` +
+      `<h1 class='nf-title' id='nf-title'>Sayfa Bulunamadı</h1>` +
+      `<p class='nf-desc'>Yanlış bir viraja girdiniz gibi görünüyor. Aradığınız sayfa taşınmış veya kaldırılmış olabilir; doğru ölçüye aşağıdan hemen dönebilirsiniz.</p>` +
+      `<div class='nf-actions'>` +
+        `<a href='/' class='btn-volt'>Ana Sayfaya Dön</a>` +
+        `<a href='/araca-gore/' class='btn-dark-outline'>Araca Göre Jant Bul</a>` +
+      `</div>` +
+      `<nav class='nf-links' aria-label='Hızlı bağlantılar'>` +
+        `<a href='/kategori/tum-jantlar/'>Tüm Jantlar</a>` +
+        `<a href='/kategori/forged-jantlar/'>Forged</a>` +
+        `<a href='/kategori/flow-forming-jantlar/'>Flow Forming</a>` +
+        `<a href='/kategori/dokum-jantlar/'>Döküm</a>` +
+        `<a href='/marka/'>Markalar</a>` +
+        `<a href='/rehber/'>Rehber</a>` +
+        `<a href='/iletisim/'>İletişim</a>` +
+      `</nav>` +
+    `</div></section>`;
+  savePage('/404.html', layout({
+    urlPath: '/404.html',
+    title: 'Sayfa Bulunamadı | JANTEEZ',
+    desc: 'Aradığınız sayfa bulunamadı.',
+    css: ['notfound'],
+    preload: '/assets/wheels-v2/bbs-chr/1.webp',
+    body,
+    noIndex: true,
+  }));
 }
 
 // ---------------------------------------------------------------- 8) Cleanup moved URL, update sitemap & redirects

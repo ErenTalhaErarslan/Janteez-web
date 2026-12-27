@@ -13,10 +13,8 @@ if (layout && sidebar && cards.length) {
   const defaultHeading = heading ? heading.textContent : '';
   const hero = document.querySelector('.page-hero');
   const heroH1 = hero?.querySelector('h1');
-  const heroEyebrow = hero?.querySelector('.eyebrow-pill');
   const heroCrumb = hero?.querySelector(".crumbs [aria-current='page']");
   const defaultH1 = heroH1 ? heroH1.textContent : '';
-  const defaultEyebrow = heroEyebrow ? heroEyebrow.textContent : '';
   const defaultCrumb = heroCrumb ? heroCrumb.textContent : '';
   const defaultTitle = document.title;
   const metricMap = {};
@@ -101,11 +99,6 @@ if (layout && sidebar && cards.length) {
 
     if (heroH1) heroH1.textContent = heroText;
     if (heroCrumb) heroCrumb.textContent = isDefault ? defaultCrumb : heroText;
-    if (heroEyebrow) {
-      heroEyebrow.textContent = isDefault
-        ? defaultEyebrow
-        : `${bName ? bName + ' · ' : ''}${shown} Model`;
-    }
     document.title = isDefault ? defaultTitle : `${heroText} | JANTEEZ`;
 
     if (metricMap['model sayısı']) {

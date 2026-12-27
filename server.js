@@ -51,13 +51,35 @@ app.get(['/admin', '/admin/', '/admin.html'], (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'admin.html'));
 });
 
+function sendNotFound(req, res) {
+  if (req.path.startsWith('/api/')) {
+    return res.status(404).set('Cache-Control', 'no-store').json({ error: 'Bulunamadı' });
+  }
+  res
+    .status(404)
+    .set({
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+    })
+    .sendFile(
+      path.join(PUBLIC_DIR, '404.html'),
+      { cacheControl: false, etag: false, lastModified: false },
+      (err) => {
+        if (err && !res.headersSent) {
+          res.status(404).type('text/plain; charset=utf-8').send('404 Not Found');
+        }
+      }
+    );
+}
+
+// /404(.html) doğrudan çağrıldığında da gerçek 404 döndür
+app.all(['/404', '/404/', '/404.html'], sendNotFound);
+
 // Statik sayfalar ve varlıklar (public/ altındaki temiz URL klasörleri)
 app.use(express.static(PUBLIC_DIR, { redirect: true }));
 
 // 404 sayfası
-app.use((req, res) => {
-  res.status(404).sendFile(path.join(PUBLIC_DIR, '404.html'));
-});
+app.use(sendNotFound);
 
 app.use((err, req, res, next) => {
   console.error('Express error:', err);

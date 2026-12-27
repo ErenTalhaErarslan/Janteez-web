@@ -1,0 +1,2 @@
+.btn-dark-outline{background:#14181F;color:#FFFFFF;border:1px solid #2A303B;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.5px;padding:12px 24px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-dark-outline:hover{border-color:var(--primary-accent);color:var(--primary-accent)}

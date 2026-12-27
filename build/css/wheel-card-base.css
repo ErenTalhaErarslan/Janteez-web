@@ -1,0 +1,10 @@
+.wheel-card{background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:var(--radius-md);padding:20px 16px;text-align:center;transition:var(--transition);display:flex;flex-direction:column;position:relative;height:100%;box-shadow:0 2px 8px rgba(9,12,16,0.06)}
+.wheel-card:hover{border-color:#64748B;box-shadow:0 12px 26px rgba(9,12,16,0.12);transform:translateY(-4px)}
+.wheel-card-img{height:180px;display:flex;align-items:center;justify-content:center;margin:12px 0 14px;padding:8px}
+.wheel-card-img img{max-height:100%;width:auto;object-fit:contain;transition:transform 0.3s ease}
+.wheel-card:hover .wheel-card-img img{transform:scale(1.07)}
+.wheel-card h3{font-size:1.02rem;font-weight:900;color:var(--text-main);margin-bottom:4px}
+.wheel-card-specs{font-size:0.8rem;color:var(--text-muted);font-weight:600;margin-bottom:14px}
+.wheel-card-actions{display:flex;gap:8px;margin-top:auto}
+.btn-card-quote{flex:1;background:#090C10;color:#FFFFFF;padding:9px 10px;border-radius:var(--radius-sm);font-size:0.74rem;font-weight:800;text-transform:uppercase;text-align:center}
+.btn-card-quote:hover{background:var(--primary-accent);color:#090C0E}

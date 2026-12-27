@@ -1,0 +1,8 @@
+.spec-table-wrap{overflow-x:auto;background:#FFFFFF;border:1px solid var(--border-light);border-radius:var(--radius-md);box-shadow:var(--shadow-sm)}
+.spec-table{width:100%;border-collapse:collapse;font-size:0.88rem}
+.spec-table th,.spec-table td{padding:12px 18px;border-bottom:1px solid var(--border-light);text-align:left}
+.spec-table thead th{background:#090C10;color:#FFFFFF;font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px}
+.spec-table tbody tr:last-child th,.spec-table tbody tr:last-child td{border-bottom:none}
+.spec-table tbody tr:hover{background:#F8FAFC}
+.spec-table a{color:var(--accent-volt-dark);font-weight:700}
+.spec-table a:hover{text-decoration:underline}

@@ -1,0 +1,4 @@
+.crumbs{padding:14px 0 0}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:6px;font-size:0.8rem;color:var(--text-muted)}
+.crumbs li + li::before{content:'/';margin-right:6px;color:#94A3B8}
+.crumbs a:hover{color:var(--text-main)}

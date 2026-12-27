@@ -1,0 +1,3 @@
+.sidebar-heading-sub{margin-top:4px;padding-top:12px;border-top:1px solid var(--border-light)}
+.catalog-sidebar .sidebar-pill-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.catalog-sidebar .sidebar-pill-grid .filter-pill{padding:7px 9px;font-size:0.72rem;text-align:center}

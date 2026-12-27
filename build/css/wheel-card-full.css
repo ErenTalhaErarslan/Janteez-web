@@ -1,0 +1,6 @@
+.wheel-card-badge{position:absolute;top:12px;left:12px;font-size:0.68rem;font-weight:800;text-transform:uppercase;padding:3px 9px;border-radius:4px;letter-spacing:0.3px}
+.badge-forged{background:#FEF3C7;color:#B45309;border:1px solid #FDE68A}
+.badge-flow{background:#ECFCCB;color:#3F6212;border:1px solid #BEF264}
+.badge-cast{background:#E0F2FE;color:#0369A1;border:1px solid #BAE6FD}
+.btn-card-details{flex:1;background:var(--bg-subtle);color:var(--text-main);border:1px solid var(--border-light);padding:9px 10px;border-radius:var(--radius-sm);font-size:0.74rem;font-weight:800;text-transform:uppercase;text-align:center}
+.btn-card-details:hover{background:#E2E8F0}
