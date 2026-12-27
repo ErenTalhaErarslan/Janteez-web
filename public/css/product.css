@@ -38,27 +38,28 @@
 /* 2) YATAY ŞASİ KONTROL ŞERİDİ + ALT 4 SÜTUNLU EDİTORYAL IZGARA */
 .acg-deck-band{background:linear-gradient(132deg,#FFFFFF 0%,#FFFFFF 35%,#ECF0F6 35.1%,#F3F6FA 100%);padding:28px 0 68px;border-top:1px solid rgba(226,232,240,0.6)}
 .acg-deck-band .container{max-width:1420px}
-.acg-fit-strip{background:#FFFFFF;border-left:4px solid var(--primary-accent);box-shadow:0 12px 32px rgba(9,12,16,0.05);padding:20px 26px;margin-bottom:26px;display:grid;gap:14px}
-.acg-fit-strip-main{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:center}
-.acg-fit-strip-head{display:flex;align-items:center;gap:14px}
-.acg-fit-strip-ico{width:44px;height:44px;border-radius:50%;background:#ECFCCB;color:#3F6212;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
-.acg-fit-strip-compat{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #F1F5F9}
-.acg-compat-label{font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:#94A3B8}
-.acg-deck{display:grid;grid-template-columns:0.95fr 1fr 1fr 1fr;gap:22px;align-items:stretch}
+.acg-fit-strip{background:#FFFFFF;border:1px solid var(--border-light);border-radius:var(--radius-md);box-shadow:0 4px 16px rgba(9,12,16,0.035);padding:18px 24px;margin-bottom:24px;display:grid;gap:12px}
+.acg-fit-strip-main{display:grid;grid-template-columns:minmax(210px,0.85fr) 1.35fr;gap:18px;align-items:center}
+.acg-fit-strip-head{display:flex;flex-direction:column;gap:2px}
+.acg-fit-strip-head .acg-card-h2{font-size:0.95rem;margin-bottom:0}
+.acg-fit-spec{margin:0;font-size:0.8rem;font-weight:600;color:var(--text-muted)}
+.acg-fit-strip-compat{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding-top:10px;border-top:1px solid #F1F5F9}
+.acg-compat-label{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;color:#94A3B8}
+.acg-deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:stretch}
 
-/* Sütun 1: Çerçevesiz Ortalanmış Süzülen Jant */
-.acg-float-detail{margin:0;padding:0;display:flex;align-items:center;justify-content:center;align-self:center}
-.acg-float-detail img{max-width:340px;width:100%;height:auto;object-fit:contain;transition:transform 0.35s ease}
+/* Satır 1, Sütun 1: Çerçevesiz Ortalanmış Süzülen Jant */
+.acg-float-detail{order:1;margin:0;padding:36px 28px;background:#FFFFFF;border-radius:var(--radius-md);box-shadow:0 12px 32px rgba(9,12,16,0.045);display:flex;align-items:center;justify-content:center;align-self:stretch}
+.acg-float-detail img{max-width:440px;width:100%;height:auto;object-fit:contain;transition:transform 0.35s ease}
 .acg-float-detail:hover img{transform:scale(1.05)}
 
-.acg-card{background:#FFFFFF;padding:26px 24px;box-shadow:0 12px 32px rgba(9,12,16,0.045);display:flex;flex-direction:column;justify-content:space-between}
+.acg-card{order:2;background:#FFFFFF;border-radius:var(--radius-md);padding:30px 32px;box-shadow:0 12px 32px rgba(9,12,16,0.045);display:flex;flex-direction:column;justify-content:space-between}
 .acg-card-h2{font-size:1rem;font-weight:900;letter-spacing:0.5px;color:var(--text-main);margin-bottom:14px}
 .acg-card-sub{font-size:0.82rem;font-weight:800;color:var(--accent-volt-dark);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;display:block}
 .acg-card p{font-size:0.85rem;color:#64748B;line-height:1.68;margin-bottom:14px}
 
-.acg-feat-list{display:grid;gap:9px;margin-top:6px}
-.acg-feat-list li{font-size:0.83rem;font-weight:600;color:var(--text-main);padding-left:14px;position:relative;line-height:1.45}
-.acg-feat-list li::before{content:'';position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--primary-accent)}
+.acg-feat-list{display:grid;gap:10px;margin-top:10px}
+.acg-feat-list li{background:#F8FAFC;border:1px solid #F1F5F9;border-radius:var(--radius-sm);padding:11px 14px 11px 30px;font-size:0.85rem;font-weight:600;color:var(--text-main);position:relative;line-height:1.45}
+.acg-feat-list li::before{content:'';position:absolute;left:14px;top:17px;width:6px;height:6px;border-radius:50%;background:var(--primary-accent)}
 
 /* Sütun 2: Minimalist Teknik Ölçü Tablosu & Fitment Özeti */
 .acg-spec-table{width:100%;border-collapse:collapse;font-size:0.83rem;margin-bottom:16px}
@@ -72,36 +73,49 @@
 .acg-color-swatch:hover{transform:translateY(-2px) scale(1.06);border-color:#090C10}
 .acg-color-swatch.active{border-color:var(--primary-accent);box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px var(--primary-accent);transform:scale(1.06)}
 
-.acg-mini-dl{display:grid;gap:10px;padding-top:12px;border-top:1px solid #F1F5F9}
+.acg-mini-dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;padding-top:14px;border-top:1px solid #F1F5F9}
 .acg-mini-dl dt{font-size:0.7rem;font-weight:800;text-transform:uppercase;color:var(--text-main);letter-spacing:0.4px}
 .acg-mini-dl dd{font-size:0.8rem;color:#64748B;line-height:1.5}
 .acg-mini-dl a{color:var(--accent-volt-dark);font-weight:700}
 
 /* Yatay Şasi Kontrol Seçicileri & Uyumluluk Hapları */
-.acg-fit-controls{display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
-.acg-fit-controls select{width:100%;padding:11px 13px;border:1px solid var(--border-light);border-radius:var(--radius-sm);background:#F8FAFC;font-size:0.85rem;font-weight:600;color:var(--text-main);cursor:pointer}
+.acg-fit-controls{display:grid;grid-template-columns:0.8fr 1.2fr;gap:10px}
+.acg-fit-controls select{width:100%;padding:10px 12px;border:1px solid var(--border-focus);border-radius:var(--radius-sm);background:#F8FAFC;font-size:0.85rem;font-weight:600;color:var(--text-main);cursor:pointer;transition:border-color 0.18s ease,background-color 0.18s ease}
 .acg-fit-controls select:focus{border-color:var(--accent-volt-dark);background:#FFFFFF;outline:none}
-.acg-fit-res{font-size:0.83rem;font-weight:700;line-height:1.45;padding:10px 14px;border-radius:var(--radius-sm);display:none}
-.acg-fit-res.ok{display:block;background:#ECFCCB;color:#365314}
-.acg-fit-res.warn{display:block;background:#FEF3C7;color:#92400E}
+.acg-fit-controls select:disabled{opacity:0.65;cursor:not-allowed}
+.acg-fit-res{font-size:0.83rem;font-weight:600;line-height:1.45;padding:10px 14px;border-radius:var(--radius-sm);display:none}
+.acg-fit-res.ok{display:block;background:#ECFCCB;color:#365314;border:1px solid #BEF264}
+.acg-fit-res.warn{display:block;background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}
 
 .acg-compat-list{display:flex;flex-wrap:wrap;gap:6px}
-.acg-compat-list li{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:999px;padding:4px 11px;font-size:0.76rem;font-weight:700;color:var(--text-main)}
+.acg-compat-list li{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:999px;padding:3px 10px;font-size:0.74rem;font-weight:600;color:#475569}
 
 .acg-card-foot-wheel{margin-top:auto;padding-top:14px;border-top:1px solid #F1F5F9;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .acg-card-foot-wheel span{font-size:0.72rem;font-weight:800;text-transform:uppercase;color:#94A3B8;letter-spacing:0.5px}
 .acg-card-foot-wheel img{width:96px;height:96px;object-fit:contain}
 
-/* Sütun 3 & 4: Özel Fitment & Teklif Kartı + Dikey Ortalanmış Mühendislik Kartı */
-.acg-quote-card{justify-content:flex-start;gap:12px}
-.acg-quote-card .j-form{gap:11px}
+/* Satır 2: Sol Mühendislik & Yapı | Sağ Fitment & Teklif Kartı */
+.acg-eng-card{order:3;align-self:stretch;justify-content:flex-start}
+.acg-eng-card p{max-width:58ch}
+.acg-quote-card{order:4;justify-content:flex-start;gap:14px}
+.acg-quote-card .j-form{grid-template-columns:1fr 1fr;gap:12px 16px}
 .acg-quote-card .j-form-row{grid-template-columns:1fr}
-.acg-eng-card{align-self:stretch;justify-content:flex-start}
-.acg-trust-micro{display:grid;gap:6px;margin:14px 0;padding-top:12px;border-top:1px solid #F1F5F9;font-size:0.76rem;color:#64748B}
+.acg-quote-card .j-form-err,.acg-quote-card .j-form .btn-volt{grid-column:1 / -1}
+.acg-trust-micro{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0 4px;padding-top:12px;border-top:1px solid #F1F5F9;font-size:0.78rem;color:#64748B}
 .acg-trust-micro li{display:flex;align-items:center;gap:6px}
 .acg-trust-micro .j-icon{color:var(--accent-volt-dark)}
 
-/* 3) ALT BENZER JANTLAR VİTRİNİ (Görsel Önde, Ferah Minimalist Galeri) */
+/* 3) ALT EDİTORYAL DETAY KARTLARI + BENZER JANTLAR VİTRİNİ */
+.acg-editorial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:26px}
+.acg-editorial-card{background:#FFFFFF;border-radius:var(--radius-md);padding:26px 28px;box-shadow:0 12px 32px rgba(9,12,16,0.045)}
+.acg-editorial-card h2{font-size:1rem;font-weight:800;text-transform:none;letter-spacing:0;color:var(--text-main);margin-bottom:10px;line-height:1.35}
+.acg-editorial-card p{font-size:0.88rem;color:#475569;line-height:1.68;margin-bottom:10px}
+.acg-editorial-card p:last-child{margin-bottom:0}
+.acg-editorial-card ul{list-style:disc;padding-left:18px;font-size:0.86rem;color:#475569;display:grid;gap:6px;margin:8px 0}
+.acg-editorial-card ol{list-style:decimal;padding-left:20px;font-size:0.86rem;color:#475569;display:grid;gap:6px;margin:8px 0}
+.acg-editorial-card a{color:var(--accent-volt-dark);font-weight:700}
+.acg-editorial-card a:hover{text-decoration:underline}
+
 .acg-related{background:#FFFFFF;padding:56px 0 64px;border-top:1px solid var(--border-light)}
 .wheel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .wheel-card{background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:14px;padding:22px 18px;text-align:center;transition:var(--transition);display:flex;flex-direction:column;position:relative;height:100%;box-shadow:0 2px 8px rgba(9,12,16,0.06)}
@@ -121,8 +135,9 @@
 .btn-card-quote{flex:1;background:#090C10;color:#FFFFFF;padding:9px 10px;border-radius:var(--radius-sm);font-size:0.73rem;font-weight:800;text-transform:uppercase;text-align:center}
 .btn-card-quote:hover{background:var(--primary-accent);color:#090C0E}
 
-@media(max-width:1180px){
-  .acg-deck{grid-template-columns:1fr 1fr}
+@media(max-width:960px){
+  .acg-deck{grid-template-columns:1fr}
+  .acg-float-detail img{max-width:340px}
 }
 @media(max-width:1100px){
   .acg-stage{grid-template-columns:1fr 1fr;min-height:auto;gap:20px}
@@ -133,6 +148,8 @@
 }
 @media(max-width:640px){
   .acg-stage,.acg-deck,.wheel-grid,.acg-fit-controls{grid-template-columns:1fr}
+  .acg-card,.acg-float-detail{padding:24px 20px}
+  .acg-mini-dl,.acg-quote-card .j-form{grid-template-columns:1fr}
   .acg-fit-strip{padding:16px}
   .acg-wheel-primary img{max-width:320px}
   .acg-wheel-secondary img{max-width:290px}

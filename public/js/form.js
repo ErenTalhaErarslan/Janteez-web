@@ -4,7 +4,7 @@ const WA = '905300000000';
 let vehiclesPromise = null;
 function loadVehicles() {
   if (!vehiclesPromise) {
-    vehiclesPromise = fetch('/js/vehicles.json')
+    vehiclesPromise = fetch('/js/vehicles.json?v=20261220_48')
       .then((r) => (r.ok ? r.json() : {}))
       .catch(() => ({}));
   }

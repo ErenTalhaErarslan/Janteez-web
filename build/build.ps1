@@ -11,7 +11,7 @@ $TR   = [Globalization.CultureInfo]::GetCultureInfo('tr-TR')
 $Inv  = [Globalization.CultureInfo]::InvariantCulture
 
 $Site  = 'https://www.janteez.com'
-$Ver   = '20261220_44'
+$Ver   = '20261220_49'
 $Today = '2026-12-20'
 $Contact = @{
   Phone = '+90 (212) 800 24 24'; PhoneHref = '+902128002424'
@@ -82,6 +82,11 @@ function SpecTable([string]$caption, [string[]]$head, $rows) {
   "<div class='spec-table-wrap'><table class='spec-table'><caption>$caption</caption><thead><tr>$th</tr></thead><tbody>$tb</tbody></table></div>"
 }
 
+function CatSeoBox([string]$title, [string]$lead, [string[]]$more) {
+  $moreHtml = ($more | ForEach-Object { "<p>$(H $_)</p>" }) -join ''
+  "<section class='cat-seo-panel' aria-labelledby='s-cat-text'><h2 id='s-cat-text'>$(H $title)</h2><div class='cat-seo-body'><p>$(H $lead)</p><div class='cat-seo-more' id='catSeoMore' aria-hidden='true'><div class='cat-seo-more-inner'>$moreHtml</div></div></div><button type='button' class='cat-seo-toggle' aria-expanded='false' aria-controls='catSeoMore' data-more='Daha fazlasını oku...' data-less='Daha az göster'><span>Daha fazlasını oku...</span><svg class='cat-seo-caret' viewBox='0 0 24 24' aria-hidden='true'><polyline points='6 9 12 15 18 9'/></svg></button></section>"
+}
+
 # ---------------------------------------------------------------- Veri Hazırlığı
 $raw = [IO.File]::ReadAllText((Join-Path $Pub 'js\data.js'), $Utf8)
 $pStart = $raw.IndexOf('const DEFAULT_WHEEL_PRODUCTS')
@@ -109,30 +114,48 @@ $Brands = [ordered]@{
 $Techs = [ordered]@{
   forged = @{
     Slug = 'forged-jantlar'; Short = 'Forged'; Label = 'Forged (Dövme)'; Title = 'Forged Jantlar'
-    Badge = 'badge-forged'; Ribbon = 'amber'; Kicker = '6061-T6 Monoblok & 2-Piece'
+    Badge = 'badge-forged'; Ribbon = 'amber'; Kicker = '6061-T6 Monoblok & 2-Piece'; HomeKicker = 'Üst düzey hafiflik ve performans'
     HeroImg = 'assets/wheels-v2/bbs-fir/1.webp'; Phrase = 'dövme (forged) teknolojisiyle'
     Def = 'Yüksek basınç altında preslenen 6061-T6 alüminyum blokların CNC tezgâhlarında işlenmesiyle üretilen ultra hafif performans jantları.'
     Q = 'Forged Jantlar Ne Zaman Tercih Edilir?'
     A = 'Yüksek beygir gücü, pist kullanımı ve büyük seramik/çok pistonlu fren kaliperlerine sahip spor otomobillerde yaylanmayan kütleyi minimuma indirmek için tercih edilir.'
     Pts = @('Aynı çapta döküm ve flow forming jantlara göre en düşük birim ağırlığı sunar.', 'Yüksek malzeme yoğunluğu sayesinde ince kol kesitlerinde dahi üstün yapısal rijitlik korur.', 'Geniş iç gövde hacmi M Performance, AMG ve Porsche seramik kaliperlerle rahat çalışır.')
+    SeoTitle = 'Forged Jantlar Hakkında'
+    SeoLead = 'Forged (dövme) jantlar, tek parça 6061-T6 havacılık sınıfı alüminyum blokların yüksek tonajlı preslerde sıkıştırılıp CNC tezgâhlarında işlenmesiyle üretilir. Gözeneksiz metal yapısı sayesinde aynı çapta döküm ve flow forming jantlara kıyasla en düşük birim ağırlığı ve en yüksek yapısal rijitliği sunar.'
+    SeoMore = @(
+      'Dönen ve yaylanmayan kütlenin azalması; direksiyon tepkilerini keskinleştirir, fren mesafesini kısaltır ve süspansiyonun yol bozukluklarına daha hızlı uyum sağlamasına yardımcı olur. Bu nedenle yüksek beygir gücüne sahip spor otomobillerde, pist günlerinde ve büyük seramik fren kaliperi kullanılan performans araçlarında öncelikli tercihtir.',
+      'JANTEEZ kataloğundaki BBS ve HRE forged jantlar; şasi kodunuza uygun bijon aralığı (PCD), merkez çapı (CB), ofset (ET) ve fren kaliperi boşluğu doğrulaması yapılarak sunulur. Aracınız için ideal monoblok veya 2-piece ölçüsünü belirlemek üzere fitment ekibimizle iletişime geçebilirsiniz.'
+    )
   }
   flow = @{
     Slug = 'flow-forming-jantlar'; Short = 'Flow Forming'; Label = 'Flow Forming'; Title = 'Flow Forming Jantlar'
-    Badge = 'badge-flow'; Ribbon = 'volt'; Kicker = 'Akış Şekillendirme Teknolojisi'
+    Badge = 'badge-flow'; Ribbon = 'volt'; Kicker = 'Akış Şekillendirme Teknolojisi'; HomeKicker = 'Hafiflik ve dayanıklılık dengesi'
     HeroImg = 'assets/wheels-v2/vossen-hf5/1.webp'; Phrase = 'Flow Forming teknolojisiyle'
     Def = 'Döküm merkez gövdenin ısı ve yüksek basınç altında merdanelerle inceltilip sıkılaştırılmasıyla üretilen hafif alaşım performans jantları.'
     Q = 'Flow Forming Jantlar Ne Zaman Tercih Edilir?'
     A = 'Tam dövme (forged) bütçesine çıkmadan standart döküm jantlara kıyasla %15–25 daha hafif ve darbe dayanımı yüksek bir takım arayan sürücüler için ideal dengedir.'
     Pts = @('Akış şekillendirme işlemi çember bölgesindeki metal liflerini sıkılaştırarak çekme mukavemetini artırır.', 'HRE FlowForm, Enkei MAT, OZ HLT ve Vossen Hybrid Forged bu üretim sınıfının tescilli uygulamalarıdır.', 'Hem günlük cadde sürüşünde hem performans odaklı kademeli (staggered) kurulumlarda yüksek dayanım sunar.')
+    SeoTitle = 'Flow Forming Jantlar Hakkında'
+    SeoLead = 'Flow forming jantlar, döküm göbeğin yüksek ısı ve basınç altında merdanelerle gerdirilip inceltilmesiyle üretilir. Bu işlem çember bölgesindeki alüminyum liflerini sıkılaştırarak standart döküm jantlara göre hem daha hafif hem de darbelere karşı daha dirençli bir yapı kazandırır.'
+    SeoMore = @(
+      'Tam dövme (forged) jant bütçesine çıkmadan belirgin bir ağırlık tasarrufu ve sürüş dinamiği kazanmak isteyen sürücüler için en dengeli çözümdür. HRE FlowForm, Enkei MAT, OZ Racing HLT ve Vossen Hybrid Forged serileri bu teknolojinin önde gelen örnekleridir.',
+      'Günlük cadde kullanımında konforu korurken kademeli (staggered) ön/arka kurulumlarda da yüksek yük dayanımı sağlar. JANTEEZ üzerinden aracınızın kasa koduna ve fren sistemine birebir uyumlu çap, genişlik ve ET değerleriyle güvenle sipariş verebilirsiniz.'
+    )
   }
   cast = @{
     Slug = 'dokum-jantlar'; Short = 'Döküm'; Label = 'Döküm (Cast)'; Title = 'Döküm Jantlar'
-    Badge = 'badge-cast'; Ribbon = ''; Kicker = 'OEM+ & Dört Mevsim Dayanım'
+    Badge = 'badge-cast'; Ribbon = ''; Kicker = 'OEM+ & Dört Mevsim Dayanım'; HomeKicker = 'Günlük sürüş ve dört mevsim konfor'
     HeroImg = 'assets/wheels-v2/rotiform-rse/1.webp'; Phrase = 'düşük basınçlı döküm teknolojisiyle'
     Def = 'Düşük basınçlı alüminyum döküm ve ısıl işlem süreçleriyle üretilen, şehir içi darbe direnci yüksek günlük sürüş ve OEM+ jantlar.'
     Q = 'Döküm Jantlar Ne Zaman Tercih Edilir?'
     A = 'Günlük binek ve SUV kullanımında fabrika konforunu bozmadan görsel karakteri yenilemek veya kışlık ikinci bir jant-lastik takımı oluşturmak için tercih edilir.'
     Pts = @('Düşük basınçlı kalıplama gözenekliliği azaltarak çukur ve bozuk zemin darbelerine karşı güvenilir gövde kalınlığı sağlar.', 'TÜV, JWL ve ECE-R124 onaylı modeller orijinal TPMS basınç sensörleri ve fabrika bijonlarıyla uyumludur.', 'Korozyon dirençli elektrostatik vernik katmanı dört mevsim şehir kullanımına uygundur.')
+    SeoTitle = 'Döküm Jantlar Hakkında'
+    SeoLead = 'Döküm (cast) jantlar, düşük basınçlı kalıplama ve kontrollü ısıl işlem süreçleriyle üretilerek günlük şehir içi kullanımda yüksek darbe direnci ve uzun ömürlü performans sunar. Fabrika sürüş konforunu koruyarak aracının görünümünü yenilemek veya kışlık ikinci bir takım oluşturmak isteyen kullanıcılar için idealdir.'
+    SeoMore = @(
+      'Düşük basınçlı döküm yöntemi metal içi gözenekliliği azaltarak çukur, kasis ve bozuk yol koşullarına karşı güvenilir bir gövde kalınlığı sağlar. Korozyona dayanıklı çok katmanlı boya ve vernik kaplaması dört mevsim kullanımda estetik görünümünü korur.',
+      'OZ Racing, BBS, Rotiform, Arceo ve CMS markalarının TÜV ve JWL standartlarına uygun döküm modelleri, orijinal TPMS basınç sensörleri ve fabrika bijon ölçülerine tam uyumlu olarak JANTEEZ güvencesiyle sunulur.'
+    )
   }
 }
 
@@ -493,7 +516,7 @@ foreach ($w in $Wheels) {
     "<div class='acg-deck-band'><div class='container'>" +
       "<section class='acg-fit-strip' id='pdFitBox' data-pcd='$(H $w.Pcd)' data-et='$(H $w.EtText)' aria-labelledby='s-fit'>" +
         "<div class='acg-fit-strip-main'>" +
-          "<div class='acg-fit-strip-head'><span class='acg-fit-strip-ico'>$IcoCar</span><div><span class='acg-card-sub' style='margin-bottom:2px'>Şasi Kontrolü</span><h2 class='acg-card-h2' id='s-fit' style='margin-bottom:2px'>Aracına Uygun mu?</h2><p style='margin:0;font-size:0.8rem;color:#64748B'>$($w.Pcd) bijon ve $($w.EtText) ofset uyumunu anında kontrol edin.</p></div></div>" +
+          "<div class='acg-fit-strip-head'><h2 class='acg-card-h2' id='s-fit'>Aracına Uygun mu?</h2><p class='acg-fit-spec'>$($w.Pcd) · $($w.EtText)</p></div>" +
           "<div class='acg-fit-controls'><select id='pdMake' aria-label='Araç markası'><option value=''>Araç Markası Seçin</option></select><select id='pdModel' aria-label='Model ve kasa' disabled><option value=''>Önce Marka Seçin</option></select></div>" +
         '</div>' +
         "<div class='acg-fit-res' id='pdFitRes' aria-live='polite'></div>" +
@@ -547,12 +570,13 @@ foreach ($k in $Techs.Keys) {
   $brandLinks = (@($ws | Select-Object -ExpandProperty BrandName -Unique) | ForEach-Object { $bn = $_; $bw = $ws | Where-Object BrandName -eq $bn | Select-Object -First 1; "<a href='$($bw.BrandUrl)'>$bn</a>" }) -join ' · '
   $rows = @($ws | Sort-Object KgInch, Kg | ForEach-Object { , @("<a href='$($_.Url)'>$(H $_.Full)</a>", $_.DiaText, $_.WidthText, $_.Pcd, $_.EtText, $_.WeightText) })
 
-  $body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>$($t.Kicker)</span><h1>$($t.Title)</h1><p>$($t.Def)</p>" +
+  $body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<h1>$($t.Title)</h1><p>$($t.Def)</p>" +
     "<dl class='hero-metrics'><div><dt>Model Sayısı</dt><dd>$($ws.Count) Model</dd></div><div><dt>Çap Aralığı</dt><dd>$(DiaSpan $ws)</dd></div><div><dt>Birim Ağırlık</dt><dd>$(KgSpan $ws)</dd></div><div><dt>Markalar</dt><dd>$brandLinks</dd></div></dl></div></section>" +
     "<div class='container catalog-layout'>$(CatalogSidebar $TechPills $path 'Kategoriler')<div class='catalog-content'>" +
     "<section class='section-block' aria-labelledby='s-grid'><h2 class='section-heading-title' id='s-grid' style='font-size:1.35rem;margin-bottom:18px'>Tüm $($t.Title)</h2>$(WheelGrid $ws 4)</section>" +
     "<section class='info-panel' aria-labelledby='s-why'><h2 id='s-why'>$($t.Q)</h2><p>$($t.A)</p><ul>" + (($t.Pts | ForEach-Object { "<li>$(H $_.Trim())</li>" }) -join '') + '</ul></section>' +
     "<section class='section-block' style='padding-top:8px' aria-labelledby='s-cmp'><h2 class='section-heading-title' id='s-cmp' style='font-size:1.35rem;margin-bottom:16px'>$($t.Title) Ölçü &amp; Ağırlık Tablosu</h2>" + (SpecTable "$($t.Title) Karşılaştırması" @('Model', 'Çap', 'Genişlik', 'Bijon (PCD)', 'Ofset (ET)', 'Ağırlık') $rows) +
+    (CatSeoBox $t.SeoTitle $t.SeoLead $t.SeoMore) +
     "<div class='cta-dark-box'><h2>Aracınıza Hangi Ölçü Uygun?</h2><p>Şasi kodunuza ve fren kaliper boşluğunuza birebir uyan $($t.Short.ToLower($TR)) jantları uzman ekibimizle doğrulayın.</p><a href='/iletisim/' class='btn-volt'>Fitment Danışmanına Sor</a></div></section></div></div>"
 
   $desc = "$($t.Title): $($ws.Count) model, $(DiaSpan $ws) çap ve $(KgSpan $ws) ağırlık aralığı. PCD, ET ofset tablosu ve araca özel fitment desteği."
@@ -566,10 +590,11 @@ foreach ($k in $Techs.Keys) {
 $path = '/kategori/'
 $crumb = @(@('Ana Sayfa', '/'), @('Kategoriler', $path))
 $desc = "Forged jantlar, Flow Forming jantlar ve Döküm jantlar. Üretim teknolojilerine göre 3 kategori ve $($Wheels.Count) modelin ağırlık, çap ve marka karşılaştırması."
-$body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>3 Kategori · $($Wheels.Count) Model</span><h1>Jant Kategorileri</h1><p>Forged (dövme), flow forming ve döküm üretim teknolojilerine göre jant kategorilerini inceleyin.</p></div></section>" +
+$body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<h1>Jant Kategorileri</h1><p>Forged (dövme), flow forming ve döküm üretim teknolojilerine göre jant kategorilerini inceleyin.</p></div></section>" +
   "<div class='container catalog-layout'>$(CatalogSidebar $TechPills $path 'Kategoriler')<div class='catalog-content'>" +
   "<section class='section-block' aria-labelledby='s-cgrid'><h2 class='section-heading-title' id='s-cgrid' style='font-size:1.35rem;margin-bottom:18px'>Üretim Teknolojisine Göre Jantlar</h2><ul class='cat-hub-grid'>$($catHubCards -join '')</ul></section>" +
   "<section class='section-block' aria-labelledby='s-ctbl'><h2 class='section-heading-title' id='s-ctbl' style='font-size:1.35rem;margin-bottom:16px'>Kategori Karşılaştırma Tablosu</h2>" + (SpecTable 'Kategorilere Göre Model Sayısı, Çap ve Ağırlık Aralığı' @('Kategori', 'Model', 'Çap Aralığı', 'Birim Ağırlık', 'Markalar') $catSummaryRows) +
+  (CatSeoBox 'Üretim Teknolojisine Göre Jant Seçimi' 'Doğru jant seçimi yalnızca tasarımla sınırlı değildir; üretim teknolojisi jantın ağırlığını, darbe dayanımını ve aracınızın yol tutuş karakterini doğrudan belirler. JANTEEZ kataloğunda sürüş tarzınıza ve bütçenize uygun forged, flow forming ve döküm jant kategorilerini şeffaf teknik verilerle karşılaştırabilirsiniz.' @('Maksimum hafiflik ve pist seviyesi rijitlik arayan yüksek performanslı araçlar için forged jantlar, hafiflik ile erişilebilir fiyat dengesini hedefleyen spor sürüşler için flow forming jantlar, günlük kullanım ve dört mevsim dayanım için ise düşük basınçlı döküm jantlar öne çıkar.', 'Her kategori altında gerçek üretici ağırlık (kg), çap, genişlik, bijon (PCD) ve ofset (ET) verilerini inceleyebilir; aracınızın şasi koduna göre kesin uyum teyidi için fitment danışmanlarımızdan destek alabilirsiniz.')) +
   "<div class='cta-dark-box'><h2>Aracınız İçin Hangi Kategori Uygun?</h2><p>Sürüş tarzınıza, ağırlık hedefinize ve fren kaliper boşluğunuza göre doğru üretim sınıfını birlikte belirleyelim.</p><a href='/iletisim/' class='btn-volt'>Fitment Danışmanına Sor</a></div></section></div></div>"
 $entries = @($Techs.Keys | ForEach-Object { , @("/kategori/$($Techs[$_].Slug)/", $Techs[$_].Title) })
 Save $path (Layout -Path $path -Title 'Jant Kategorileri: Forged, Flow Forming ve Döküm Jantlar | JANTEEZ' -Desc $desc -Css @('category') -Body $body -LdList @((CollectionLd $path 'Jant Kategorileri' $desc $entries), (CrumbLd $crumb)) -Nav $path)
@@ -577,11 +602,12 @@ Save $path (Layout -Path $path -Title 'Jant Kategorileri: Forged, Flow Forming v
 $path = '/kategori/tum-jantlar/'
 $crumb = @(@('Ana Sayfa', '/'), @('Kategoriler', '/kategori/'), @('Tüm Jantlar', $path))
 $desc = "BBS, HRE, Vossen, OZ Racing, Enkei, Rotiform, Arceo ve CMS markalarına ait tüm $($Wheels.Count) jant modelini tek sayfada inceleyin."
-$body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>8 Marka · $($Wheels.Count) Model</span><h1>Tüm Jantlar</h1><p>Forged, flow forming ve döküm üretim sınıflarındaki tüm jant modellerini marka veya kategoriye göre karşılaştırın.</p>" +
+$body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<h1>Tüm Jantlar</h1><p>Forged, flow forming ve döküm üretim sınıflarındaki tüm jant modellerini marka veya kategoriye göre karşılaştırın.</p>" +
   "<dl class='hero-metrics'><div><dt>Model Sayısı</dt><dd>$($Wheels.Count) Model</dd></div><div><dt>Çap Aralığı</dt><dd>$(DiaSpan $Wheels)</dd></div><div><dt>Birim Ağırlık</dt><dd>$(KgSpan $Wheels)</dd></div></dl></div></section>" +
   "<div class='container catalog-layout' data-catalog-mode='all'>$(CatalogSidebar $BrandPills $path 'Markalar' $StylePills 'Üretim Tarzı')<div class='catalog-content'>" +
   "<section class='section-block' aria-labelledby='s-all'><h2 class='section-heading-title' id='s-all' style='font-size:1.35rem;margin-bottom:18px'>Tüm Jant Modelleri</h2>$(WheelGrid $Wheels 8)" +
   "<div class='catalog-empty' id='catEmpty' hidden><p></p><button type='button' class='btn-volt'>Filtreleri Temizle</button></div>" +
+  (CatSeoBox 'JANTEEZ Jant Kataloğu Hakkında' 'JANTEEZ tüm jantlar kataloğunda BBS, HRE, Vossen, OZ Racing, Enkei, Rotiform, Arceo ve CMS markalarına ait forged, flow forming ve döküm modelleri tek ekranda karşılaştırabilirsiniz. Sol menüdeki marka ve üretim tarzı filtreleriyle aracınıza uygun seçeneklere hızla ulaşabilirsiniz.' @('Katalogda yer alan her jant modeli; doğrulanmış çap, genişlik, bijon aralığı (PCD), ofset (ET) ve gerçek birim ağırlık bilgileriyle listelenir. Bu sayede aracınız için yalnızca görsel olarak değil, teknik açıdan da sürtmesiz ve titreşimsiz bir kurulum planlayabilirsiniz.', 'İlgilendiğiniz modelin detay sayfasından aracınıza özel ölçü ve teklif talebi iletebilir, Türkiye geneli sigortalı sevkiyat ve uzman fitment desteğiyle güvenle alışveriş yapabilirsiniz.')) +
   "<div class='cta-dark-box'><h2>Aracınıza Hangi Jant Uygun?</h2><p>Şasi kodunuza ve fren kaliperi boşluğunuza birebir uyan jant ölçülerini uzman ekibimizle doğrulayın.</p><a href='/iletisim/' class='btn-volt'>Fitment Danışmanına Sor</a></div></section></div></div>"
 $entries = @($Wheels | ForEach-Object { , @($_.Url, $_.Full) })
 Save $path (Layout -Path $path -Title "Tüm Jantlar: 8 Marka, $($Wheels.Count) Model | JANTEEZ" -Desc $desc -Css @('category') -Body $body -LdList @((CollectionLd $path 'Tüm Jantlar' $desc $entries), (CrumbLd $crumb)) -Js @('catalog') -Nav '/kategori/')
@@ -601,7 +627,7 @@ foreach ($k in $Brands.Keys) {
   $lead = "$($b.Name) jantlar; $(DiaSpan $ws) çap, $widText genişlik ve $(PcdSet $ws) bijon seçenekleriyle $techPlain üretim teknolojilerinde sunulur."
   $rows = @($ws | Sort-Object KgInch, Kg | ForEach-Object { , @("<a href='$($_.Url)'>$(H $_.Model)</a>", $Techs[$_.Tech].Short, $_.DiaText, $_.WidthText, $_.Pcd, $_.EtText, $_.WeightText) })
 
-  $body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>$($b.Name) Jant Kataloğu</span><h1>$title</h1><p>$(H $lead)</p>" +
+  $body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<h1>$title</h1><p>$(H $lead)</p>" +
     "<dl class='hero-metrics'><div><dt>Model Sayısı</dt><dd>$($ws.Count) Model</dd></div><div><dt>Çap Aralığı</dt><dd>$(DiaSpan $ws)</dd></div><div><dt>Bijon (PCD)</dt><dd>$(PcdSet $ws)</dd></div><div><dt>Menşei</dt><dd>$(H $origins)</dd></div></dl></div></section>" +
     "<div class='container catalog-layout' data-catalog-mode='brand' data-page-brand='$($b.Slug)'>$(CatalogSidebar $BrandPills $path 'Markalar' $StylePills 'Üretim Tarzı')<div class='catalog-content'>" +
     "<section class='section-block' aria-labelledby='s-grid'><h2 class='section-heading-title' id='s-grid' style='font-size:1.35rem;margin-bottom:18px'>Tüm $title</h2>$(WheelGrid $ws 4)<div class='catalog-empty' id='catEmpty' hidden><p></p><button type='button' class='btn-volt'>Üretim Filtresini Temizle</button></div></section>" +
@@ -613,14 +639,15 @@ foreach ($k in $Brands.Keys) {
   Save $path (Layout -Path $path -Title "$title | JANTEEZ" -Desc $desc -Css @('category') -Body $body -LdList @((CollectionLd $path $title $desc $entries), (CrumbLd $crumb)) -Js @('catalog') -Nav '/marka/')
 
   $brandSummaryRows += , @("<a href='$path'>$($b.Name) Jantlar</a>", (H $origins), "$($ws.Count) Model", (DiaSpan $ws), (PcdSet $ws), $techPlain)
-  $rep = $ws[0]
-  $brandHubCards += "<li><article class='wheel-card'><a href='$path' class='wheel-card-img'>" + (Img $rep.Images[0] "$($b.Name) jantlar" 'eager') + "</a><h3><a href='$path'>$($b.Name) Jantlar</a></h3><p class='wheel-card-specs'>$(DiaSpan $ws) · $techPlain</p><div class='wheel-card-actions'><a href='$path' class='btn-card-quote'>Jantları Gör</a></div></article></li>"
+  $lightLogos = @('oz-racing', 'enkei', 'vossen', 'rotiform', 'arceo')
+  $logoFile = if ($lightLogos -contains $b.Slug) { "assets/brands/$($b.Slug)-light.webp" } else { "assets/brands/$($b.Slug).webp" }
+  $brandHubCards += "<li><article class='wheel-card'><a href='$path' class='wheel-card-img brand-card-logo'>" + (Img $logoFile "$($b.Name) logosu" 'eager') + "</a><h3><a href='$path'>$($b.Name) Jantlar</a></h3><p class='wheel-card-specs'>$(DiaSpan $ws) · $techPlain</p><div class='wheel-card-actions'><a href='$path' class='btn-card-quote'>Jantları Gör</a></div></article></li>"
 }
 
 $path = '/marka/'
 $crumb = @(@('Ana Sayfa', '/'), @('Markalar', $path))
 $desc = "BBS, HRE, Vossen, OZ Racing, Enkei, Rotiform, Arceo ve CMS jantlar. 8 marka, $($Wheels.Count) model teknik ölçü ve ağırlık karşılaştırması."
-$body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>8 Marka · $($Wheels.Count) Model</span><h1>Jant Markaları</h1><p>Dövme (forged), akış şekillendirmeli (flow forming) ve OEM+ alaşım jant markalarını tek çatı altında inceleyin.</p></div></section>" +
+$body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<h1>Jant Markaları</h1><p>Dövme (forged), akış şekillendirmeli (flow forming) ve OEM+ alaşım jant markalarını tek çatı altında inceleyin.</p></div></section>" +
   "<div class='container catalog-layout'>$(CatalogSidebar $BrandPills $path 'Markalar' $StylePills 'Üretim Tarzı')<div class='catalog-content'>" +
   "<section class='section-block' aria-labelledby='s-bgrid'><h2 class='section-heading-title' id='s-bgrid' style='font-size:1.35rem;margin-bottom:18px'>Markalara Göre Jantlar</h2><ul class='wheel-grid'>$($brandHubCards -join '')</ul></section>" +
   "<section class='section-block' aria-labelledby='s-btbl'><h2 class='section-heading-title' id='s-btbl' style='font-size:1.35rem;margin-bottom:16px'>Marka Karşılaştırma Tablosu</h2>" + (SpecTable 'Markalara Göre Çap, Bijon ve Üretim Teknolojisi' @('Marka', 'Menşei', 'Model', 'Çap Aralığı', 'Bijon (PCD)', 'Üretim') $brandSummaryRows) + '</section></div></div>'
@@ -634,7 +661,7 @@ function Guide([string]$slug, [string]$tag, [string]$h1, [string]$title, [string
   $crumb = @(@('Ana Sayfa', '/'), @('Teknik Rehber', '/rehber/'), @($h1, $path))
   $faqItems = ($faq | ForEach-Object { "<div class='faq-item'><h3>$($_[0])</h3><p>$($_[1])</p></div>" }) -join ''
   $relLinks = ($related | ForEach-Object { "<a href='$($_[0])'>$($_[1]) →</a>" }) -join ''
-  $body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>$tag</span><h1>$h1</h1><p>$lead</p></div></section>" +
+  $body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<h1>$h1</h1><p>$lead</p></div></section>" +
     "<div class='container guide-main'><article class='guide-article'>$cardsHtml" +
     "<section class='guide-card' aria-labelledby='s-faq'><h2 id='s-faq'>Sıkça Sorulan Sorular</h2>$faqItems</section>" +
     "<nav class='guide-card' aria-labelledby='s-rel'><h2 id='s-rel'>İlgili Konular ve Jantlar</h2><div class='related-pills'>$relLinks</div></nav>" +
@@ -742,7 +769,7 @@ $hubCards = ($Guides.Keys | ForEach-Object {
   "<li><a href='$($g[0])' class='guide-hub-card'><span>$($g[1])</span><h3>$($g[2])</h3><p>$($g[3])</p><strong>Rehberi İncele →</strong></a></li>"
 }) -join ''
 $desc = 'JANTEEZ teknik jant ve fitment rehberi: ET (offset) hesabı, PCD bijon aralığı tablosu, merkez çapı (CB) ve Forged / Flow Forming / Döküm üretim farkları.'
-$body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>Fitment Bilgi Merkezi</span><h1>Teknik Jant &amp; Fitment Rehberi</h1><p>Aracınıza sıfır sürtme ve tam göbek uyumuyla jant seçerken bilmeniz gereken tüm mühendislik ölçüleri, hesaplama formülleri ve araç uyum tabloları.</p></div></section>" +
+$body = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<h1>Teknik Jant &amp; Fitment Rehberi</h1><p>Aracınıza sıfır sürtme ve tam göbek uyumuyla jant seçerken bilmeniz gereken tüm mühendislik ölçüleri, hesaplama formülleri ve araç uyum tabloları.</p></div></section>" +
   "<div class='container section-block'><section aria-labelledby='s-guides'><h2 class='section-heading-title' id='s-guides' style='font-size:1.35rem;margin-bottom:20px'>Tüm Rehber Başlıkları</h2><ul class='guide-hub-grid'>$hubCards</ul></section></div>"
 $entries = @($Guides.Keys | ForEach-Object { , @($Guides[$_][0], $Guides[$_][2]) })
 Save $path (Layout -Path $path -Title 'Teknik Jant Rehberi: ET, PCD, CB ve Üretim Farkları | JANTEEZ' -Desc $desc -Css @('category') -Body $body -LdList @((CollectionLd $path 'Teknik Jant Rehberi' $desc $entries), (CrumbLd $crumb)) -Nav '/rehber/')
@@ -758,7 +785,7 @@ $promoCards = foreach ($k in @('forged', 'flow', 'cast')) {
   $t = $Techs[$k]; $ws = @($Wheels | Where-Object Tech -eq $k)
   $rb = if ($t.Ribbon) { " $($t.Ribbon)" } else { '' }
   "<a href='/kategori/$($t.Slug)/' class='promo-card'><div class='promo-ribbon'><span class='ribbon-line$rb'></span><span class='ribbon-line$rb'></span><span class='ribbon-line$rb'></span></div>" +
-    "<div class='promo-head'><span class='promo-kicker'>$($t.Kicker)</span><h3>$($t.Title)</h3><p class='promo-desc'>$($t.Def)</p></div>" +
+    "<div class='promo-head'><span class='promo-kicker'>$($t.HomeKicker)</span><h3>$($t.Title)</h3><p class='promo-desc'>$($t.Def)</p></div>" +
     "<div class='promo-image-box'>" + (Img $t.HeroImg $t.Title 'eager') + "</div>" +
     "<div class='promo-meta-footer'><span>Jantları Gör →</span></div></a>"
 }
@@ -792,7 +819,6 @@ $homeBody = @"
   </div>
   <div class='container hero-content-relative'>
     <div>
-      <span class='eyebrow-pill'>8 Dünya Markası · $($Wheels.Count) Model</span>
       <h1 class='hero-headline'>ARACINIZA UYGUN JANTI SEÇİN,<br><span class='highlight'>KUSURSUZ FİTMENT</span> İLE TESLİM ALIN</h1>
       <p class='hero-subtext'>BBS, HRE, Vossen, OZ Racing, Enkei, Rotiform, Arceo ve CMS jantlarda şasi kodunuza göre bijon (PCD), ofset (ET) ve fren kaliperi uyumu doğrulanmış performans ve OEM+ modeller.</p>
       <div class='hero-quick-links'>
@@ -874,7 +900,7 @@ Save '/' (Layout -Path '/' -Title 'JANTEEZ | Premium & Performans Jantlar' -Desc
 $path = '/hakkimizda/'
 $crumb = @(@('Ana Sayfa', '/'), @('Hakkımızda', $path))
 $bl = ($Brands.Keys | ForEach-Object { "<li><a href='/marka/$($Brands[$_].Slug)-jant/'>$($Brands[$_].Name) Jantlar</a> — $($BrandModels[$_].Count) model ($(DiaSpan $BrandModels[$_]))</li>" }) -join ''
-$aboutBody = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>Marka Manifestosu</span><h1>JANTEEZ Nedir?</h1><p>JANTEEZ, dünyanın önde gelen performans ve tasarım jant markalarını şasi bazlı teknik doğrulama disipliniyle sunan çok markalı dijital jant platformudur.</p></div></section>" +
+$aboutBody = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<h1>JANTEEZ Nedir?</h1><p>JANTEEZ, dünyanın önde gelen performans ve tasarım jant markalarını şasi bazlı teknik doğrulama disipliniyle sunan çok markalı dijital jant platformudur.</p></div></section>" +
   "<div class='container guide-main'><article class='guide-article'>" +
   "<section class='guide-card' aria-labelledby='a1'><h2 id='a1'>Önce Teknik Uyum, Sonra Kusursuz Duruş</h2><p>Jant seçiminde yalnızca görsel beğeniye odaklanmak; çamurluk sürtmesi, kaliper teması veya yüksek hızda direksiyon titreşimi gibi sorunlara yol açar. JANTEEZ, katalogdaki her model için gerçek birim ağırlık (kg), üretim yöntemi (Forged / Flow Forming / Cast), bijon aralığı ve ET ofset sınırlarını şeffaf biçimde yayımlar.</p><p>Her ön talep; aracın kasa koduna, süspansiyon geometrisine ve fren kaliperi hacmine göre kontrol edildikten sonra siparişe dönüştürülür.</p></section>" +
   "<section class='guide-card' aria-labelledby='a2'><h2 id='a2'>Beş Aşamalı Fitment Doğrulama Standartlarımız</h2><dl class='def-grid'>" +
@@ -898,7 +924,7 @@ $cForm = CleanForm 'JANTEEZ İletişim & Fitment Formu' (
   (Field 'Notunuz (Fren Paketi, Staggered Tercihi vb.)' "<textarea name='mesaj' data-l='Mesaj' placeholder='Varsa büyük fren kaliperi, spor yay veya kademeli ön/arka genişlik tercihinizi belirtebilirsiniz.'></textarea>")
 ) 'Fitment & Fiyat Teklifi İste'
 
-$contactBody = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<span class='eyebrow-pill'>Uzman Fitment Masası</span><h1>İletişim &amp; Fiyat Teklif Formu</h1><p>Aracınızın kasa kodunu ve hedeflediğiniz jant modelini paylaşın; bijon, ofset ve kaliper uyumu doğrulanmış teklifimizi hazırlayalım.</p></div></section>" +
+$contactBody = "<section class='page-hero'><div class='container'>$(Crumbs $crumb)<h1>İletişim &amp; Fiyat Teklif Formu</h1><p>Aracınızın kasa kodunu ve hedeflediğiniz jant modelini paylaşın; bijon, ofset ve kaliper uyumu doğrulanmış teklifimizi hazırlayalım.</p></div></section>" +
   "<div class='container guide-main'><div class='contact-layout'>" +
     "<section class='guide-card' aria-labelledby='c1'><h2 id='c1'>JANTEEZ İletişim &amp; Destek</h2><dl>" +
       "<div class='contact-row'><span class='contact-bubble'>$IcoPhone</span><div><dt>Telefon Hattı</dt><dd><a href='tel:$($Contact.PhoneHref)'>$($Contact.Phone)</a></dd></div></div>" +
@@ -912,7 +938,7 @@ $contactLd = [ordered]@{ '@context' = 'https://schema.org'; '@type' = 'ContactPa
 Save $path (Layout -Path $path -Title 'İletişim & Fitment Danışmanlığı | JANTEEZ' -Desc 'JANTEEZ fitment danışmanlığı ve fiyat teklif formu. Telefon, WhatsApp ve e-posta destek kanalları.' -Css @('guide', 'form') -Body $contactBody -LdList @($contactLd, $OrgLd, (CrumbLd $crumb)) -Js @('form') -Nav $path)
 
 # ---------------------------------------------------------------- 7) 404 & Sitemap & Yönlendirmeler
-$notFoundBody = "<section class='page-hero'><div class='container'><span class='eyebrow-pill'>404</span><h1>Aradığınız Sayfa Bulunamadı</h1><p>Bağlantı taşınmış veya kaldırılmış olabilir. Jant kategorilerimizi aşağıdaki bağlantılardan inceleyebilirsiniz.</p><div style='margin-top:22px;display:flex;gap:12px;flex-wrap:wrap'><a href='/' class='btn-volt'>Ana Sayfaya Dön</a><a href='/marka/' class='btn-dark-outline'>Jant Markalarını Gör</a></div></div></section>"
+$notFoundBody = "<section class='page-hero'><div class='container'><h1>Aradığınız Sayfa Bulunamadı</h1><p>Bağlantı taşınmış veya kaldırılmış olabilir. Jant kategorilerimizi aşağıdaki bağlantılardan inceleyebilirsiniz.</p><div style='margin-top:22px;display:flex;gap:12px;flex-wrap:wrap'><a href='/' class='btn-volt'>Ana Sayfaya Dön</a><a href='/marka/' class='btn-dark-outline'>Jant Markalarını Gör</a></div></div></section>"
 Save '/404.html' (Layout -Path '/404.html' -Title 'Sayfa Bulunamadı | JANTEEZ' -Desc 'Aradığınız sayfa bulunamadı.' -Body $notFoundBody -NoIndex)
 
 $urls = $script:Written | Where-Object { $_ -notmatch '\.(html|xml)$' } | Sort-Object
