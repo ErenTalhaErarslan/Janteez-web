@@ -14,7 +14,7 @@ const ROOT = path.resolve(__dirname, '..');
 const PUB = path.join(ROOT, 'public');
 const CONTENT_HTML = 'D:\\Works\\JANTEEZ\\Content Sprints\\Tum-Icerikler.html';
 const SITE = 'https://www.janteez.com';
-const VER = '20261220_55';
+const VER = '20261220_58';
 const TODAY = '2026-12-27';
 
 // Compile modular minified CSS bundles before generating pages
@@ -588,7 +588,7 @@ function ctaBox(heading, text, btnHref = '/iletisim/', btnText = 'Fitment Danı�
   return `<div class='cta-dark-box'><h2>${esc(heading)}</h2><p>${esc(text)}</p><div class='cta-actions'><a href='${btnHref}' class='btn-volt'>${esc(btnText)}</a>${extraBtn}</div></div>`;
 }
 
-function catSidebar(curUrl, mode = 'cat') {
+function catSidebar(curUrl, mode = 'cat', diaBrands = null, diaLabel = '') {
   const catLinks = [
     ['/kategori/tum-jantlar/', 'Tüm Jantlar', mode === 'all' ? " data-filter-brand='all'" : ''],
     ['/kategori/forged-jantlar/', 'Forged Jantlar', ''],
@@ -618,9 +618,14 @@ function catSidebar(curUrl, mode = 'cat') {
       `</aside>`;
   }
 
+  const diaBrandSection = (diaBrands && diaBrands.length)
+    ? `<div class='sidebar-heading sidebar-heading-sub'>${esc(diaLabel)}</div><div class='filter-pills'>${diaBrands.map((b) => `<a href='/marka/${b.slug}-jant/' class='filter-pill' data-filter-brand='${b.slug}'>${esc(b.name)}</a>`).join('')}</div>`
+    : '';
+
   return `<aside class='catalog-sidebar' aria-label='Kategoriler'>` +
     `<div class='sidebar-heading'>Kategoriler</div><div class='filter-pills'>${catLinks}<a href='/marka/' class='filter-pill'>Tüm Markalar</a></div>` +
     `<div class='sidebar-heading sidebar-heading-sub'>Jant Ölçüleri</div><div class='filter-pills sidebar-pill-grid'>${specLinks}</div>` +
+    diaBrandSection +
     `<a href='/iletisim/' class='btn-volt sidebar-cta'>${ICO.gear} Araca Göre Uyum Sor</a>` +
     `</aside>`;
 }
@@ -915,12 +920,15 @@ for (const cfg of CAT_CONFIGS) {
     leadTableSection = `<section class='section-block' style='padding-top:8px' aria-labelledby='s-cmp'><h2 class='section-heading-title' id='s-cmp' style='font-size:1.35rem;margin-bottom:16px'>${esc(art.h1)} Karşılaştırma Tablosu</h2>${p.leadTableHtml}</section>`;
   }
 
-  const layoutAttrs = cfg.mode === 'all' ? " data-catalog-mode='all'" : '';
+  const diaMatch = /^d(\d+)$/.exec(cfg.artId);
+  const diaBrands = diaMatch ? BRANDS.filter((b) => ws.some((w) => w.brandSlug === b.slug)) : null;
+  const diaLabel = diaMatch ? `${diaMatch[1]}" Uyumlu Markalar` : '';
+  const layoutAttrs = cfg.mode === 'all' ? " data-catalog-mode='all'" : (diaMatch ? " data-catalog-mode='diameter'" : '');
   const seoHtml = catSeoBox(p, `${art.h1} Hakkında`);
-  const catCss = cfg.mode === 'hub' ? 'cat-hub' : (cfg.mode === 'all' ? 'catalog' : 'category');
-  const catJs = [...(cfg.js || []), ...(seoHtml.includes('cat-seo-toggle') ? ['seo-toggle'] : [])];
+  const catCss = cfg.mode === 'hub' ? 'cat-hub' : ((cfg.mode === 'all' || diaMatch) ? 'catalog' : 'category');
+  const catJs = [...(cfg.js || []), ...(diaMatch ? ['catalog'] : []), ...(seoHtml.includes('cat-seo-toggle') ? ['seo-toggle'] : [])];
   const body = `<section class='page-hero'><div class='container'>${crumbsHtml(crumb)}<h1>${esc(art.h1)}</h1>${p.introHtml}${metricsHtml}</div></section>` +
-    `<div class='container catalog-layout'${layoutAttrs}>${catSidebar(art.url, cfg.mode === 'all' ? 'all' : 'cat')}` +
+    `<div class='container catalog-layout'${layoutAttrs}>${catSidebar(art.url, cfg.mode === 'all' ? 'all' : 'cat', diaBrands, diaLabel)}` +
     `<div class='catalog-content'>${mainGrid}${leadTableSection}${seoHtml}` +
     `${ctaBox('Aracınıza Hangi Ölçü Uygun?', 'Kasa kodunuzu ve fren paketinizi paylaşın; uyum kontrolü yapılmış jant seçeneklerini iletelim.')}</div></div>`;
 
@@ -983,6 +991,19 @@ for (const b of BRANDS) {
     js: ['catalog', ...(seoHtml.includes('cat-seo-toggle') ? ['seo-toggle'] : [])], nav: '/marka/',
   }));
 }
+
+const VEHICLE_GALLERY = {
+  'bbs-fir': [
+    { src: '/assets/gallery/bbs-fir/1.webp', alt: 'BMW 3 Serisi G20 üzerinde BBS FI-R Forged jant', label: 'BMW 3 Serisi (G20)', tag: 'BBS FI-R' },
+    { src: '/assets/gallery/bbs-fir/2.webp', alt: 'Volkswagen Golf 7 R üzerinde BBS FI-R Forged jant', label: 'VW Golf 7 R', tag: 'BBS FI-R' },
+    { src: '/assets/gallery/bbs-fir/3.webp', alt: 'Volkswagen Golf 8 R üzerinde BBS FI-R Forged jant', label: 'VW Golf 8 R', tag: 'BBS FI-R' },
+  ],
+  'bbs-chr': [
+    { src: '/assets/gallery/bbs-chr/1.webp', alt: 'Mercedes-Benz C-Serisi Coupe üzerinde BBS CH-R jant', label: 'Mercedes C-Serisi Coupe', tag: 'BBS CH-R' },
+    { src: '/assets/gallery/bbs-chr/2.webp', alt: 'Volkswagen Golf 6 GTI üzerinde BBS CH-R jant', label: 'VW Golf 6 GTI', tag: 'BBS CH-R' },
+    { src: '/assets/gallery/bbs-chr/3.webp', alt: 'Audi RS4 Avant üzerinde BBS CH-R jant', label: 'Audi RS4 Avant', tag: 'BBS CH-R' },
+  ],
+};
 
 // ---------------------------------------------------------------- 4) 28 PRODUCT DETAIL PAGES
 for (const w of WHEELS) {
@@ -1049,6 +1070,12 @@ for (const w of WHEELS) {
     sibs = sibs.slice(0, 4);
   }
 
+  const vgalItems = VEHICLE_GALLERY[w.id];
+  const vehicleGalleryHtml = vgalItems && vgalItems.length
+    ? `<section class='acg-vgal' aria-labelledby='s-vgal'><div class='acg-vgal-head'><span class='acg-card-sub'>Araç Üzerinde Görünüm</span><h2 class='acg-card-h2' id='s-vgal'>${esc(w.brandName)} ${esc(w.model.replace(/\s+(Forged|FlowForm|Motorsport)$/i, ''))} Araç Uygulamaları</h2></div><div class='acg-vgal-grid'>` +
+      vgalItems.map((it) => `<figure class='acg-vgal-card'><div class='acg-vgal-media'><img src='${it.src}' width='1200' height='750' alt='${esc(it.alt)}' loading='lazy' decoding='async'></div><figcaption>${esc(it.label)}<span>${esc(it.tag)}</span></figcaption></figure>`).join('') +
+      `</div></section>`
+    : '';
   const editorialCards = p.sections.map((s) =>
     `<section class='acg-editorial-card'><h2>${esc(s.heading)}</h2>${s.bodyHtml}</section>`
   ).join('');
@@ -1086,6 +1113,7 @@ for (const w of WHEELS) {
         `<section class='acg-card acg-quote-card' id='talep' aria-labelledby='s-talep'><div><span class='acg-card-sub'>Araca Özel Kurulum</span><h2 class='acg-card-h2' id='s-talep'>Fitment &amp; Teklif</h2><p>Kasa kodunuza ve kaliper boşluğunuza göre doğrulanmış takım teklifi alın.</p><ul class='acg-trust-micro'><li>${ICO.check} <span>Beş aşamalı uyum kontrolü</span></li><li>${ICO.check} <span>Türkiye geneli sigortalı sevkiyat</span></li></ul></div>${form}</section>` +
         `<section class='acg-card acg-eng-card' aria-labelledby='s-eng'><div><span class='acg-card-sub'>Mühendislik &amp; Yapı</span><h2 class='acg-card-h2' id='s-eng'>${esc(w.powerTitle)}</h2><p>${esc(w.powerDesc)}</p>${featHtml}</div></section>` +
       `</div>` +
+      vehicleGalleryHtml +
       editorialGrid +
     `</div></div>` +
 

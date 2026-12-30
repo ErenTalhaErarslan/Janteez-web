@@ -5,10 +5,21 @@ const grid = layout?.querySelector('.wheel-grid');
 const cards = grid ? [...grid.querySelectorAll('li[data-brand][data-tech]')] : [];
 
 if (layout && sidebar && cards.length) {
-  const mode = layout.dataset.catalogMode; // 'all' | 'brand'
+  const mode = layout.dataset.catalogMode; // 'all' | 'brand' | 'diameter'
   const pageBrand = layout.dataset.pageBrand || 'all';
   const brandLinks = [...sidebar.querySelectorAll('[data-filter-brand]')];
   const techLinks = [...sidebar.querySelectorAll('[data-filter-tech]')];
+  const diaLinks = (mode === 'all' || mode === 'brand')
+    ? [...sidebar.querySelectorAll('.sidebar-pill-grid a[href*="-inc-jantlar/"]')]
+    : [];
+  const validDias = new Set();
+  for (const a of diaLinks) {
+    const m = (a.getAttribute('href') || '').match(/(\d+)-inc-jantlar\//);
+    if (m) {
+      a.dataset.filterDia = m[1];
+      validDias.add(Number(m[1]));
+    }
+  }
   const heading = document.getElementById('s-all') || document.getElementById('s-grid');
   const defaultHeading = heading ? heading.textContent : '';
   const hero = document.querySelector('.page-hero');
@@ -41,15 +52,18 @@ if (layout && sidebar && cards.length) {
   }
 
   const params = new URLSearchParams(location.search);
-  let activeBrand = mode === 'all' ? (params.get('marka') || 'all') : pageBrand;
+  let activeBrand = (mode === 'all' || mode === 'diameter') ? (params.get('marka') || 'all') : pageBrand;
   let activeTech = params.get('uretim') || '';
-  if (activeBrand !== 'all' && !brandLabels[activeBrand]) activeBrand = mode === 'all' ? 'all' : pageBrand;
+  let activeDia = (mode === 'all' || mode === 'brand') ? (Number(params.get('cap')) || 0) : 0;
+  if (activeBrand !== 'all' && !brandLabels[activeBrand]) activeBrand = (mode === 'all' || mode === 'diameter') ? 'all' : pageBrand;
   if (activeTech && !techLabels[activeTech]) activeTech = '';
+  if (activeDia && !validDias.has(activeDia)) activeDia = 0;
 
   function syncUrl() {
     const next = new URLSearchParams();
-    if (mode === 'all' && activeBrand !== 'all') next.set('marka', activeBrand);
+    if ((mode === 'all' || mode === 'diameter') && activeBrand !== 'all') next.set('marka', activeBrand);
     if (activeTech) next.set('uretim', activeTech);
+    if ((mode === 'all' || mode === 'brand') && activeDia) next.set('cap', String(activeDia));
     const q = next.toString();
     history.replaceState(null, '', q ? `${location.pathname}?${q}` : location.pathname);
   }
@@ -60,11 +74,14 @@ if (layout && sidebar && cards.length) {
     for (const li of cards) {
       const okBrand = activeBrand === 'all' || li.dataset.brand === activeBrand;
       const okTech = !activeTech || li.dataset.tech === activeTech;
-      const vis = okBrand && okTech;
+      const liMin = Number(li.dataset.dmin);
+      const liMax = Number(li.dataset.dmax);
+      const okDia = !activeDia || (liMin <= activeDia && activeDia <= liMax);
+      const vis = okBrand && okTech && okDia;
       li.hidden = !vis;
       if (vis) {
         shown++;
-        const a = Number(li.dataset.dmin), b = Number(li.dataset.dmax), kg = Number(li.dataset.kg);
+        const a = liMin, b = liMax, kg = Number(li.dataset.kg);
         if (a && a < dMin) dMin = a;
         if (b && b > dMax) dMax = b;
         if (kg && kg < kMin) kMin = kg;
@@ -82,19 +99,31 @@ if (layout && sidebar && cards.length) {
       if (on) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
+    for (const a of diaLinks) {
+      const on = Number(a.dataset.filterDia) === activeDia;
+      if (on) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
 
-    const isDefault = (mode === 'all' && activeBrand === 'all' && !activeTech) || (mode === 'brand' && !activeTech);
+    const isDefault = (mode === 'all' && activeBrand === 'all' && !activeTech && !activeDia)
+      || (mode === 'brand' && !activeTech && !activeDia)
+      || (mode === 'diameter' && activeBrand === 'all');
     const bName = activeBrand !== 'all' ? (brandLabels[activeBrand] || activeBrand) : '';
     const tName = activeTech ? techLabels[activeTech] : '';
+    const dName = activeDia ? `${activeDia} İnç` : '';
+    const parts = [bName, tName, dName].filter(Boolean);
     const heroText = isDefault
       ? defaultH1
-      : (bName && tName ? `${bName} · ${tName}` : (bName ? `${bName} Jantlar` : tName));
+      : (mode === 'diameter'
+        ? `${bName} · ${defaultH1}`
+        : (parts.length > 1 ? parts.join(' · ') : (bName ? `${bName} Jantlar` : (tName || `${dName} Jantlar`))));
 
     if (heading) {
       if (isDefault) heading.textContent = defaultHeading;
-      else if (bName && tName) heading.textContent = `${bName} · ${tName}`;
+      else if (mode === 'diameter') heading.textContent = `${bName} · ${defaultHeading}`;
+      else if (parts.length > 1) heading.textContent = parts.join(' · ');
       else if (bName) heading.textContent = `Tüm ${bName} Jantlar`;
-      else heading.textContent = tName;
+      else heading.textContent = tName || `${dName} Jantlar`;
     }
 
     if (heroH1) heroH1.textContent = heroText;
@@ -118,10 +147,46 @@ if (layout && sidebar && cards.length) {
     if (emptyBox) {
       emptyBox.hidden = shown > 0;
       const msg = emptyBox.querySelector('p');
-      if (msg && shown === 0) {
-        msg.textContent = `${bName} markasında ${tName} sınıfında model bulunamadı.`;
+      if (shown === 0 && msg) {
+        if (!emptyBox.querySelector('.catalog-empty-icon')) {
+          const ico = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          ico.setAttribute('class', 'catalog-empty-icon');
+          ico.setAttribute('viewBox', '0 0 24 24');
+          ico.setAttribute('fill', 'none');
+          ico.setAttribute('stroke', 'currentColor');
+          ico.setAttribute('stroke-width', '1.8');
+          ico.setAttribute('stroke-linecap', 'round');
+          ico.setAttribute('stroke-linejoin', 'round');
+          ico.setAttribute('aria-hidden', 'true');
+          ico.style.cssText = 'display:block;margin:0 auto 12px;width:44px;height:44px;color:#94A3B8';
+          ico.innerHTML = '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8.5" y1="8.5" x2="13.5" y2="13.5"/><line x1="13.5" y1="8.5" x2="8.5" y2="13.5"/>';
+          emptyBox.insertBefore(ico, msg);
+        }
+        if (bName && tName && activeDia) {
+          msg.textContent = `${bName} · ${tName} · ${activeDia}" ölçüsünde model bulunamadı.`;
+        } else if (bName && activeDia) {
+          msg.textContent = `${bName} markasında ${activeDia}" ölçüsünde model bulunamadı.`;
+        } else if (tName && activeDia) {
+          msg.textContent = `${tName} sınıfında ${activeDia}" ölçüsünde model bulunamadı.`;
+        } else if (bName && tName) {
+          msg.textContent = `${bName} markasında ${tName} sınıfında model bulunamadı.`;
+        } else if (activeDia) {
+          msg.textContent = `${activeDia}" ölçüsünde model bulunamadı.`;
+        } else {
+          msg.textContent = 'Seçilen filtrelere uygun model bulunamadı.';
+        }
       }
     }
+  }
+
+  for (const a of diaLinks) {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const d = Number(a.dataset.filterDia);
+      activeDia = activeDia === d ? 0 : d;
+      apply();
+      syncUrl();
+    });
   }
 
   for (const a of techLinks) {
@@ -142,16 +207,24 @@ if (layout && sidebar && cards.length) {
         if (b === 'all') {
           activeBrand = 'all';
           activeTech = '';
+          activeDia = 0;
         } else {
           activeBrand = b;
         }
         apply();
         syncUrl();
-      } else if (activeTech) {
-        // Marka sayfasında başka markaya geçerken seçili üretim tarzını taşı
+      } else if (mode === 'diameter') {
+        if (brandLinks.length <= 1) return;
+        e.preventDefault();
+        activeBrand = activeBrand === b ? 'all' : b;
+        apply();
+        syncUrl();
+      } else if (activeTech || activeDia) {
+        // Marka sayfasında başka markaya geçerken seçili üretim tarzı ve inç ölçüsünü taşı
         e.preventDefault();
         const url = new URL(a.href, location.origin);
-        url.searchParams.set('uretim', activeTech);
+        if (activeTech) url.searchParams.set('uretim', activeTech);
+        if (activeDia) url.searchParams.set('cap', String(activeDia));
         location.href = url.pathname + url.search;
       }
     });
@@ -160,6 +233,7 @@ if (layout && sidebar && cards.length) {
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
       activeTech = '';
+      activeDia = 0;
       if (mode === 'all') activeBrand = 'all';
       apply();
       syncUrl();
@@ -172,6 +246,7 @@ if (layout && sidebar && cards.length) {
       e.preventDefault();
       activeBrand = 'all';
       activeTech = '';
+      activeDia = 0;
       apply();
       syncUrl();
     });
