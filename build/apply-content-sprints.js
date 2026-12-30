@@ -1003,6 +1003,21 @@ const VEHICLE_GALLERY = {
     { src: '/assets/gallery/bbs-chr/2.webp', alt: 'Volkswagen Golf 6 GTI üzerinde BBS CH-R jant', label: 'VW Golf 6 GTI', tag: 'BBS CH-R' },
     { src: '/assets/gallery/bbs-chr/3.webp', alt: 'Audi RS4 Avant üzerinde BBS CH-R jant', label: 'Audi RS4 Avant', tag: 'BBS CH-R' },
   ],
+  'bbs-lm': [
+    { src: '/assets/gallery/bbs-lm/1.webp', alt: 'Honda Accord üzerinde BBS LM 2-Piece jant', label: 'Honda Accord', tag: 'BBS LM' },
+    { src: '/assets/gallery/bbs-lm/2.webp', alt: 'BMW M3 F80 üzerinde BBS LM 2-Piece jant', label: 'BMW M3 (F80)', tag: 'BBS LM' },
+    { src: '/assets/gallery/bbs-lm/3.webp', alt: 'Audi A3 Sedan üzerinde BBS LM 2-Piece jant', label: 'Audi A3 Sedan (8V)', tag: 'BBS LM' },
+  ],
+  'bbs-sr': [
+    { src: '/assets/gallery/bbs-sr/1.webp', alt: 'Mercedes-Benz A-Serisi W177 üzerinde BBS SR jant', label: 'Mercedes A-Serisi (W177)', tag: 'BBS SR' },
+    { src: '/assets/gallery/bbs-sr/2.webp', alt: 'BMW 1 Serisi F20 üzerinde BBS SR jant', label: 'BMW 1 Serisi (F20)', tag: 'BBS SR' },
+    { src: '/assets/gallery/bbs-sr/3.webp', alt: 'Skoda Fabia üzerinde BBS SR jant', label: 'Skoda Fabia', tag: 'BBS SR' },
+  ],
+  'bbs-xr': [
+    { src: '/assets/gallery/bbs-xr/1.webp', alt: 'BMW 5 Serisi F10 üzerinde BBS XR jant', label: 'BMW 5 Serisi (F10)', tag: 'BBS XR' },
+    { src: '/assets/gallery/bbs-xr/2.webp', alt: 'Volkswagen Golf 7 R üzerinde BBS XR jant', label: 'VW Golf 7 R', tag: 'BBS XR' },
+    { src: '/assets/gallery/bbs-xr/3.webp', alt: 'Volkswagen Golf 7.5 üzerinde BBS XR jant', label: 'VW Golf 7.5', tag: 'BBS XR' },
+  ],
 };
 
 // ---------------------------------------------------------------- 4) 28 PRODUCT DETAIL PAGES
@@ -1072,7 +1087,7 @@ for (const w of WHEELS) {
 
   const vgalItems = VEHICLE_GALLERY[w.id];
   const vehicleGalleryHtml = vgalItems && vgalItems.length
-    ? `<section class='acg-vgal' aria-labelledby='s-vgal'><div class='acg-vgal-head'><span class='acg-card-sub'>Araç Üzerinde Görünüm</span><h2 class='acg-card-h2' id='s-vgal'>${esc(w.brandName)} ${esc(w.model.replace(/\s+(Forged|FlowForm|Motorsport)$/i, ''))} Araç Uygulamaları</h2></div><div class='acg-vgal-grid'>` +
+    ? `<section class='acg-vgal' aria-labelledby='s-vgal'><div class='acg-vgal-head'><span class='acg-card-sub'>Araç Üzerinde Görünüm</span><h2 class='acg-card-h2' id='s-vgal'>${esc(w.brandName)} ${esc(w.model.replace(/\s+(Forged|FlowForm|Motorsport|Series|Design)$/i, ''))} Araç Uygulamaları</h2></div><div class='acg-vgal-grid'>` +
       vgalItems.map((it) => `<figure class='acg-vgal-card'><div class='acg-vgal-media'><img src='${it.src}' width='1200' height='750' alt='${esc(it.alt)}' loading='lazy' decoding='async'></div><figcaption>${esc(it.label)}<span>${esc(it.tag)}</span></figcaption></figure>`).join('') +
       `</div></section>`
     : '';
