@@ -14,7 +14,7 @@ const ROOT = path.resolve(__dirname, '..');
 const PUB = path.join(ROOT, 'public');
 const CONTENT_HTML = 'D:\\Works\\JANTEEZ\\Content Sprints\\Tum-Icerikler.html';
 const SITE = 'https://www.janteez.com';
-const VER = '20261220_60';
+const VER = '20261220_65';
 const TODAY = '2026-12-27';
 
 // Compile modular minified CSS bundles before generating pages
@@ -411,6 +411,21 @@ const NAV_PROD_CATS = [
   ['/kategori/dokum-jantlar/', 'Döküm Jantlar'],
   ['/kategori/tum-jantlar/', 'Tüm Jantlar'],
 ];
+const NAV_CAR_BRANDS = [
+  ['/araca-gore/bmw/', 'BMW'],
+  ['/araca-gore/mercedes/', 'Mercedes'],
+  ['/araca-gore/audi/', 'Audi'],
+  ['/araca-gore/volkswagen-golf/', 'Volkswagen'],
+  ['/araca-gore/cupra-formentor/', 'Cupra'],
+  ['/araca-gore/?marka=Seat', 'Seat'],
+  ['/araca-gore/?marka=Porsche', 'Porsche'],
+  ['/araca-gore/?marka=Ferrari', 'Ferrari'],
+  ['/araca-gore/honda-civic/', 'Honda'],
+  ['/araca-gore/?marka=Renault', 'Renault'],
+  ['/araca-gore/?marka=Fiat', 'Fiat'],
+  ['/araca-gore/?marka=Citroen', 'Citroen'],
+  ['/araca-gore/tesla-model-y/', 'Tesla'],
+];
 const NAV_DIA_CATS = [
   ['/kategori/15-inc-jantlar/', '15"'],
   ['/kategori/16-inc-jantlar/', '16"'],
@@ -418,6 +433,7 @@ const NAV_DIA_CATS = [
   ['/kategori/18-inc-jantlar/', '18"'],
   ['/kategori/19-inc-jantlar/', '19"'],
   ['/kategori/20-inc-jantlar/', '20"'],
+  ['/kategori/21-inc-jantlar/', '21"'],
 ];
 const NAV_PCD_CATS = [
   ['/kategori/5x112-jantlar/', '5x112'],
@@ -437,13 +453,23 @@ function headerHtml(curNav) {
   const isContact = curNav === '/iletisim/';
 
   const catSubProd = NAV_PROD_CATS.map(([u, l]) => `<li><a href='${u}'${curNav === u ? " aria-current='page'" : ''}>${l}</a></li>`).join('');
-  const catSubSpec = NAV_DIA_CATS.map(([u, l]) => `<li><a href='${u}'${curNav === u ? " aria-current='page'" : ''}>${l} Jantlar</a></li>`).join('');
+const DIA_SVGS = {
+  '15"': `<svg class='nav-dia-ico' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9.5'/><circle cx='12' cy='12' r='3'/><path d='M12 2.5v6.5M21 9.1l-6.2 2M17.6 19.7l-3.8-5.3M6.4 19.7l3.8-5.3M3 9.1l6.2 2'/></svg>`,
+  '16"': `<svg class='nav-dia-ico' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9.5'/><circle cx='12' cy='12' r='2.8'/><path d='M12 2.5v6.7M20.2 7.25l-5.8 3.35M20.2 16.75l-5.8-3.35M12 21.5v-6.7M3.8 16.75l5.8-3.35M3.8 7.25l5.8 3.35'/></svg>`,
+  '17"': `<svg class='nav-dia-ico' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9.5'/><circle cx='12' cy='12' r='2.6'/><path d='M10.4 2.6l1.6 6.8 1.6-6.8M20.4 7.7l-5.9 3.6 6.9.4M18.6 18.8l-4.9-5-.7 7.1M5.4 18.8l4.9-5 .7 7.1M3.6 7.7l5.9 3.6-6.9.4'/></svg>`,
+  '18"': `<svg class='nav-dia-ico' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9.5'/><circle cx='12' cy='12' r='2.6'/><path d='M12 2.5v6.9M17.6 4.3l-4.1 5.6M21 9.1l-6.6 2.1M21 14.9l-6.6-2.1M17.6 19.7l-4.1-5.6M12 21.5v-6.9M6.4 19.7l4.1-5.6M3 14.9l6.6-2.1M3 9.1l6.6 2.1M6.4 4.3l4.1 5.6'/></svg>`,
+  '19"': `<svg class='nav-dia-ico' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9.5'/><circle cx='12' cy='12' r='2.4'/><path d='M10.1 2.7l1.2 7.1M13.9 2.7l-1.2 7.1M20.3 7.6l-6.2 3.4M21.4 11.4l-7 .4M18.6 18.8l-5.3-4.6M15.4 20.9l-2.6-6.5M5.4 18.8l5.3-4.6M8.6 20.9l2.6-6.5M3.7 7.6l6.2 3.4M2.6 11.4l7 .4'/></svg>`,
+  '20"': `<svg class='nav-dia-ico' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9.5'/><circle cx='12' cy='12' r='7.4'/><circle cx='12' cy='12' r='2.5'/><path d='M12 2.5v7M16.8 3.8l-3.5 6M20.2 7.2l-6 3.5M21.5 12h-7M20.2 16.8l-6-3.5M16.8 20.2l-3.5-6M12 21.5v-7M7.2 20.2l3.5-6M3.8 16.8l6-3.5M2.5 12h7M3.8 7.2l6 3.5M7.2 3.8l3.5 6'/></svg>`,
+  '21"': `<svg class='nav-dia-ico' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9.5'/><circle cx='12' cy='12' r='2.6'/><path d='M12 2.5q2 3.2 0 6.9M19.4 6.1q-.6 3.7-4.9 4.7M21.3 14.1q-3.2 2-6.8-.5M16.1 20.6q-3.4-1.4-2.8-6.1M7.9 20.6q-.5-3.7 3.3-6.1M2.7 14.1q2.5-2.8 6.8-.5M4.6 6.1q3.6-.5 4.9 4.7'/></svg>`,
+};
+const catSubSpec = NAV_DIA_CATS.map(([u, l]) => `<li><a href='${u}'${curNav === u ? " aria-current='page'" : ''}><span>${l} Jantlar</span>${DIA_SVGS[l] || ''}</a></li>`).join('');
   const brandSub = BRANDS.map((b) => {
     const u = `/marka/${b.slug}-jant/`;
     const lf = b.lightLogo ? `assets/brands/${b.slug}-light.webp` : `assets/brands/${b.slug}.webp`;
     return `<li><a href='${u}'${curNav === u ? " aria-current='page'" : ''} aria-label='${esc(b.name)} Jantlar'>${imgTag(lf, b.name, 'lazy')}</a></li>`;
   }).join('');
 
+  const carBrandSub = NAV_CAR_BRANDS.map(([u, l]) => `<li><a href='${u}'${curNav === u ? " aria-current='page'" : ''}>${esc(l)}</a></li>`).join('');
   return `<header class='main-header'><div class='container header-container'>` +
     `<a href='/' class='brand-logo-area'><img src='/assets/logo/janteez-logo-h80.webp' width='290' height='80' alt='JANTEEZ' class='site-logo'></a>` +
     `<nav class='site-nav' id='siteNav' aria-label='Ana menü'>` +
@@ -454,7 +480,8 @@ function headerHtml(curNav) {
       `</div></div>` +
     `<div class='nav-dd'><a href='/marka/' class='site-nav-link nav-dd-trigger'${isBrand ? " aria-current='true'" : ''} aria-haspopup='true' aria-expanded='false'>Markalar${ICO.caret}</a>` +
       `<ul class='nav-dd-menu nav-dd-grid nav-dd-brands' aria-label='Jant markaları'>${brandSub}</ul></div>` +
-    `<a href='/araca-gore/' class='site-nav-link'${isFit ? " aria-current='page'" : ''}>Araca Göre</a>` +
+    `<div class='nav-dd'><a href='/araca-gore/' class='site-nav-link nav-dd-trigger'${isFit ? " aria-current='true'" : ''} aria-haspopup='true' aria-expanded='false'>Araca Göre${ICO.caret}</a>` +
+      `<div class='nav-dd-menu nav-dd-cars' aria-label='Araç markaları'><span class='nav-dd-col-title'>Araç Markası Seçin</span><ul class='nav-dd-cars-grid'>${carBrandSub}</ul><a href='/araca-gore/' class='nav-dd-cars-all'>Tüm Araçları Gör →</a></div></div>` +
     `<a href='/rehber/' class='site-nav-link'${isGuide ? " aria-current='page'" : ''}>Rehber</a>` +
     `<a href='/hakkimizda/' class='site-nav-link'${isAbout ? " aria-current='page'" : ''}>Hakkımızda</a>` +
     `</nav>` +
@@ -767,12 +794,13 @@ function pcdSet(ws) {
     </div>
     <div class='cat-pill-row'>
       <a href='/kategori/tum-jantlar/' class='cat-pill dark'>Tüm Jantlar</a>
-      <a href='/kategori/15-inc-jantlar/' class='cat-pill'>15"</a>
-      <a href='/kategori/16-inc-jantlar/' class='cat-pill'>16"</a>
-      <a href='/kategori/17-inc-jantlar/' class='cat-pill'>17"</a>
-      <a href='/kategori/18-inc-jantlar/' class='cat-pill'>18"</a>
-      <a href='/kategori/19-inc-jantlar/' class='cat-pill'>19"</a>
-      <a href='/kategori/20-inc-jantlar/' class='cat-pill'>20"</a>
+      <a href='/kategori/15-inc-jantlar/' class='cat-pill'>15"<svg class='dia-wheel-ico' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9.5'/><circle cx='12' cy='12' r='3'/><path d='M12 2.5v6.5M21 9.1l-6.2 2M17.6 19.7l-3.8-5.3M6.4 19.7l3.8-5.3M3 9.1l6.2 2'/></svg></a>
+      <a href='/kategori/16-inc-jantlar/' class='cat-pill'>16"<svg class='dia-wheel-ico' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9.5'/><circle cx='12' cy='12' r='2.8'/><path d='M12 2.5v6.7M20.2 7.25l-5.8 3.35M20.2 16.75l-5.8-3.35M12 21.5v-6.7M3.8 16.75l5.8-3.35M3.8 7.25l5.8 3.35'/></svg></a>
+      <a href='/kategori/17-inc-jantlar/' class='cat-pill'>17"<svg class='dia-wheel-ico' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9.5'/><circle cx='12' cy='12' r='2.6'/><path d='M10.4 2.6l1.6 6.8 1.6-6.8M20.4 7.7l-5.9 3.6 6.9.4M18.6 18.8l-4.9-5-.7 7.1M5.4 18.8l4.9-5 .7 7.1M3.6 7.7l5.9 3.6-6.9.4'/></svg></a>
+      <a href='/kategori/18-inc-jantlar/' class='cat-pill'>18"<svg class='dia-wheel-ico' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9.5'/><circle cx='12' cy='12' r='2.6'/><path d='M12 2.5v6.9M17.6 4.3l-4.1 5.6M21 9.1l-6.6 2.1M21 14.9l-6.6-2.1M17.6 19.7l-4.1-5.6M12 21.5v-6.9M6.4 19.7l4.1-5.6M3 14.9l6.6-2.1M3 9.1l6.6 2.1M6.4 4.3l4.1 5.6'/></svg></a>
+      <a href='/kategori/19-inc-jantlar/' class='cat-pill'>19"<svg class='dia-wheel-ico' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9.5'/><circle cx='12' cy='12' r='2.4'/><path d='M10.1 2.7l1.2 7.1M13.9 2.7l-1.2 7.1M20.3 7.6l-6.2 3.4M21.4 11.4l-7 .4M18.6 18.8l-5.3-4.6M15.4 20.9l-2.6-6.5M5.4 18.8l5.3-4.6M8.6 20.9l2.6-6.5M3.7 7.6l6.2 3.4M2.6 11.4l7 .4'/></svg></a>
+      <a href='/kategori/20-inc-jantlar/' class='cat-pill'>20"<svg class='dia-wheel-ico' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9.5'/><circle cx='12' cy='12' r='7.4'/><circle cx='12' cy='12' r='2.5'/><path d='M12 2.5v7M16.8 3.8l-3.5 6M20.2 7.2l-6 3.5M21.5 12h-7M20.2 16.8l-6-3.5M16.8 20.2l-3.5-6M12 21.5v-7M7.2 20.2l3.5-6M3.8 16.8l6-3.5M2.5 12h7M3.8 7.2l6 3.5M7.2 3.8l3.5 6'/></svg></a>
+      <a href='/kategori/21-inc-jantlar/' class='cat-pill'>21"<svg class='dia-wheel-ico' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9.5'/><circle cx='12' cy='12' r='2.6'/><path d='M12 2.5q2 3.2 0 6.9M19.4 6.1q-.6 3.7-4.9 4.7M21.3 14.1q-3.2 2-6.8-.5M16.1 20.6q-3.4-1.4-2.8-6.1M7.9 20.6q-.5-3.7 3.3-6.1M2.7 14.1q2.5-2.8 6.8-.5M4.6 6.1q3.6-.5 4.9 4.7'/></svg></a>
     </div>
     ${wheelGrid(featuredWheels, 4)}
     <div class='btn-center-wrap'><a href='/marka/' class='btn-volt'>Tüm Markaları ve Jantları Gör</a></div>
@@ -862,6 +890,17 @@ makeDiameterArticle(
 <p>Bozuk şehir yollarında yanak kalınlığını korumak istiyorsanız 17 inç güçlü bir dengedir. Daha keskin görsel duruş ve daha büyük fren boşluğu öncelikliyse <a href="#d18">18 inç jant modellerini</a> karşılaştırın.</p>`
 );
 
+makeDiameterArticle(
+  21,
+  '21 İnç Jant Modelleri: Premium Sedan, Coupe ve SUV',
+  '21 inç premium ve dövme jant modellerini BBS, HRE ve Vossen seçenekleriyle karşılaştırın. Büyük gövdeli sedan, coupe ve SUV uyumu hakkında bilgi alın.',
+  '21 inç, büyük gövdeli performans sedan, coupe ve üst sınıf SUV modellerinde maksimum çamurluk doluluğu ve büyük fren kaliperi boşluğu sunan özel sipariş ölçüsüdür.',
+  `<h2>21 inç hangi araçlarda tercih edilir?</h2>
+<p>21 inç jantlar; BMW X5/X6/7 Serisi, Mercedes GLE/S Serisi, Audi Q8/RS6, Porsche Cayenne/Taycan/Panamera ve Tesla Model Y Performance gibi yüksek aks yüküne sahip büyük gövdeli araçlarda özel sipariş olarak tercih edilir.</p>
+<h2>21 inçte nelere dikkat edilmelidir?</h2>
+<p>Bu çapta lastik yanağı inceldiği için yüksek darbe dayanımı ve doğru yük kapasitesi kritik önem taşır. Dövme (forged) ve flow forming üretim sınıfları, ağırlık artırmadan yüksek dayanım sağlar. Öncesinde kasa kodu, fren paketi ve çamurluk boşluğu mutlaka doğrulanmalıdır.</p>`
+);
+
 const CAT_CONFIGS = [
   { artId: 'cats', mode: 'hub' },
   { artId: 'all', mode: 'all', js: ['catalog'] },
@@ -874,6 +913,7 @@ const CAT_CONFIGS = [
   { artId: 'd18', mode: 'spec' },
   { artId: 'd19', mode: 'spec' },
   { artId: 'd20', mode: 'spec' },
+  { artId: 'd21', mode: 'spec' },
   { artId: 'p112', mode: 'spec' },
   { artId: 'p114', mode: 'spec' },
   { artId: 'p120', mode: 'spec' },

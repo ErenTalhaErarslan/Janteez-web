@@ -30,7 +30,8 @@ function closeMobileMenu() {
 }
 
 if (btn && nav) {
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
     setMenuOpen(!nav.classList.contains('open'));
   });
 
@@ -41,9 +42,11 @@ if (btn && nav) {
   });
 
   document.addEventListener('click', (e) => {
-    if (mobMQ.matches && nav.classList.contains('open') && header && !header.contains(e.target)) {
-      closeMobileMenu();
-    }
+    if (!mobMQ.matches || !nav.classList.contains('open') || !header) return;
+    const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+    if (path.includes(header) || path.includes(btn)) return;
+    if (e.target && e.target.isConnected && header.contains(e.target)) return;
+    closeMobileMenu();
   });
 
   document.addEventListener('keydown', (e) => {
