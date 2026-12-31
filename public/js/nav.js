@@ -96,3 +96,30 @@ dropdowns.forEach((dd) => {
     }
   });
 });
+
+// Kaydırma sırasında hover hit-test ve repaint takılmalarını önle
+{
+  const rootEl = document.documentElement;
+  let scrollTimer = 0;
+  let scrolling = false;
+  const clearScroll = () => {
+    if (scrollTimer) {
+      clearTimeout(scrollTimer);
+      scrollTimer = 0;
+    }
+    if (scrolling) {
+      scrolling = false;
+      rootEl.classList.remove('is-scrolling');
+    }
+  };
+  addEventListener('scroll', () => {
+    if (!scrolling) {
+      scrolling = true;
+      rootEl.classList.add('is-scrolling');
+    }
+    if (scrollTimer) clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(clearScroll, 100);
+  }, { passive: true });
+  addEventListener('pointerdown', clearScroll, { passive: true });
+  addEventListener('touchstart', clearScroll, { passive: true });
+}
