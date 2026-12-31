@@ -4,6 +4,37 @@ const nav = document.getElementById('siteNav');
 const header = document.querySelector('.main-header');
 const dropdowns = [...document.querySelectorAll('.nav-dd')];
 const mobMQ = window.matchMedia('(max-width: 860px)');
+const searchRoot = document.getElementById('headerSearch');
+const searchToggle = document.getElementById('headerSearchToggle');
+const searchBox = document.getElementById('headerSearchBox');
+const searchInput = document.getElementById('headerSearchInput');
+const searchClear = document.getElementById('headerSearchClear');
+const searchResults = document.getElementById('headerSearchResults');
+
+let searchModulePromise = null;
+function bootHeaderSearch() {
+  if (!searchRoot || !searchInput || !searchResults) return;
+  if (!searchModulePromise) {
+    searchModulePromise = import('./search.js?v=20261220_69').then((m) => {
+      m.initHeaderSearch({
+        root: searchRoot,
+        toggle: searchToggle,
+        box: searchBox,
+        input: searchInput,
+        clearBtn: searchClear,
+        results: searchResults,
+      });
+    });
+  }
+}
+
+function closeHeaderSearch() {
+  if (!searchRoot) return;
+  searchRoot.classList.remove('is-open');
+  if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false');
+  if (searchResults) searchResults.hidden = true;
+  if (searchInput) searchInput.setAttribute('aria-expanded', 'false');
+}
 
 const ICO_MENU = "<svg class='j-icon' viewBox='0 0 24 24' aria-hidden='true'><line x1='3' y1='6' x2='21' y2='6'/><line x1='3' y1='12' x2='21' y2='12'/><line x1='3' y1='18' x2='21' y2='18'/></svg>";
 const ICO_CLOSE = "<svg class='j-icon' viewBox='0 0 24 24' aria-hidden='true'><line x1='18' y1='6' x2='6' y2='18'/><line x1='6' y1='6' x2='18' y2='18'/></svg>";
@@ -18,6 +49,7 @@ function resetAccordions() {
 
 function setMenuOpen(open) {
   if (!btn || !nav) return;
+  if (open) closeHeaderSearch();
   nav.classList.toggle('open', open);
   btn.setAttribute('aria-expanded', String(open));
   btn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
@@ -27,6 +59,34 @@ function setMenuOpen(open) {
 
 function closeMobileMenu() {
   setMenuOpen(false);
+}
+
+if (searchRoot && searchInput) {
+  searchInput.addEventListener('focus', bootHeaderSearch, { once: true });
+  searchInput.addEventListener('input', bootHeaderSearch, { once: true });
+  if (searchToggle) {
+    searchToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      bootHeaderSearch();
+      const willOpen = !searchRoot.classList.contains('is-open');
+      if (willOpen && nav && nav.classList.contains('open')) closeMobileMenu();
+      searchRoot.classList.toggle('is-open', willOpen);
+      searchToggle.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) {
+        setTimeout(() => searchInput.focus(), 0);
+      } else {
+        if (searchResults) searchResults.hidden = true;
+        searchInput.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  document.addEventListener('click', (e) => {
+    if (!searchRoot.classList.contains('is-open') && (!searchResults || searchResults.hidden)) return;
+    const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+    if (path.includes(searchRoot)) return;
+    if (e.target && e.target.isConnected && searchRoot.contains(e.target)) return;
+    closeHeaderSearch();
+  });
 }
 
 if (btn && nav) {
@@ -122,4 +182,29 @@ dropdowns.forEach((dd) => {
   }, { passive: true });
   addEventListener('pointerdown', clearScroll, { passive: true });
   addEventListener('touchstart', clearScroll, { passive: true });
+}
+
+// Katalog sidebar açılır-kapanır filtre grupları
+{
+  const accs = [...document.querySelectorAll('.sidebar-acc')];
+  if (accs.length) {
+    const params = new URLSearchParams(location.search);
+    const paramMap = { uretim: 'uretim', cap: 'cap', bijon: 'bijon' };
+    accs.forEach((acc) => {
+      const btnEl = acc.querySelector('.sidebar-acc-btn');
+      if (!btnEl) return;
+      const key = acc.dataset.acc;
+      const shouldOpen = acc.classList.contains('is-open')
+        || Boolean(acc.querySelector('[aria-current]'))
+        || Boolean(key && paramMap[key] && params.get(paramMap[key]));
+      if (shouldOpen) {
+        acc.classList.add('is-open');
+        btnEl.setAttribute('aria-expanded', 'true');
+      }
+      btnEl.addEventListener('click', () => {
+        const open = acc.classList.toggle('is-open');
+        btnEl.setAttribute('aria-expanded', String(open));
+      });
+    });
+  }
 }
