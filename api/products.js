@@ -25,7 +25,7 @@ module.exports = async function handler(req, res) {
     }
 
     if (req.method === 'POST') {
-      const body = req.body || {};
+      const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
 
       if (body.action === 'seed' && Array.isArray(body.products)) {
         const docs = body.products.map((p, idx) => ({
@@ -51,11 +51,11 @@ module.exports = async function handler(req, res) {
         updatedAt: new Date()
       };
       await col.updateOne({ id: doc.id }, { $set: doc }, { upsert: true });
-      return res.status(201).json({ product: stripMongoId(doc) });
+      return res.status(201).json({ product: stripMongoId(doc), savedToDb: true });
     }
 
     if (req.method === 'PUT') {
-      const body = req.body || {};
+      const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
       const id = body.id;
       if (!id) {
         return res.status(400).json({ error: 'Ürün id gerekli.' });
@@ -77,7 +77,8 @@ module.exports = async function handler(req, res) {
     }
 
     if (req.method === 'DELETE') {
-      const id = (req.query && req.query.id) || (req.body && req.body.id);
+      const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+      const id = (req.query && req.query.id) || (body && body.id);
       if (!id) {
         return res.status(400).json({ error: 'Ürün id gerekli.' });
       }

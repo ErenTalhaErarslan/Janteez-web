@@ -398,6 +398,156 @@
       flex-wrap: wrap;
     }
 
+    /* Image Upload Dropzone */
+    .admin-upload-box {
+      border: 1.5px dashed #334155;
+      border-radius: 8px;
+      background: #0B0F15;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .admin-upload-box:hover,
+    .admin-upload-box.dragover {
+      border-color: var(--primary-accent);
+      background: rgba(140, 179, 29, 0.06);
+    }
+
+    .admin-upload-box.error {
+      border-color: #EF4444;
+      background: rgba(239, 68, 68, 0.06);
+    }
+
+    .admin-upload-hint {
+      font-size: 0.8rem;
+      color: #94A3B8;
+    }
+
+    .admin-upload-status {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #94A3B8;
+      min-height: 18px;
+    }
+
+    .admin-upload-status.success {
+      color: #4ADE80;
+    }
+
+    .admin-upload-status.error {
+      color: #F87171;
+    }
+
+    .admin-upload-previews {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .admin-upload-thumb {
+      position: relative;
+      width: 96px;
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .admin-upload-thumb img {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      background: #FFFFFF;
+      border-radius: 5px;
+      padding: 3px;
+    }
+
+    .admin-cover-badge {
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ADE80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .admin-cover-btn {
+      background: #1E293B;
+      color: #CBD5E1;
+      border: 1px solid #334155;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .admin-cover-btn:hover {
+      border-color: var(--primary-accent);
+      color: #FFFFFF;
+    }
+
+    .admin-thumb-remove {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid #334155;
+      background: #EF4444;
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 2500;
+      background: #111827;
+      color: #D9F99D;
+      border: 1px solid rgba(140, 179, 29, 0.55);
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .admin-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .admin-toast.error {
+      color: #FCA5A5;
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+
     @media (max-width: 900px) {
       .admin-stats-grid {
         grid-template-columns: 1fr 1fr;
@@ -460,7 +610,7 @@
           <button type="button" class="btn-admin-secondary" id="btnResetCatalog">
             <svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Varsayılana Sıfırla
           </button>
-          <a href="/anasayfa/" class="btn-admin-secondary" target="_blank">
+          <a href="/" class="btn-admin-secondary" target="_blank">
             <svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Siteyi Gör
           </a>
           <button type="button" class="btn-admin-danger" id="btnAdminLogout">
@@ -598,8 +748,16 @@
         </div>
 
         <div class="admin-field">
-          <label for="fImages">Görsel Yolları / URL'leri (Her satıra 1 görsel) *</label>
-          <textarea id="fImages" class="admin-textarea" rows="2" placeholder="assets/wheels-v2/arceo-roma/1.webp&#10;assets/wheels-v2/arceo-roma/2.webp" required></textarea>
+          <label>Jant Fotoğrafları *</label>
+          <input type="file" id="fImageFiles" accept="image/*" multiple style="display: none;">
+          <div class="admin-upload-box" id="imageUploadDropzone">
+            <button type="button" class="btn-admin-secondary" id="btnPickImages">
+              <svg class="j-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Dosya Seç
+            </button>
+            <span class="admin-upload-hint">PNG, JPG veya WebP — birden fazla fotoğraf seçebilir veya sürükleyip bırakabilirsiniz.</span>
+          </div>
+          <div id="imageUploadStatus" class="admin-upload-status"></div>
+          <div id="imagePreviewList" class="admin-upload-previews"></div>
         </div>
 
         <div class="admin-field">
@@ -678,8 +836,10 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=20261208_13"></script>
-  <script src="js/admin.js?v=20261208_2"></script>
+  <div id="adminToast" class="admin-toast" aria-live="polite"></div>
+
+  <script src="js/data.js?v=20261231_1"></script>
+  <script src="js/admin.js?v=20261231_1"></script>
 </body>
 </html>
 

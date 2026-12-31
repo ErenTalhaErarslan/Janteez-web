@@ -6,6 +6,144 @@
 const ADMIN_TOKEN_KEY = 'janteez_admin_token';
 
 let adminProducts = [];
+let currentModalImages = [];
+let isUploadingImages = false;
+let toastTimer = null;
+
+function showAdminToast(msg, isError = false) {
+  const el = document.getElementById('adminToast');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = `admin-toast show${isError ? ' error' : ''}`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.remove('show');
+  }, 3500);
+}
+
+function setUploadStatus(msg, type = '') {
+  const el = document.getElementById('imageUploadStatus');
+  if (!el) return;
+  el.textContent = msg || '';
+  el.className = `admin-upload-status${type ? ' ' + type : ''}`;
+}
+
+function compressImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Dosya okunamadı.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Geçersiz görsel dosyası.'));
+      img.onload = () => {
+        const maxDim = 1200;
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (w > maxDim || h > maxDim) {
+          const ratio = Math.min(maxDim / w, maxDim / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+
+        let contentType = 'image/webp';
+        let dataUrl = canvas.toDataURL('image/webp', 0.86);
+        if (!dataUrl.startsWith('data:image/webp')) {
+          contentType = 'image/jpeg';
+          dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+        }
+        const commaIdx = dataUrl.indexOf(',');
+        resolve({
+          contentType,
+          base64: commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : dataUrl
+        });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderModalImagePreviews() {
+  const listEl = document.getElementById('imagePreviewList');
+  if (!listEl) return;
+
+  if (currentModalImages.length === 0) {
+    listEl.innerHTML = '';
+    return;
+  }
+
+  listEl.innerHTML = currentModalImages.map((src, idx) => `
+    <div class="admin-upload-thumb">
+      <button type="button" class="admin-thumb-remove" title="Görseli kaldır" onclick="removeModalImage(${idx})">&times;</button>
+      <img src="${src}" alt="Jant görseli ${idx + 1}">
+      ${idx === 0
+        ? '<span class="admin-cover-badge">Kapak</span>'
+        : `<button type="button" class="admin-cover-btn" onclick="setCoverModalImage(${idx})">Kapak Yap</button>`}
+    </div>
+  `).join('');
+}
+
+window.removeModalImage = (idx) => {
+  currentModalImages.splice(idx, 1);
+  renderModalImagePreviews();
+};
+
+window.setCoverModalImage = (idx) => {
+  if (idx <= 0 || idx >= currentModalImages.length) return;
+  const [chosen] = currentModalImages.splice(idx, 1);
+  currentModalImages.unshift(chosen);
+  renderModalImagePreviews();
+};
+
+async function uploadSelectedFiles(fileList) {
+  const files = Array.from(fileList || []).filter(f => f && f.type && f.type.startsWith('image/'));
+  const fileInput = document.getElementById('fImageFiles');
+  const dropzone = document.getElementById('imageUploadDropzone');
+
+  if (files.length === 0) {
+    if (fileInput) fileInput.value = '';
+    setUploadStatus('Lütfen geçerli bir görsel dosyası seçin (PNG, JPG veya WebP).', 'error');
+    return;
+  }
+
+  if (dropzone) dropzone.classList.remove('error');
+  isUploadingImages = true;
+  let uploadedCount = 0;
+
+  try {
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      setUploadStatus(`${i + 1}/${files.length} fotoğraf optimize edilip yükleniyor...`);
+      const { contentType, base64 } = await compressImageFile(file);
+      const res = await apiRequest('/api/images', {
+        method: 'POST',
+        body: JSON.stringify({
+          filename: file.name,
+          contentType,
+          data: base64
+        })
+      });
+      if (res && res.url) {
+        currentModalImages.push(res.url);
+        uploadedCount++;
+        renderModalImagePreviews();
+      }
+    }
+    setUploadStatus(`${uploadedCount} fotoğraf veritabanına yüklendi.`, 'success');
+    showAdminToast(`${uploadedCount} fotoğraf yüklendi.`);
+  } catch (err) {
+    setUploadStatus('Fotoğraf yüklenemedi: ' + err.message, 'error');
+    showAdminToast('Fotoğraf yüklenemedi: ' + err.message, true);
+  } finally {
+    isUploadingImages = false;
+    if (fileInput) fileInput.value = '';
+  }
+}
 
 function getAdminToken() {
   return sessionStorage.getItem(ADMIN_TOKEN_KEY) || '';
@@ -134,6 +272,39 @@ async function initDashboard() {
   document.getElementById('btnResetCatalog').addEventListener('click', handleResetCatalog);
   document.getElementById('btnExportDataJs').addEventListener('click', handleExportDataJs);
   document.getElementById('adminProductForm').addEventListener('submit', handleSaveProductForm);
+
+  // Fotoğraf yükleme (Dosya Seç + sürükle-bırak)
+  const btnPickImages = document.getElementById('btnPickImages');
+  const fileInput = document.getElementById('fImageFiles');
+  const dropzone = document.getElementById('imageUploadDropzone');
+
+  if (btnPickImages && fileInput) {
+    btnPickImages.addEventListener('click', () => {
+      if (!isUploadingImages) fileInput.click();
+    });
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        uploadSelectedFiles(e.target.files);
+      }
+    });
+  }
+
+  if (dropzone) {
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('dragover');
+    });
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (!isUploadingImages && e.dataTransfer && e.dataTransfer.files.length > 0) {
+        uploadSelectedFiles(e.dataTransfer.files);
+      }
+    });
+  }
 
   // Marka veya model yazıldıkça yeni ürün için URL otomatik önerilsin
   const fBrand = document.getElementById('fBrand');
@@ -329,6 +500,10 @@ window.openProductModal = (id) => {
   const form = document.getElementById('adminProductForm');
   form.reset();
 
+  const dropzone = document.getElementById('imageUploadDropzone');
+  if (dropzone) dropzone.classList.remove('error');
+  setUploadStatus('');
+
   if (id) {
     const p = adminProducts.find(x => x.id === id);
     if (!p) return;
@@ -343,7 +518,7 @@ window.openProductModal = (id) => {
     document.getElementById('fUrl').value = p.url || '';
     document.getElementById('fBadge').value = p.badge || '';
     document.getElementById('fRating').value = p.rating || 4.8;
-    document.getElementById('fImages').value = (p.images && p.images.length ? p.images : [p.image]).join('\n');
+    currentModalImages = p.images && p.images.length ? [...p.images] : (p.image ? [p.image] : []);
     document.getElementById('fDescription').value = p.description || '';
     document.getElementById('fMarketTitle').value = p.marketPowerTitle || '';
     document.getElementById('fMarketDesc').value = p.marketPowerDesc || '';
@@ -363,8 +538,10 @@ window.openProductModal = (id) => {
     document.getElementById('fStockStatus').value = 'instock';
     document.getElementById('fStockCount').value = 8;
     document.getElementById('fRating').value = 4.9;
+    currentModalImages = [];
   }
 
+  renderModalImagePreviews();
   modal.classList.add('open');
 };
 
@@ -374,6 +551,26 @@ function closeProductModal() {
 
 async function handleSaveProductForm(e) {
   e.preventDefault();
+
+  if (isUploadingImages) {
+    alert('Fotoğraflar yükleniyor, lütfen birkaç saniye bekleyin.');
+    return;
+  }
+
+  if (currentModalImages.length === 0) {
+    const dropzone = document.getElementById('imageUploadDropzone');
+    if (dropzone) dropzone.classList.add('error');
+    setUploadStatus('Lütfen "Dosya Seç" butonuyla en az 1 jant fotoğrafı yükleyin.', 'error');
+    return;
+  }
+
+  const submitBtn = e.target.querySelector('button[type="submit"]');
+  const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Kaydediliyor...';
+  }
+
   const originalId = document.getElementById('editOriginalId').value;
   const brand = document.getElementById('fBrand').value.trim().toUpperCase();
   const name = document.getElementById('fName').value.trim();
@@ -386,10 +583,7 @@ async function handleSaveProductForm(e) {
   if (url && !url.startsWith('/')) url = '/' + url;
   if (url && !url.endsWith('/')) url = url + '/';
 
-  const images = document.getElementById('fImages').value
-    .split(/\r?\n/)
-    .map(s => s.trim())
-    .filter(Boolean);
+  const images = [...currentModalImages];
 
   const features = document.getElementById('fFeatures').value
     .split(/\r?\n/)
@@ -411,8 +605,8 @@ async function handleSaveProductForm(e) {
     badge: document.getElementById('fBadge').value.trim() || 'Yeni Sezon',
     marketPowerTitle: document.getElementById('fMarketTitle').value.trim(),
     marketPowerDesc: document.getElementById('fMarketDesc').value.trim(),
-    image: images[0] || 'assets/wheels-v2/arceo-roma/1.webp',
-    images: images.length ? images : ['assets/wheels-v2/arceo-roma/1.webp'],
+    image: images[0],
+    images,
     price,
     priceFormatted: formatPriceTR(price),
     stockStatus: stockCount === 0 ? 'outofstock' : stockStatus,
@@ -435,18 +629,22 @@ async function handleSaveProductForm(e) {
 
   try {
     if (originalId) {
-      await apiRequest('/api/products', {
+      const res = await apiRequest('/api/products', {
         method: 'PUT',
         body: JSON.stringify(productObj)
       });
+      const saved = (res && res.product) || productObj;
       const idx = adminProducts.findIndex(x => x.id === originalId);
-      if (idx !== -1) adminProducts[idx] = productObj;
+      if (idx !== -1) adminProducts[idx] = saved;
+      showAdminToast(`${saved.brand} ${saved.name} güncellendi.`);
     } else {
-      await apiRequest('/api/products', {
+      const res = await apiRequest('/api/products', {
         method: 'POST',
         body: JSON.stringify({ product: productObj })
       });
-      adminProducts.unshift(productObj);
+      const saved = (res && res.product) || productObj;
+      adminProducts.unshift(saved);
+      showAdminToast(`${saved.brand} ${saved.name} veritabanına eklendi.`);
     }
 
     syncLocalCache(adminProducts);
@@ -455,11 +653,16 @@ async function handleSaveProductForm(e) {
     closeProductModal();
   } catch (err) {
     alert('Ürün kaydedilemedi: ' + err.message);
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnHtml;
+    }
   }
 }
 
 async function handleResetCatalog() {
-  if (!confirm('Tüm değişiklikler silinip varsayılan 27 ürünlük kataloğa dönülecek. Onaylıyor musunuz?')) return;
+  if (!confirm(`Tüm değişiklikler silinip varsayılan ${DEFAULT_WHEEL_PRODUCTS.length} ürünlük kataloğa dönülecek. Onaylıyor musunuz?`)) return;
   try {
     const res = await apiRequest('/api/products', {
       method: 'POST',

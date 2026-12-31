@@ -29,7 +29,7 @@ try {
 } catch (err) {}
 
 const app = express();
-app.use(express.json({ limit: '5mb' }));
+app.use(express.json({ limit: '8mb' }));
 
 // Eski URL yönlendirmeleri (301)
 app.use((req, res, next) => {
@@ -43,8 +43,10 @@ app.use((req, res, next) => {
 // API / Backend rotaları (Admin paneli)
 const authHandler = require('./api/auth');
 const productsHandler = require('./api/products');
+const imagesHandler = require('./api/images');
 app.all('/api/auth', (req, res) => authHandler(req, res));
 app.all('/api/products', (req, res) => productsHandler(req, res));
+app.all('/api/images', (req, res) => imagesHandler(req, res));
 
 // Admin paneli rotası
 app.get(['/admin', '/admin/', '/admin.html'], (req, res) => {
