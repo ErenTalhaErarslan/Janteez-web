@@ -1,4 +1,6 @@
-// JANTEEZ nav.js - Mobil menü ve açılır üst menü etkileşimi
+// JANTEEZ nav.js - Mobil menü, canlı DB senkronizasyonu ve açılır üst menü etkileşimi
+import { bootDbSync } from './db-sync.js?v=20261231_2';
+
 const btn = document.getElementById('mobileMenuBtn');
 const nav = document.getElementById('siteNav');
 const header = document.querySelector('.main-header');
@@ -15,7 +17,7 @@ let searchModulePromise = null;
 function bootHeaderSearch() {
   if (!searchRoot || !searchInput || !searchResults) return;
   if (!searchModulePromise) {
-    searchModulePromise = import('./search.js?v=20261220_69').then((m) => {
+    searchModulePromise = import('./search.js?v=20261231_2').then((m) => {
       m.initHeaderSearch({
         root: searchRoot,
         toggle: searchToggle,
@@ -208,3 +210,5 @@ dropdowns.forEach((dd) => {
     });
   }
 }
+
+bootDbSync();

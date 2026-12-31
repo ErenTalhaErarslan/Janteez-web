@@ -93,9 +93,9 @@ const CUSTOM_FALLBACK_URLS = [
 let wheelsPromise = null;
 function loadWheels() {
   if (!wheelsPromise) {
-    wheelsPromise = fetch('/js/wheels-index.json?v=20261220_60')
-      .then((r) => (r.ok ? r.json() : []))
-      .catch(() => []);
+    wheelsPromise = fetch('/api/wheels-index', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('api fail'))))
+      .catch(() => fetch('/js/wheels-index.json?v=20261220_60').then((r) => (r.ok ? r.json() : [])).catch(() => []));
   }
   return wheelsPromise;
 }

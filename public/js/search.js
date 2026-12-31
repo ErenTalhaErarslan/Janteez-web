@@ -98,9 +98,9 @@ function escHtml(s) {
 let indexPromise = null;
 function loadSearchIndex() {
   if (!indexPromise) {
-    indexPromise = fetch('/js/wheels-index.json?v=20261220_69')
-      .then((r) => (r.ok ? r.json() : []))
-      .catch(() => [])
+    indexPromise = fetch('/api/wheels-index', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('api fail'))))
+      .catch(() => fetch('/js/wheels-index.json?v=20261220_69').then((r) => (r.ok ? r.json() : [])).catch(() => []))
       .then((wheels) => {
         const wheelItems = wheels.map((w) => ({
           type: w.badge || 'Jant',
@@ -111,7 +111,12 @@ function loadSearchIndex() {
           isWheel: true,
           kw: `${w.brand} ${w.tech} ${(w.pcds || []).join(' ')} ${w.dmin} ${w.dmax} inc`,
         }));
-        const all = [...wheelItems, ...STATIC_ITEMS].map((it) => ({
+        const staticItems = STATIC_ITEMS.map((it) =>
+          it.url === '/kategori/tum-jantlar/'
+            ? { ...it, sub: `Katalogdaki ${wheels.length} modeli filtreleyin` }
+            : it
+        );
+        const all = [...wheelItems, ...staticItems].map((it) => ({
           ...it,
           _title: normTr(it.title),
           _sub: normTr(it.sub),

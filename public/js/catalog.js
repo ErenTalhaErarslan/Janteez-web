@@ -2,12 +2,12 @@
 const layout = document.querySelector('.catalog-layout[data-catalog-mode]');
 const sidebar = layout?.querySelector('.catalog-sidebar');
 const grid = layout?.querySelector('.wheel-grid');
-const cards = grid ? [...grid.querySelectorAll('li[data-brand][data-tech]')] : [];
+let cards = grid ? [...grid.querySelectorAll('li[data-brand][data-tech]')] : [];
 
 if (layout && sidebar && cards.length) {
   const mode = layout.dataset.catalogMode; // 'all' | 'brand' | 'diameter'
   const pageBrand = layout.dataset.pageBrand || 'all';
-  const brandLinks = [...sidebar.querySelectorAll('[data-filter-brand]')];
+  let brandLinks = [...sidebar.querySelectorAll('[data-filter-brand]')];
   const techLinks = [...sidebar.querySelectorAll('[data-filter-tech]')];
   const diaLinks = (mode === 'all' || mode === 'brand')
     ? [...sidebar.querySelectorAll('.sidebar-pill-grid a[href*="-inc-jantlar/"]')]
@@ -223,7 +223,9 @@ if (layout && sidebar && cards.length) {
     });
   }
 
-  for (const a of brandLinks) {
+  function bindBrandLink(a) {
+    if (a.dataset.boundBrand === '1') return;
+    a.dataset.boundBrand = '1';
     a.addEventListener('click', (e) => {
       const b = a.dataset.filterBrand;
       if (mode === 'all') {
@@ -255,6 +257,34 @@ if (layout && sidebar && cards.length) {
       }
     });
   }
+
+  for (const a of brandLinks) {
+    bindBrandLink(a);
+  }
+
+  window.addEventListener('janteez:wheels-synced', () => {
+    cards = grid ? [...grid.querySelectorAll('li[data-brand][data-tech]')] : [];
+    cardPcds.clear();
+    for (const li of cards) {
+      const raw = li.dataset.pcd || li.querySelector('.wheel-card-specs')?.textContent || '';
+      const hits = raw.match(/\b[45]x\d+(?:\.\d+)?\b/g) || [];
+      cardPcds.set(li, new Set(hits));
+    }
+    brandLinks = [...sidebar.querySelectorAll('[data-filter-brand]')];
+    for (const a of brandLinks) {
+      const k = a.dataset.filterBrand;
+      if (k && k !== 'all') brandLabels[k] = a.textContent.replace(/\s+Jantlar$/i, '').trim();
+      bindBrandLink(a);
+    }
+    if (hero) {
+      for (const box of hero.querySelectorAll('.hero-metrics > div')) {
+        const dt = box.querySelector('dt');
+        const dd = box.querySelector('dd');
+        if (dt && dd) metricMap[dt.textContent.trim().toLowerCase()] = { dd, def: dd.textContent };
+      }
+    }
+    apply();
+  });
 
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {

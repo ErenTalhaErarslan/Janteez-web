@@ -1,5 +1,6 @@
 const { getDb } = require('./_lib/mongodb');
 const { verifyAdminToken } = require('./_lib/auth');
+const { normalizeWheel } = require('./_lib/wheel-helpers');
 
 const COLLECTION = 'products';
 
@@ -9,6 +10,20 @@ function stripMongoId(doc) {
   return rest;
 }
 
+function buildPersistedMeta(product) {
+  const n = normalizeWheel(product);
+  return {
+    tech: n.tech,
+    canonicalUrl: n.canonicalUrl,
+    brandSlug: n.brandSlug,
+    brandDisplay: n.brandDisplay,
+    dmin: n.dmin,
+    dmax: n.dmax,
+    kg: n.kg,
+    pcds: n.pcds
+  };
+}
+
 module.exports = async function handler(req, res) {
   try {
     const db = await getDb();
@@ -16,7 +31,8 @@ module.exports = async function handler(req, res) {
 
     if (req.method === 'GET') {
       const docs = await col.find({}).sort({ sortOrder: 1, _id: 1 }).toArray();
-      return res.status(200).json({ products: docs.map(stripMongoId) });
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).json({ products: docs.map((d) => normalizeWheel(stripMongoId(d))) });
     }
 
     const session = verifyAdminToken(req);
@@ -30,6 +46,7 @@ module.exports = async function handler(req, res) {
       if (body.action === 'seed' && Array.isArray(body.products)) {
         const docs = body.products.map((p, idx) => ({
           ...p,
+          ...buildPersistedMeta(p),
           sortOrder: idx,
           updatedAt: new Date()
         }));
@@ -37,7 +54,7 @@ module.exports = async function handler(req, res) {
         if (docs.length > 0) {
           await col.insertMany(docs);
         }
-        return res.status(200).json({ seeded: docs.length, products: docs.map(stripMongoId) });
+        return res.status(200).json({ seeded: docs.length, products: docs.map((d) => normalizeWheel(stripMongoId(d))) });
       }
 
       const product = body.product || body;
@@ -45,13 +62,15 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ error: 'Geçersiz ürün verisi.' });
       }
 
+      const meta = buildPersistedMeta(product);
       const doc = {
         ...product,
+        ...meta,
         sortOrder: typeof product.sortOrder === 'number' ? product.sortOrder : -Date.now(),
         updatedAt: new Date()
       };
       await col.updateOne({ id: doc.id }, { $set: doc }, { upsert: true });
-      return res.status(201).json({ product: stripMongoId(doc), savedToDb: true });
+      return res.status(201).json({ product: normalizeWheel(stripMongoId(doc)), savedToDb: true });
     }
 
     if (req.method === 'PUT') {
@@ -62,6 +81,9 @@ module.exports = async function handler(req, res) {
       }
 
       const { _id, ...updateFields } = body;
+      if (updateFields.name && updateFields.brand) {
+        Object.assign(updateFields, buildPersistedMeta(updateFields));
+      }
       updateFields.updatedAt = new Date();
 
       const result = await col.findOneAndUpdate(
@@ -73,7 +95,7 @@ module.exports = async function handler(req, res) {
       if (!result) {
         return res.status(404).json({ error: 'Ürün bulunamadı.' });
       }
-      return res.status(200).json({ product: stripMongoId(result) });
+      return res.status(200).json({ product: normalizeWheel(stripMongoId(result)) });
     }
 
     if (req.method === 'DELETE') {

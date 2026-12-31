@@ -704,12 +704,27 @@
             <input type="text" id="fName" class="admin-input" placeholder="Sevilla" required>
           </div>
           <div class="admin-field">
-            <label for="fCategory">Kategori *</label>
+            <label for="fTech">Üretim Teknolojisi *</label>
+            <select id="fTech" class="admin-select" required>
+              <option value="forged">Forged (Dövme)</option>
+              <option value="flow">Flow Forming</option>
+              <option value="cast">Döküm (Cast)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-form-grid-2">
+          <div class="admin-field">
+            <label for="fCategory">Sürüş Sınıfı *</label>
             <select id="fCategory" class="admin-select" required>
               <option value="performans">Performans</option>
               <option value="premium">Premium</option>
               <option value="konfor">Konfor</option>
             </select>
+          </div>
+          <div class="admin-field">
+            <label for="fUrl">Ürün Sayfa URL'i *</label>
+            <input type="text" id="fUrl" class="admin-input" placeholder="/kategori/flow-forming-jantlar/arceo/sevilla/" required>
           </div>
         </div>
 
@@ -732,11 +747,7 @@
           </div>
         </div>
 
-        <div class="admin-form-grid-3">
-          <div class="admin-field">
-            <label for="fUrl">Ürün Sayfa URL'i *</label>
-            <input type="text" id="fUrl" class="admin-input" placeholder="/urun/arceo/sevilla/" required>
-          </div>
+        <div class="admin-form-grid-2">
           <div class="admin-field">
             <label for="fBadge">Kısa Rozet</label>
             <input type="text" id="fBadge" class="admin-input" placeholder="Japon Grubu Favorisi">
@@ -838,8 +849,8 @@
 
   <div id="adminToast" class="admin-toast" aria-live="polite"></div>
 
-  <script src="js/data.js?v=20261231_1"></script>
-  <script src="js/admin.js?v=20261231_1"></script>
+  <script src="js/data.js?v=20261231_2"></script>
+  <script src="js/admin.js?v=20261231_2"></script>
 </body>
 </html>
 

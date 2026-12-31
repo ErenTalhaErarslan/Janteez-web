@@ -4,6 +4,11 @@
  */
 
 const ADMIN_TOKEN_KEY = 'janteez_admin_token';
+const TECH_SLUG_MAP = {
+  forged: 'forged-jantlar',
+  flow: 'flow-forming-jantlar',
+  cast: 'dokum-jantlar'
+};
 
 let adminProducts = [];
 let currentModalImages = [];
@@ -306,18 +311,21 @@ async function initDashboard() {
     });
   }
 
-  // Marka veya model yazıldıkça yeni ürün için URL otomatik önerilsin
+  // Marka, model veya üretim teknolojisi yazıldıkça yeni ürün için kanonik URL otomatik önerilsin
   const fBrand = document.getElementById('fBrand');
   const fName = document.getElementById('fName');
+  const fTech = document.getElementById('fTech');
   const fUrl = document.getElementById('fUrl');
   const autoSlugUrl = () => {
     if (document.getElementById('editOriginalId').value) return;
     const b = slugify(fBrand.value);
     const n = slugify(fName.value);
-    if (b && n) fUrl.value = `/urun/${b}/${n}/`;
+    const techSlug = TECH_SLUG_MAP[fTech ? fTech.value : 'cast'] || 'dokum-jantlar';
+    if (b && n) fUrl.value = `/kategori/${techSlug}/${b}/${n}/`;
   };
   fBrand.addEventListener('input', autoSlugUrl);
   fName.addEventListener('input', autoSlugUrl);
+  if (fTech) fTech.addEventListener('change', autoSlugUrl);
 
   updateStats();
   renderAdminTable();
@@ -382,7 +390,7 @@ function renderAdminTable() {
             <div>
               <div style="font-size: 0.72rem; color: var(--primary-accent); font-weight: 800;">${p.brand}</div>
               <div style="font-weight: 700; color: #FFFFFF;">${p.name}</div>
-              <div style="font-size: 0.72rem; color: #64748B;">${p.url || ''}</div>
+              <div style="font-size: 0.72rem;"><a href="${p.canonicalUrl || p.url || '#'}" target="_blank" style="color: #64748B; text-decoration: underline;">${p.canonicalUrl || p.url || ''}</a></div>
             </div>
           </div>
         </td>
@@ -511,11 +519,13 @@ window.openProductModal = (id) => {
     document.getElementById('editOriginalId').value = p.id;
     document.getElementById('fBrand').value = p.brand || '';
     document.getElementById('fName').value = p.name || '';
+    const fTechEl = document.getElementById('fTech');
+    if (fTechEl) fTechEl.value = p.tech || 'cast';
     document.getElementById('fCategory').value = p.category || 'performans';
     document.getElementById('fPrice').value = p.price || 0;
     document.getElementById('fStockStatus').value = p.stockStatus || 'instock';
     document.getElementById('fStockCount').value = typeof p.stockCount === 'number' ? p.stockCount : 8;
-    document.getElementById('fUrl').value = p.url || '';
+    document.getElementById('fUrl').value = p.canonicalUrl || p.url || '';
     document.getElementById('fBadge').value = p.badge || '';
     document.getElementById('fRating').value = p.rating || 4.8;
     currentModalImages = p.images && p.images.length ? [...p.images] : (p.image ? [p.image] : []);
@@ -535,6 +545,8 @@ window.openProductModal = (id) => {
   } else {
     titleEl.textContent = 'YENİ JANT EKLE';
     document.getElementById('editOriginalId').value = '';
+    const fTechEl = document.getElementById('fTech');
+    if (fTechEl) fTechEl.value = 'flow';
     document.getElementById('fStockStatus').value = 'instock';
     document.getElementById('fStockCount').value = 8;
     document.getElementById('fRating').value = 4.9;
@@ -574,6 +586,8 @@ async function handleSaveProductForm(e) {
   const originalId = document.getElementById('editOriginalId').value;
   const brand = document.getElementById('fBrand').value.trim().toUpperCase();
   const name = document.getElementById('fName').value.trim();
+  const tech = document.getElementById('fTech') ? document.getElementById('fTech').value : 'cast';
+  const techSlug = TECH_SLUG_MAP[tech] || 'dokum-jantlar';
   const category = document.getElementById('fCategory').value;
   const categoryMap = { performans: 'Performans', premium: 'Premium', konfor: 'Konfor' };
   const price = Math.max(0, Number(document.getElementById('fPrice').value) || 0);
@@ -582,6 +596,9 @@ async function handleSaveProductForm(e) {
   let url = document.getElementById('fUrl').value.trim();
   if (url && !url.startsWith('/')) url = '/' + url;
   if (url && !url.endsWith('/')) url = url + '/';
+  const canonicalUrl = url && url.startsWith('/kategori/')
+    ? url
+    : `/kategori/${techSlug}/${slugify(brand)}/${slugify(name)}/`;
 
   const images = [...currentModalImages];
 
@@ -597,7 +614,9 @@ async function handleSaveProductForm(e) {
 
   const productObj = {
     id: originalId || `${slugify(brand)}-${slugify(name)}-${Date.now().toString().slice(-4)}`,
-    url: url || `/urun/${slugify(brand)}/${slugify(name)}/`,
+    url: url || canonicalUrl,
+    canonicalUrl,
+    tech,
     name,
     brand,
     category,
