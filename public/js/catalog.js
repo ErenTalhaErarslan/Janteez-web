@@ -20,6 +20,14 @@ if (layout && sidebar && cards.length) {
       validDias.add(Number(m[1]));
     }
   }
+  const pcdLinks = [...sidebar.querySelectorAll('[data-filter-pcd]')];
+  const validPcds = new Set(pcdLinks.map((a) => a.dataset.filterPcd).filter(Boolean));
+  const cardPcds = new Map();
+  for (const li of cards) {
+    const raw = li.dataset.pcd || li.querySelector('.wheel-card-specs')?.textContent || '';
+    const hits = raw.match(/\b[45]x\d+(?:\.\d+)?\b/g) || [];
+    cardPcds.set(li, new Set(hits));
+  }
   const heading = document.getElementById('s-all') || document.getElementById('s-grid');
   const defaultHeading = heading ? heading.textContent : '';
   const hero = document.querySelector('.page-hero');
@@ -55,15 +63,18 @@ if (layout && sidebar && cards.length) {
   let activeBrand = (mode === 'all' || mode === 'diameter') ? (params.get('marka') || 'all') : pageBrand;
   let activeTech = params.get('uretim') || '';
   let activeDia = (mode === 'all' || mode === 'brand') ? (Number(params.get('cap')) || 0) : 0;
+  let activePcd = params.get('bijon') || '';
   if (activeBrand !== 'all' && !brandLabels[activeBrand]) activeBrand = (mode === 'all' || mode === 'diameter') ? 'all' : pageBrand;
   if (activeTech && !techLabels[activeTech]) activeTech = '';
   if (activeDia && !validDias.has(activeDia)) activeDia = 0;
+  if (activePcd && !validPcds.has(activePcd)) activePcd = '';
 
   function syncUrl() {
     const next = new URLSearchParams();
     if ((mode === 'all' || mode === 'diameter') && activeBrand !== 'all') next.set('marka', activeBrand);
     if (activeTech) next.set('uretim', activeTech);
     if ((mode === 'all' || mode === 'brand') && activeDia) next.set('cap', String(activeDia));
+    if (activePcd) next.set('bijon', activePcd);
     const q = next.toString();
     history.replaceState(null, '', q ? `${location.pathname}?${q}` : location.pathname);
   }
@@ -77,7 +88,8 @@ if (layout && sidebar && cards.length) {
       const liMin = Number(li.dataset.dmin);
       const liMax = Number(li.dataset.dmax);
       const okDia = !activeDia || (liMin <= activeDia && activeDia <= liMax);
-      const vis = okBrand && okTech && okDia;
+      const okPcd = !activePcd || (cardPcds.get(li)?.has(activePcd) ?? false);
+      const vis = okBrand && okTech && okDia && okPcd;
       li.hidden = !vis;
       if (vis) {
         shown++;
@@ -104,26 +116,32 @@ if (layout && sidebar && cards.length) {
       if (on) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
+    for (const a of pcdLinks) {
+      const on = a.dataset.filterPcd === activePcd;
+      if (on) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
 
-    const isDefault = (mode === 'all' && activeBrand === 'all' && !activeTech && !activeDia)
-      || (mode === 'brand' && !activeTech && !activeDia)
-      || (mode === 'diameter' && activeBrand === 'all');
+    const isDefault = (mode === 'all' && activeBrand === 'all' && !activeTech && !activeDia && !activePcd)
+      || (mode === 'brand' && !activeTech && !activeDia && !activePcd)
+      || (mode === 'diameter' && activeBrand === 'all' && !activePcd);
     const bName = activeBrand !== 'all' ? (brandLabels[activeBrand] || activeBrand) : '';
     const tName = activeTech ? techLabels[activeTech] : '';
     const dName = activeDia ? `${activeDia} İnç` : '';
-    const parts = [bName, tName, dName].filter(Boolean);
+    const pName = activePcd || '';
+    const parts = [bName, tName, dName, pName].filter(Boolean);
     const heroText = isDefault
       ? defaultH1
       : (mode === 'diameter'
-        ? `${bName} · ${defaultH1}`
-        : (parts.length > 1 ? parts.join(' · ') : (bName ? `${bName} Jantlar` : (tName || `${dName} Jantlar`))));
+        ? [bName, pName, defaultH1].filter(Boolean).join(' · ')
+        : (parts.length > 1 ? parts.join(' · ') : (bName ? `${bName} Jantlar` : (tName || (dName ? `${dName} Jantlar` : `${pName} Jantlar`)))));
 
     if (heading) {
       if (isDefault) heading.textContent = defaultHeading;
-      else if (mode === 'diameter') heading.textContent = `${bName} · ${defaultHeading}`;
+      else if (mode === 'diameter') heading.textContent = [bName, pName, defaultHeading].filter(Boolean).join(' · ');
       else if (parts.length > 1) heading.textContent = parts.join(' · ');
       else if (bName) heading.textContent = `Tüm ${bName} Jantlar`;
-      else heading.textContent = tName || `${dName} Jantlar`;
+      else heading.textContent = tName || (dName ? `${dName} Jantlar` : `${pName} Jantlar`);
     }
 
     if (heroH1) heroH1.textContent = heroText;
@@ -162,14 +180,10 @@ if (layout && sidebar && cards.length) {
           ico.innerHTML = '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8.5" y1="8.5" x2="13.5" y2="13.5"/><line x1="13.5" y1="8.5" x2="8.5" y2="13.5"/>';
           emptyBox.insertBefore(ico, msg);
         }
-        if (bName && tName && activeDia) {
-          msg.textContent = `${bName} · ${tName} · ${activeDia}" ölçüsünde model bulunamadı.`;
-        } else if (bName && activeDia) {
-          msg.textContent = `${bName} markasında ${activeDia}" ölçüsünde model bulunamadı.`;
-        } else if (tName && activeDia) {
-          msg.textContent = `${tName} sınıfında ${activeDia}" ölçüsünde model bulunamadı.`;
-        } else if (bName && tName) {
-          msg.textContent = `${bName} markasında ${tName} sınıfında model bulunamadı.`;
+        if (parts.length > 1) {
+          msg.textContent = `${parts.join(' · ')} filtresine uygun model bulunamadı.`;
+        } else if (activePcd) {
+          msg.textContent = `${activePcd} bijon aralığında model bulunamadı.`;
         } else if (activeDia) {
           msg.textContent = `${activeDia}" ölçüsünde model bulunamadı.`;
         } else {
@@ -177,6 +191,16 @@ if (layout && sidebar && cards.length) {
         }
       }
     }
+  }
+
+  for (const a of pcdLinks) {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const p = a.dataset.filterPcd;
+      activePcd = activePcd === p ? '' : p;
+      apply();
+      syncUrl();
+    });
   }
 
   for (const a of diaLinks) {
@@ -208,6 +232,7 @@ if (layout && sidebar && cards.length) {
           activeBrand = 'all';
           activeTech = '';
           activeDia = 0;
+          activePcd = '';
         } else {
           activeBrand = b;
         }
@@ -219,12 +244,13 @@ if (layout && sidebar && cards.length) {
         activeBrand = activeBrand === b ? 'all' : b;
         apply();
         syncUrl();
-      } else if (activeTech || activeDia) {
-        // Marka sayfasında başka markaya geçerken seçili üretim tarzı ve inç ölçüsünü taşı
+      } else if (activeTech || activeDia || activePcd) {
+        // Marka sayfasında başka markaya geçerken seçili üretim tarzı, inç ve bijon ölçüsünü taşı
         e.preventDefault();
         const url = new URL(a.href, location.origin);
         if (activeTech) url.searchParams.set('uretim', activeTech);
         if (activeDia) url.searchParams.set('cap', String(activeDia));
+        if (activePcd) url.searchParams.set('bijon', activePcd);
         location.href = url.pathname + url.search;
       }
     });
@@ -234,6 +260,7 @@ if (layout && sidebar && cards.length) {
     resetBtn.addEventListener('click', () => {
       activeTech = '';
       activeDia = 0;
+      activePcd = '';
       if (mode === 'all') activeBrand = 'all';
       apply();
       syncUrl();
@@ -247,6 +274,7 @@ if (layout && sidebar && cards.length) {
       activeBrand = 'all';
       activeTech = '';
       activeDia = 0;
+      activePcd = '';
       apply();
       syncUrl();
     });

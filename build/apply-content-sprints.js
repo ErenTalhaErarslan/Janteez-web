@@ -14,7 +14,7 @@ const ROOT = path.resolve(__dirname, '..');
 const PUB = path.join(ROOT, 'public');
 const CONTENT_HTML = 'D:\\Works\\JANTEEZ\\Content Sprints\\Tum-Icerikler.html';
 const SITE = 'https://www.janteez.com';
-const VER = '20261220_58';
+const VER = '20261220_60';
 const TODAY = '2026-12-27';
 
 // Compile modular minified CSS bundles before generating pages
@@ -419,6 +419,14 @@ const NAV_DIA_CATS = [
   ['/kategori/19-inc-jantlar/', '19"'],
   ['/kategori/20-inc-jantlar/', '20"'],
 ];
+const NAV_PCD_CATS = [
+  ['/kategori/5x112-jantlar/', '5x112'],
+  ['/kategori/5x114-3-jantlar/', '5x114.3'],
+  ['/kategori/5x120-jantlar/', '5x120'],
+  ['/kategori/tum-jantlar/?bijon=5x100', '5x100'],
+  ['/kategori/tum-jantlar/?bijon=5x98', '5x98'],
+  ['/kategori/tum-jantlar/?bijon=4x100', '4x100'],
+];
 
 function headerHtml(curNav) {
   const isCat = curNav === '/kategori/' || curNav.startsWith('/kategori/');
@@ -597,6 +605,7 @@ function catSidebar(curUrl, mode = 'cat', diaBrands = null, diaLabel = '') {
   ].map(([u, l, attr]) => `<a href='${u}' class='filter-pill'${curUrl === u ? " aria-current='page'" : ''}${attr}>${l}</a>`).join('');
 
   const specLinks = NAV_DIA_CATS.map(([u, l]) => `<a href='${u}' class='filter-pill'${curUrl === u ? " aria-current='page'" : ''}>${l}</a>`).join('');
+  const pcdLinks = NAV_PCD_CATS.map(([u, l]) => `<a href='${u}' class='filter-pill'${curUrl === u ? " aria-current='page'" : ''} data-filter-pcd='${l}'>${l}</a>`).join('');
 
   if (mode === 'all' || mode === 'brand') {
     const brandLinks = [`<a href='/kategori/tum-jantlar/' class='filter-pill'${curUrl === '/kategori/tum-jantlar/' ? " aria-current='page'" : ''} data-filter-brand='all'>Tüm Jantlar</a>`]
@@ -613,6 +622,7 @@ function catSidebar(curUrl, mode = 'cat', diaBrands = null, diaLabel = '') {
       `<div class='sidebar-heading'>Markalar</div><div class='filter-pills'>${brandLinks}</div>` +
       `<div class='sidebar-heading sidebar-heading-sub'>Üretim Tarzı</div><div class='filter-pills'>${styleLinks}</div>` +
       `<div class='sidebar-heading sidebar-heading-sub'>Jant Ölçüleri</div><div class='filter-pills sidebar-pill-grid'>${specLinks}</div>` +
+      `<div class='sidebar-heading sidebar-heading-sub'>Bijon Aralığı</div><div class='filter-pills sidebar-pill-grid'>${pcdLinks}</div>` +
       `<a href='/iletisim/' class='btn-volt sidebar-cta'>${ICO.gear} Araca Göre Uyum Sor</a>` +
       `<a href='/kategori/tum-jantlar/' class='sidebar-reset' id='sidebarReset'>Filtreleri Temizle</a>` +
       `</aside>`;
@@ -625,33 +635,25 @@ function catSidebar(curUrl, mode = 'cat', diaBrands = null, diaLabel = '') {
   return `<aside class='catalog-sidebar' aria-label='Kategoriler'>` +
     `<div class='sidebar-heading'>Kategoriler</div><div class='filter-pills'>${catLinks}<a href='/marka/' class='filter-pill'>Tüm Markalar</a></div>` +
     `<div class='sidebar-heading sidebar-heading-sub'>Jant Ölçüleri</div><div class='filter-pills sidebar-pill-grid'>${specLinks}</div>` +
+    `<div class='sidebar-heading sidebar-heading-sub'>Bijon Aralığı</div><div class='filter-pills sidebar-pill-grid'>${pcdLinks}</div>` +
     diaBrandSection +
     `<a href='/iletisim/' class='btn-volt sidebar-cta'>${ICO.gear} Araca Göre Uyum Sor</a>` +
     `</aside>`;
 }
 
-const FIT_SIDEBAR_ITEMS = [
-  ['/araca-gore/', 'Tüm Araçlar'],
-  ['/araca-gore/bmw/', 'BMW'],
-  ['/araca-gore/bmw/3-serisi-f30/', '↳ 3 Serisi F30'],
-  ['/araca-gore/bmw/3-serisi-g20/', '↳ 3 Serisi G20'],
-  ['/araca-gore/bmw/5-serisi-f10/', '↳ 5 Serisi F10'],
-  ['/araca-gore/bmw/5-serisi-g30/', '↳ 5 Serisi G30'],
-  ['/araca-gore/mercedes/', 'Mercedes'],
-  ['/araca-gore/mercedes/c-serisi/', '↳ C Serisi'],
-  ['/araca-gore/mercedes/e-serisi/', '↳ E Serisi'],
-  ['/araca-gore/mercedes/cla/', '↳ CLA'],
-  ['/araca-gore/audi/', 'Audi'],
-  ['/araca-gore/audi/a3/', '↳ A3'],
-  ['/araca-gore/audi/a4/', '↳ A4'],
-  ['/araca-gore/volkswagen-golf/', 'Volkswagen Golf'],
-  ['/araca-gore/cupra-formentor/', 'Cupra Formentor'],
-  ['/araca-gore/honda-civic/', 'Honda Civic'],
-  ['/araca-gore/tesla-model-y/', 'Tesla Model Y'],
+const FIT_BRAND_LIST = [
+  'BMW', 'Mercedes', 'Audi', 'Volkswagen', 'Cupra', 'Seat',
+  'Porsche', 'Ferrari', 'Honda', 'Renault', 'Fiat', 'Citroen', 'Tesla',
 ];
 function fitSidebar(curUrl) {
-  const links = FIT_SIDEBAR_ITEMS.map(([u, l]) => `<a href='${u}' class='filter-pill'${curUrl === u ? " aria-current='page'" : ''}>${esc(l)}</a>`).join('');
-  return `<aside class='catalog-sidebar' aria-label='Araç listesi'><div class='sidebar-heading'>Araca Göre Jant</div><div class='filter-pills'>${links}</div><a href='/iletisim/' class='btn-volt sidebar-cta'>${ICO.gear} Kasa Kodu İle Sor</a></aside>`;
+  const caret = `<svg class='fit-caret' viewBox='0 0 24 24' aria-hidden='true'><polyline points='6 9 12 15 18 9'/></svg>`;
+  const groups = FIT_BRAND_LIST.map((b) =>
+    `<div class='fit-brand-group' data-car-brand='${esc(b)}'>` +
+      `<button type='button' class='filter-pill fit-brand-btn' aria-expanded='false'><span>${esc(b)}</span>${caret}</button>` +
+      `<div class='fit-brand-models'><div class='fit-brand-models-inner'></div></div>` +
+    `</div>`
+  ).join('');
+  return `<aside class='catalog-sidebar' aria-label='Araç listesi'><div class='sidebar-heading'>Araca Göre Jant</div><div class='filter-pills'><a href='/araca-gore/' class='filter-pill'${curUrl === '/araca-gore/' ? " aria-current='page'" : ''}>Tüm Araçlar</a>${groups}</div><a href='/iletisim/' class='btn-volt sidebar-cta'>${ICO.gear} Kasa Kodu İle Sor</a></aside>`;
 }
 
 function diaSpan(ws) {
@@ -1183,7 +1185,7 @@ for (const fid of FIT_IDS) {
     .filter((rid) => Boolean(WHEEL_BY_ART[rid]));
   const recWheels = prodIds.map((rid) => WHEEL_BY_ART[rid]);
   const recGrid = (fid !== 'fit' && recWheels.length)
-    ? `<section class='section-block' aria-labelledby='s-rec'><h2 class='section-heading-title' id='s-rec' style='font-size:1.35rem;margin-bottom:18px'>Öne Çıkan Uyumlu Modeller</h2>${wheelGrid(recWheels, 3)}</section>`
+    ? `<section class='section-block' aria-labelledby='s-rec'><h2 class='section-heading-title' id='s-rec' style='font-size:1.35rem;margin-bottom:18px'>Aracınıza Bu Jant Modelleri Tercih Ediliyor</h2>${wheelGrid(recWheels, 3)}</section>`
     : '';
 
   const leadTableBlock = p.leadTableHtml ? `<section class='guide-card'>${p.leadTableHtml}</section>` : '';
@@ -1198,8 +1200,8 @@ for (const fid of FIT_IDS) {
   const fitCss = !recGrid ? 'fitment-hub' : (hasFitTable ? 'fitment' : 'fitment-notable');
   const entries = recWheels.map((w) => [w.url, w.full]);
   savePage(art.url, layout({
-    urlPath: art.url, title: art.title, desc: art.desc, css: [fitCss], body,
-    ldList: [collectionLd(art.url, art.h1, art.desc, entries), crumbLd(crumb)], nav: art.url,
+    urlPath: art.url, title: art.title, desc: art.desc, css: ['fitment'], body,
+    ldList: [collectionLd(art.url, art.h1, art.desc, entries), crumbLd(crumb)], js: ['araca-gore'], nav: art.url,
   }));
 }
 
